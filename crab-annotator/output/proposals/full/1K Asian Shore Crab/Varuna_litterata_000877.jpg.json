@@ -1,0 +1,23 @@
+{
+  "image": "1K Asian Shore Crab/Varuna_litterata_000877.jpg",
+  "width": 1826,
+  "height": 2048,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-b2b806bb0f708068aa6e",
+      "bbox_xyxy": [
+        242.5487060546875,
+        186.98828125,
+        1495.25537109375,
+        2014.293212890625
+      ],
+      "localization_confidence": 0.893577,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

@@ -1,20 +1,20 @@
 # Shellfie
 
-A Philippine crab identification assistant: React/TypeScript, FastAPI, SQLAlchemy, and an optional ONNX classifier. **A trained experimental classifier is bundled at `runs/classify/crabs-yolov8n-2/weights/best.pt`. No training dataset or retraining is needed to run predictions on another machine.** Species entries and classifier results are provisional; this model is not approved for production.
+A Philippine crab identification assistant with local photo processing. **The repo includes the YOLOE-26m crab detector, its visual prompts, and the existing YOLOv8 species classifier.** Identification works offline after dependency setup and needs neither training photos nor retraining. The bundled classifier is experimental.
 
 ## Run locally
 
 Requires Python 3.11+ (3.12 recommended) and Node 24+.
 
-On Windows, run this single command from the repository folder:
+After the one-time dependency setup below, run this command on Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 ```
 
-It installs dependencies, selects the included `best.pt` even with older `.env` settings, verifies that the model is loaded, and starts both servers. It never trains a model or downloads training photos. Stop any previously running app first. The first run needs internet for dependency installation. Open http://127.0.0.1:5173 after the script confirms the model loaded.
+The launcher starts both servers from the installed dependencies and verifies that the bundled models loaded. It works with the internet disconnected. Stop any previously running app first. Open http://127.0.0.1:5173 after the script confirms the models loaded.
 
-For manual setup:
+For one-time dependency setup and manual startup:
 
 ```powershell
 python -m venv .venv
@@ -30,50 +30,21 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173**. API documentation: **http://127.0.0.1:8000/docs**. Vite proxies `/api` to FastAPI; use one hostname consistently for session cookies. Linux/macOS use `.venv/bin/python` and `cp` instead.
+Open **http://127.0.0.1:5173**. The API schema is at **http://127.0.0.1:8000/openapi.json**. Vite proxies `/api` to FastAPI. Use one hostname consistently for session cookies. Linux/macOS use `.venv/bin/python` and `cp` instead.
 
 For a classroom demo, use **Take a photo** or **Upload photo** from the field guide, then select **Identify crab**. Switch between the model's suggestions to compare them with your photo. The result is available under **My observations**.
 
-Development startup automatically loads the bundled checkpoint, even without a `.env` or with an older blank `EXPERIMENTAL_CLASSIFIER` setting. Install dependencies once per machine; subsequent pulls reuse the checkpoint and require no training. Restart the backend after pulling. Predictions run on CPU; a GPU is not required. The `Crabs/` training photos, generated splits, and annotations are intentionally excluded from Git. To deliberately disable predictions, set `USE_BUNDLED_CLASSIFIER=false` and clear `EXPERIMENTAL_CLASSIFIER`. Setting `MODEL_MANIFEST` selects an approved bundle instead when `EXPERIMENTAL_CLASSIFIER` is blank. Production never automatically enables the experimental model.
+Development startup automatically loads the bundled models, including when an older `.env` leaves `EXPERIMENTAL_CLASSIFIER` blank. The detector uses CUDA when available and otherwise runs on CPU. The species classifier runs on CPU. To disable predictions, set `USE_BUNDLED_CLASSIFIER=false` and clear `EXPERIMENTAL_CLASSIFIER`. Set `MODEL_MANIFEST` to use an approved local bundle when `EXPERIMENTAL_CLASSIFIER` is blank. Production requires an approved bundle.
 
 Alternatively: `docker compose up --build`, then open **http://localhost:8080**. This Compose configuration is a local development deployment with PostgreSQL and hourly cleanup; it is not configured for public exposure.
 
 ## What works
 
-### Crab-only vision connector
+### Offline crab detection
 
-Species identification requires a separate crab-only check through an OpenAI-compatible
-`/chat/completions` vision endpoint. Configure these server-side settings in `.env`, then restart:
+Every prediction checks the sanitized photo on the machine running Shellfie. If the detector finds a crab, the bundled species classifier uses the highest-scoring crop. A missing detection or a detector error results in zero species candidates. Missing model files produce a startup error. Restore them from the checkout to start the app.
 
-```dotenv
-CRAB_GUARD_BASE_URL=https://api.openai.com/v1
-CRAB_GUARD_API_KEY=your-provider-key
-CRAB_GUARD_MODEL=your-vision-model-id
-```
-
-Choose a model supporting image inputs and strict JSON Schema responses. A local model
-server can use a loopback URL such as `http://127.0.0.1:1234/v1` and a blank key if supported.
-Credentials never go to the browser. Requests use re-encoded, metadata-free image pixels,
-with storage disabled in the request; the configured provider's retention policy still applies.
-The photo picker discloses vision-service processing. No provider call is made until a
-model is configured and identification is requested.
-
-Every API prediction checks the sanitized photo before invoking the species classifier.
-People (including hands), other animals, non-photographic images, and uncertain crab
-subjects are blocked with no species candidates. The UI explicitly identifies non-crab
-uploads. Missing configuration, timeouts, refusals, malformed responses and connector
-failures block identification rather than allowing the crab classifier to guess.
-Saved guesses created before crab-only validation have their species scores hidden
-and must be submitted again for validation.
-Uploads remain private under the existing retention/deletion rules; rejection blocks
-species inference, not private image storage. If the species model itself is absent,
-the existing model-unavailable result is returned without a provider request.
-
-`CRAB_GUARD_TIMEOUT` defaults to 20 seconds. `CRAB_GUARD_MIN_CONFIDENCE` defaults to
-0.95 and cannot be reduced below that value. This is an uncalibrated model self-report,
-not a security guarantee or measured accuracy. Evaluate real crabs, humans, mixed scenes,
-lookalikes, image-text attacks and unknown animals before deployment. Model mistakes
-remain possible. The connector follows the [official OpenAI request format](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+The local detector estimates crab presence and can miss crabs or accept lookalikes and mixed scenes. Saved guesses created before validation still have their species scores hidden. Uploads follow the existing retention and deletion rules.
 
 ### Existing features
 

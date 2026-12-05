@@ -1,0 +1,23 @@
+{
+  "image": "1k Horn-Eyed Ghost Crab (Ocypode ceratophthalma)/Ocypode_ceratophthalma_000751.jpg",
+  "width": 2048,
+  "height": 1536,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-2c1c6d49e23c2366397e",
+      "bbox_xyxy": [
+        976.7553100585938,
+        613.7775268554688,
+        1589.2147216796875,
+        1197.2054443359375
+      ],
+      "localization_confidence": 0.599993,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 from pathlib import Path
+import socket
 
 import numpy as np
 from PIL import Image
@@ -86,6 +87,20 @@ def test_crab_detector_gates_and_crops_species_inference(tmp_path, monkeypatch):
 @pytest.mark.parametrize('configuration', ['example', 'missing', 'legacy_blank'])
 def test_fresh_checkout_uses_bundled_checkpoint(tmp_path, monkeypatch, configuration):
     from fastapi.testclient import TestClient
+    import ultralytics
+
+    def no_dns(*args, **kwargs):
+        pytest.fail(f"Offline inference tried DNS resolution for {args[0]}")
+
+    original_connect = socket.socket.connect
+
+    def loopback_only(connection, address):
+        if isinstance(address, tuple) and address[0] not in {"127.0.0.1", "::1"}:
+            pytest.fail(f"Offline inference tried an outbound connection to {address}")
+        return original_connect(connection, address)
+
+    monkeypatch.setattr(socket, "getaddrinfo", no_dns)
+    monkeypatch.setattr(socket.socket, "connect", loopback_only)
 
     root = Path(__file__).resolve().parents[1]
     monkeypatch.chdir(tmp_path)
@@ -102,11 +117,29 @@ def test_fresh_checkout_uses_bundled_checkpoint(tmp_path, monkeypatch, configura
         inference = client.app.state.inference
         assert inference.info()['available'] is True
         assert len(inference.info()['species_ids']) == 8
-        image = root / 'public/images/species/scylla-serrata.jpg'
-        result = inference.predict(image, [], 3)
-        assert len(result['candidates']) == 3
-        assert result['reason'] != 'model_unavailable'
-        assert all(0 <= item['confidence'] <= 1 for item in result['candidates'])
+        assert client.get('/api/model').json()['crab_guard']['policy'] == 'local_crab_presence'
+        assert inference.detector is not None
+        headers = {"X-CSRF-Token": client.get('/api/session').json()["csrf_token"]}
+        paths = [
+            (root / 'public/images/species/scylla-serrata.jpg', True),
+            (Path(ultralytics.__file__).parent / 'assets/zidane.jpg', False),
+        ]
+        for image, is_crab in paths:
+            with image.open('rb') as source:
+                upload = client.post('/api/uploads', headers=headers,
+                                     files={'file': (image.name, source, 'image/jpeg')})
+            assert upload.status_code == 201
+            response = client.post('/api/predictions', headers=headers,
+                                   json={'upload_id': upload.json()['id']})
+            assert response.status_code == 201
+            result = response.json()
+            assert result['image_validation']['passed'] is is_crab
+            if is_crab:
+                assert len(result['candidates']) == 3
+                assert all(0 <= item['confidence'] <= 1 for item in result['candidates'])
+            else:
+                assert result['reason'] == 'no_crab_detected'
+                assert result['candidates'] == []
 
 
 def test_bundled_model_selection_respects_other_modes():

@@ -1,0 +1,23 @@
+{
+  "image": "1k Mangrove Land Crab (Cardisoma carnifex)/Cardisoma_carnifex_000274.jpg",
+  "width": 1536,
+  "height": 2048,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-07d0fec5468665944055",
+      "bbox_xyxy": [
+        764.676513671875,
+        808.6423950195312,
+        1079.253173828125,
+        978.9359741210938
+      ],
+      "localization_confidence": 0.294163,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

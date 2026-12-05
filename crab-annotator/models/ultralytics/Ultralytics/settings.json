@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "C:\\Users\\User\\Repositories\\datasets",
+  "weights_dir": "C:\\Users\\User\\Repositories\\KuhGungGeng\\crab-annotator\\models",
+  "runs_dir": "C:\\Users\\User\\Repositories\\KuhGungGeng\\runs",
+  "uuid": "954186c5793f80c37de826ccab0b33be7fde41294ae272b10d7472d5ac31b8f6",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

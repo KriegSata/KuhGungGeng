@@ -4,6 +4,9 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml requirements-dev.lock ./
 COPY backend ./backend
+COPY ml ./ml
+COPY crab-annotator/config.json crab-annotator/crab-prompts.npz ./crab-annotator/
+COPY crab-annotator/models/yoloe-26m-seg.pt ./crab-annotator/models/yoloe-26m-seg.pt
 COPY runs/classify/crabs-yolov8n-2/weights/best.pt ./runs/classify/crabs-yolov8n-2/weights/best.pt
 RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -c requirements-dev.lock '.[training]' && useradd --uid 10001 --create-home crab && mkdir /app/data && chown crab:crab /app/data
 USER crab

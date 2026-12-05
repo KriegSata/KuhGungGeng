@@ -51,6 +51,7 @@ afterEach(() => {cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); fetchMo
 
 describe('Shellfie classroom demo', () => {
   it.each([
+    ['no_crab_detected', 'No crab detected'],
     ['not_crab', 'Uploaded photo is not a crab'],
     ['human_detected', 'Photo contains a person'],
     ['crab_not_confirmed', 'Crab could not be confirmed'],

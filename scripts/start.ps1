@@ -32,13 +32,13 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
 if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
     throw 'Install Node.js 24 or newer, then run this command again.'
 }
-if (-not (Test-Path '.venv/Scripts/python.exe')) {
-    Invoke-Checked 'python' @('-m', 'venv', '.venv')
+$environment = @('.venv', '.venv-annotation') | Where-Object {
+    (Test-Path "$_/Scripts/python.exe") -and (Test-Path "$_/Lib/site-packages/ultralytics")
+} | Select-Object -First 1
+if (-not $environment -or -not (Test-Path 'node_modules/vite/bin/vite.js')) {
+    throw 'Local dependencies are missing. Follow the one-time setup in README.md, then run this script again.'
 }
-$appPython = (Resolve-Path '.venv/Scripts/python.exe').Path
-Invoke-Checked $appPython @('-m', 'pip', 'install', '-c', 'requirements-dev.lock', '-e', '.[test,training]')
-Invoke-Checked 'npm.cmd' @('ci')
-if (-not (Test-Path '.env')) { Copy-Item '.env.example' '.env' }
+$appPython = (Resolve-Path "$environment/Scripts/python.exe").Path
 
 # Process environment takes precedence over old .env values; this command is for local use.
 $names = @('APP_ENV', 'EXPERIMENTAL_CLASSIFIER', 'USE_BUNDLED_CLASSIFIER', 'MODEL_MANIFEST')

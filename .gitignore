@@ -20,8 +20,4 @@ test-results/
 *.tsbuildinfo
 Crabs/
 /Crab  Pictures/
-crabs_annotations.jsonl
-crabs_annotations.report.json
-/crab-annotator/models/*
-!/crab-annotator/models/yoloe-26m-seg.pt
-/crab-annotator/output/
+/crab-annotator/output/**/*.jpg

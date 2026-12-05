@@ -2,18 +2,18 @@
 
 Run these commands from the KuhGungGeng repository root.
 
-## Run the browser prototype from a fresh clone
+## Run the offline browser app from a fresh clone
 
-The prototype uses the bundled `crab-annotator/models/yoloe-26m-seg.pt` checkpoint and `crab-prompts.npz` to initialize YOLOE. Species classification uses `runs/classify/crabs-yolov8n-2/weights/best.pt`. The prompt file stores numeric embeddings and model metadata, so the prototype can run without a photo dataset. Ultralytics downloads the YOLOE checkpoint on startup if it is missing. [Official YOLOE weights](https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26m-seg.pt)
+The app uses the bundled `crab-annotator/models/yoloe-26m-seg.pt` checkpoint and `crab-prompts.npz` to initialize YOLOE. Species classification uses `runs/classify/crabs-yolov8n-2/weights/best.pt`. The prompt file stores numeric embeddings and model metadata, so the app can run without a photo dataset. Keep these files in the checkout for offline startup.
 
 Install Python 3.11 and Node.js 24 or later. On Windows with a compatible NVIDIA GPU, create the annotation environment below and then install the app dependencies and start the API.
 
 ```powershell
 .\.venv-annotation\Scripts\python.exe -m pip install -e .
-.\.venv-annotation\Scripts\python.exe -m uvicorn ml.crab_preview:create_preview_app --factory --host 127.0.0.1 --port 8000
+.\.venv-annotation\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-For a CPU-only environment, create the same virtual environment and install `pip install -e ".[training]" "ultralytics>=8.4.227,<9"` using its Python interpreter. The prototype automatically uses the CPU when CUDA is unavailable.
+For a CPU-only environment, create the same virtual environment and install `pip install -e ".[training]"` using its Python interpreter. The detector automatically uses the CPU when CUDA is unavailable.
 
 In another terminal, install and start the frontend.
 
@@ -22,7 +22,7 @@ npm ci
 npm run dev -- --port 3000 --strictPort
 ```
 
-Open `http://localhost:3000` and upload a photo. This preview factory checks for crab presence with local YOLOE. The standard API uses its configured crab-only vision connector. The separate YOLOv8 crab detector below still needs to be trained.
+Open `http://localhost:3000` and upload a photo. Dependency installation is a one-time setup step. The API and browser app run offline afterward. The separate YOLOv8 crab detector below still needs to be trained.
 
 ## Set up Windows
 
@@ -65,6 +65,8 @@ names:
 ```powershell
 .\.venv-annotation\Scripts\yolo.exe detect train model=yolov8n.pt data=data/crab-detection/data.yaml epochs=50 imgsz=640 device=0 batch=8 workers=0
 ```
+
+For disconnected training, put `yolov8n.pt` in the repository root before running the training command.
 
 Measure false positives on human-only images and missed detections on crab images. Choose the confidence threshold using the validation split and check it on the held-out test split. Copy the evaluated run's `best.pt` to `crab-annotator/models/crab.pt`, or set `model_path` in `config.json`.
 

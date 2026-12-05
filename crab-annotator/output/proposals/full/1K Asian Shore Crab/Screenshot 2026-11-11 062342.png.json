@@ -1,0 +1,23 @@
+{
+  "image": "1K Asian Shore Crab/Screenshot 2026-11-11 062342.png",
+  "width": 534,
+  "height": 386,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-f337d4f7c6de6d9c241f",
+      "bbox_xyxy": [
+        9.084064483642578,
+        33.04301071166992,
+        460.6573181152344,
+        341.8251647949219
+      ],
+      "localization_confidence": 0.890919,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

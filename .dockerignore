@@ -13,6 +13,11 @@ Crabs
 crabs_annotations.jsonl
 crabs_annotations.report.json
 .venv-training
+.venv-annotation
+Crab  Pictures
+crab-annotator/output
+crab-annotator/models/*
+!crab-annotator/models/yoloe-26m-seg.pt
 .python
 runs/**
 !runs/classify/
