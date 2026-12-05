@@ -53,7 +53,7 @@ const habitatFilters = [
 type Habitat = typeof habitatFilters[number]['label'];
 
 type Resource<T> = {status: 'loading'} | {status: 'ready'; data: T} | {status: 'failed'; message: string};
-type Model = {available: boolean; version?: string; species_ids?: string[]};
+type Model = {available: boolean; version?: string; species_ids?: string[]; crab_guard?: {configured: boolean; required: boolean}};
 type PhotoSelection = {file: File; uploadId?: string};
 type PhotoStage = 'preparing' | 'uploading' | 'analyzing';
 
@@ -136,6 +136,11 @@ function exampleFor(id: string) {
 }
 
 function resultTitle(prediction: Prediction) {
+  if (['not_crab', 'no_crab_detected'].includes(prediction.reason ?? '')) return 'Uploaded photo is not a crab';
+  if (prediction.reason === 'human_detected') return 'Photo contains a person';
+  if (prediction.reason === 'crab_not_confirmed') return 'Crab could not be confirmed';
+  if (prediction.reason === 'crab_validation_unavailable') return 'Photo validation unavailable';
+  if (prediction.reason === 'crab_validation_required') return 'Photo needs crab validation';
   if (prediction.reason === 'model_unavailable') return 'Identification unavailable';
   if (prediction.reason === 'poor_image_quality') return 'Photo quality warning';
   return (prediction.candidates[0]?.confidence ?? 0) > .8 ? 'Confident match' : 'Unsure match';
@@ -143,6 +148,12 @@ function resultTitle(prediction: Prediction) {
 
 function resultMessage(prediction: Prediction, topSuggestion?: string) {
   switch (prediction.reason) {
+    case 'not_crab':
+    case 'no_crab_detected': return 'The uploaded photo is not a crab photo. Upload a clear photograph containing only a crab.';
+    case 'human_detected': return 'This photo is blocked because it contains a person or human body part. Upload a crab-only photo with no people or hands visible.';
+    case 'crab_not_confirmed': return 'We could not confidently confirm a crab in this photo. Identification was blocked. Try a clear photograph of the whole crab.';
+    case 'crab_validation_unavailable': return 'We could not validate this photo, so identification was blocked. Please try again later.';
+    case 'crab_validation_required': return 'This saved result was created before crab-only validation. Its species scores have been hidden. Submit the photo again to validate it.';
     case 'model_unavailable': return 'The identification model is unavailable. Browse the field guide to compare species.';
     case 'poor_image_quality': return topSuggestion
       ? `${topSuggestion} scored highest. Use a clearer photo to check the match.`
@@ -585,6 +596,7 @@ function PhotoPicker({photo, preview, stage, error, model, retryModel, onFile, o
     {stage && <p className="capture-status" role="status"><LoaderCircle className="spin" size={18}/>{stages[stage]}</p>}
     {error && <p className="capture-error" role="alert">{error}</p>}
     {photo && <CaptureModelStatus model={model} retryModel={retryModel}/>}
+    <p className="capture-privacy">Crab photos only. Photos are checked by a vision service before identification. People, human body parts, other animals, and uncertain images are blocked.</p>
     <dialog ref={tipsDialog} className="photo-tips-dialog" aria-labelledby={tipsHeadingId}
       onClose={() => { pendingPhotoAction.current = null; }}>
       <h2 id={tipsHeadingId}>Tips for a clear crab photo</h2>
@@ -610,6 +622,7 @@ function CaptureModelStatus({model, retryModel}: Pick<PhotoPickerProps, 'model' 
   if (model.status === 'failed') return <LoadState state={model} label="" retry={retryModel}/>;
   if (model.status === 'loading') return <p role="status">Checking the identification model…</p>;
   if (!model.data.available) return <p>The identification model is unavailable.</p>;
+  if (model.data.crab_guard?.configured === false) return <p role="status">Crab photo validation is unavailable. Identification is blocked until the service is configured.</p>;
   return null;
 }
 
@@ -878,6 +891,7 @@ const photoAngleLabels: Record<string, string> = {
 };
 
 function uncertainPhotoTip(result: Prediction) {
+  if (['not_crab', 'no_crab_detected', 'human_detected', 'crab_not_confirmed', 'crab_validation_unavailable', 'crab_validation_required'].includes(result.reason ?? '')) return;
   if (result.status === 'identified' || result.reason === 'model_unavailable') return;
   const warnings = result.quality_warnings;
   if (warnings.includes('possible_blur_or_low_detail')) {

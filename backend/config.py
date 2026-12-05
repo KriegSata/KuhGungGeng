@@ -1,6 +1,7 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import model_validator
+from pydantic import Field, SecretStr, model_validator
+from urllib.parse import urlsplit
 
 
 class Settings(BaseSettings):
@@ -13,6 +14,11 @@ class Settings(BaseSettings):
     model_manifest: str = ""
     experimental_classifier: str = ""
     use_bundled_classifier: bool = True
+    crab_guard_base_url: str = "https://api.openai.com/v1"
+    crab_guard_api_key: SecretStr = SecretStr("")
+    crab_guard_model: str = ""
+    crab_guard_timeout: float = Field(default=20, ge=1, le=60)
+    crab_guard_min_confidence: float = Field(default=0.95, ge=0.95, le=1)
     clamav_host: str = ""
     clamav_port: int = 3310
     max_upload_bytes: int = 10 * 1024 * 1024
@@ -21,6 +27,11 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def select_bundled_classifier(self):
+        endpoint = urlsplit(self.crab_guard_base_url)
+        local_http = endpoint.scheme == "http" and endpoint.hostname in {"localhost", "127.0.0.1", "::1"}
+        if (not endpoint.hostname or endpoint.username or endpoint.password or endpoint.query
+                or endpoint.fragment or (endpoint.scheme != "https" and not local_http)):
+            raise ValueError("Crab guard requires HTTPS or a loopback HTTP endpoint without credentials, query, or fragment")
         if (self.app_env == "development" and self.use_bundled_classifier
                 and not self.experimental_classifier.strip() and not self.model_manifest.strip()):
             self.experimental_classifier = str(

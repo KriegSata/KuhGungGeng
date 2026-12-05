@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import Settings
+from .crab_guard import CrabGuard
 from .db import Audit, Base, DatasetItem, Feedback, Prediction, SessionRecord, Species, Upload, database
 from .images import sanitize, scan
 from .inference import Inference
@@ -28,6 +29,15 @@ def digest(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+def validated_result(result: dict) -> dict:
+    """Do not present legacy closed-set guesses as validated crab matches."""
+    if ((result.get("candidates") or result.get("status") == "identified")
+            and result.get("image_validation", {}).get("passed") is not True):
+        return {**result, "status": "insufficient_information", "reason": "crab_validation_required",
+                "candidates": [], "ood": {"detected": None, "score": None, "method": "not_evaluated"}}
+    return result
+
+
 def create_app(settings: Settings | None = None):
     settings = settings or Settings()
     settings.data_dir.mkdir(parents=True, exist_ok=True)
@@ -37,6 +47,7 @@ def create_app(settings: Settings | None = None):
     limiter = defaultdict(deque)
     limiter_lock = threading.Lock()
     inference_lock = threading.BoundedSemaphore(2)
+    crab_guard = CrabGuard(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -73,6 +84,7 @@ def create_app(settings: Settings | None = None):
                     if document.get("identification_status") not in {"verified", "expert_reviewed"} or not document.get("last_reviewed") or not document.get("accepted_taxon_id"):
                         raise RuntimeError("Every released class requires reviewed knowledge and an accepted taxon identifier")
         app.state.sessions = sessions
+        app.state.crab_guard = crab_guard
         yield
         engine.dispose()
 
@@ -179,7 +191,7 @@ def create_app(settings: Settings | None = None):
 
     @app.get("/api/model")
     def model():
-        return app.state.inference.info()
+        return {**app.state.inference.info(), "crab_guard": crab_guard.info()}
 
     @app.get("/api/species")
     def species():
@@ -236,7 +248,16 @@ def create_app(settings: Settings | None = None):
                 path = uploads_dir / item.object_key
                 if item.expires_at < time.time() or not path.exists():
                     raise HTTPException(410, "Image expired; upload it again")
-                result = app.state.inference.predict(path, item.warnings, body.top_k)
+                # Gate every prediction on the server, including direct API calls and old uploads.
+                rejection = (app.state.crab_guard.check(path)
+                             if app.state.inference.info()["available"] else None)
+                if rejection:
+                    result = {"status": "insufficient_information", "reason": rejection, "candidates": [],
+                              "ood": {"detected": None, "score": None, "method": "vision_crab_guard"}}
+                else:
+                    result = app.state.inference.predict(path, item.warnings, body.top_k)
+                result["image_validation"] = {"policy_version": 1,
+                    "passed": rejection is None and app.state.inference.info()["available"]}
                 for candidate in result["candidates"]:
                     document = db.get(Species, candidate["species_id"]).document
                     candidate.update({"scientific_name": document["scientific_name"], "english_name": document["english_name"], "names": document["names"],
@@ -260,7 +281,7 @@ def create_app(settings: Settings | None = None):
             raise HTTPException(422, "Invalid pagination")
         with sessions() as db:
             records = db.scalars(select(Prediction).where(Prediction.owner == user, Prediction.created_at > time.time() - 30 * 86400).order_by(Prediction.created_at.desc()).limit(limit).offset(offset))
-            return {"items": [r.result for r in records], "limit": limit, "offset": offset}
+            return {"items": [validated_result(r.result) for r in records], "limit": limit, "offset": offset}
 
     @app.get("/api/predictions/{prediction_id}")
     def prediction(prediction_id: str, user: str = Depends(owner)):
@@ -268,7 +289,7 @@ def create_app(settings: Settings | None = None):
             record = owned(db, Prediction, prediction_id, user)
             if record.created_at < time.time() - 30 * 86400:
                 raise HTTPException(410, "Prediction expired")
-            return record.result
+            return validated_result(record.result)
 
     @app.delete("/api/predictions/{prediction_id}", status_code=204)
     def delete_prediction(prediction_id: str, user: str = Depends(owner)):

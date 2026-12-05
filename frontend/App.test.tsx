@@ -50,6 +50,19 @@ beforeEach(() => {
 afterEach(() => {cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); fetchMock.mockReset();});
 
 describe('Shellfie classroom demo', () => {
+  it.each([
+    ['not_crab', 'Uploaded photo is not a crab'],
+    ['human_detected', 'Photo contains a person'],
+    ['crab_not_confirmed', 'Crab could not be confirmed'],
+    ['crab_validation_unavailable', 'Photo validation unavailable'],
+    ['crab_validation_required', 'Photo needs crab validation'],
+  ])('explains blocked photos for %s without species suggestions', async (reason, title) => {
+    mockApi({prediction: {...result, reason, candidates: []}});
+    history.replaceState(null, '', '/#/observations/prediction-id');
+    render(<App/>);
+    expect(await screen.findByRole('heading', {name: title})).toBeInTheDocument();
+    expect(screen.queryByText('Confident match')).not.toBeInTheDocument();
+  });
   it.each([[.79, 'Unsure match'], [.8, 'Unsure match'], [.81, 'Confident match']])(
     'labels a top score of %s as %s', async (confidence, title) => {
       mockApi({prediction: {...result, status: 'identified', reason: null,
