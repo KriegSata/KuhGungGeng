@@ -100,6 +100,9 @@ def test_crab_detector_gates_and_crops_species_inference(tmp_path, monkeypatch):
     result = classifier.predict(image, [], 2)
     assert len(result['subjects']) == 2
     assert calls[-2:] == [(40, 25), (90, 70)]
+    classifier.verifier = lambda crop: False
+    assert classifier.predict(image, [], 2)['reason'] == 'no_crab_detected'
+    assert calls[-2:] == [(40, 25), (90, 70)]
 
 
 @pytest.mark.parametrize('configuration', ['example', 'missing', 'legacy_blank'])

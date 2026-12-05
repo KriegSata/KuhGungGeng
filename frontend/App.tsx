@@ -157,7 +157,7 @@ function resultMessage(prediction: Prediction) {
     case 'human_detected': return 'This photo is blocked because it contains a person or human body part. Upload a crab-only photo with no people or hands visible.';
     case 'crab_not_confirmed': return 'We could not confidently confirm a crab in this photo. Identification was blocked. Try a clear photograph of the whole crab.';
     case 'crab_validation_unavailable': return 'We could not validate this photo, so identification was blocked. Please try again later.';
-    case 'crab_validation_required': return 'This saved result was created before crab-only validation. Its species scores have been hidden. Submit the photo again to validate it.';
+    case 'crab_validation_required': return 'This saved result needs to be checked with the current crab verification. Submit the photo again to see an updated result.';
     case 'model_unavailable': return 'The identification model is unavailable. Browse the field guide to compare species.';
     case 'poor_image_quality': return 'Use a clearer photo to help identify the crab.';
     case 'ambiguous_species':

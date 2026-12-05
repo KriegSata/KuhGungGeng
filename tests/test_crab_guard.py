@@ -9,7 +9,19 @@ from sqlalchemy import select
 
 from backend.config import Settings
 from backend.db import Prediction, SessionRecord
+from backend.main import public_prediction
 from ml.annotate_crabs import load_proposer
+
+
+def test_active_verifier_requires_saved_guesses_to_be_rechecked():
+    candidates = [{"species_id": "ocypode-ceratophthalma", "confidence": .76}]
+    saved = {"status": "identified", "reason": None, "model_version": "before-verifier",
+             "candidates": candidates, "subjects": [{"status": "identified", "candidates": candidates}],
+             "image_validation": {"passed": True, "policy_version": 3}}
+    assert public_prediction(saved, "before-verifier")["candidates"] == candidates
+    result = public_prediction(saved, "with-verifier")
+    assert result["reason"] == "crab_validation_required"
+    assert result["candidates"] == result["subjects"] == []
 
 
 def test_legacy_online_settings_are_ignored(monkeypatch):

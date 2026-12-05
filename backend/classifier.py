@@ -13,7 +13,7 @@ from ultralytics import YOLO
 
 class ExperimentalClassifier:
     def __init__(self, checkpoint: str, species_ids: set[str], *, detector_checkpoint: str = "",
-                 detection_confidence: float = 0.35, detector=None):
+                 detection_confidence: float = 0.35, detector=None, verifier=None):
         path = Path(checkpoint).resolve()
         if not path.is_file():
             raise FileNotFoundError(f'Trained checkpoint is missing: {path}. Pull the latest repository including best.pt; no retraining is required.')
@@ -25,6 +25,7 @@ class ExperimentalClassifier:
             raise ValueError('Classifier labels must be unique, registered species IDs')
         self.version = 'experimental-yolov8-cls-' + hashlib.sha256(path.read_bytes()).hexdigest()[:12]
         self.detector = detector
+        self.verifier = verifier
         self.detection_confidence = detection_confidence
         if detector_checkpoint:
             detector_path = Path(detector_checkpoint).resolve()
@@ -37,6 +38,8 @@ class ExperimentalClassifier:
             self.version += f"-det-{digest}-conf-{detection_confidence}"
         elif detector is not None:
             self.version += f"-yoloe-26m-conf-{detection_confidence}"
+        if verifier is not None:
+            self.version += f"-verifier-{verifier.version}-conf-{verifier.threshold}"
         self.lock = threading.Lock()
 
     def info(self):
@@ -48,7 +51,7 @@ class ExperimentalClassifier:
         with self.lock:
             if self.detector is not None:
                 return predict_subjects(self.detector, image, self.detection_confidence,
-                                        quality, top_k, self._classify)
+                                        quality, top_k, self._classify, self.verifier)
             return self._classify(image, quality, top_k)
 
     def _classify(self, image, quality, top_k):

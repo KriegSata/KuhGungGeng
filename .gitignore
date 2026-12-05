@@ -19,6 +19,7 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 Crabs/
+/Crab picture/
 /Crab  Pictures/
 /crab-annotator/output/**/*.jpg
 /crab-annotator/output/proposals/full/

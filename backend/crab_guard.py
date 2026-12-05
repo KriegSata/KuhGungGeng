@@ -83,10 +83,12 @@ def verified_crops(detector, image, confidence):
                     right / image.width, bottom / image.height], crop)
 
 
-def predict_subjects(detector, image, confidence, quality, top_k, classify):
+def predict_subjects(detector, image, confidence, quality, top_k, classify, verifier=None):
     subjects = []
     crops = list(verified_crops(detector, image, confidence))
     for bounds, crop in crops:
+        if verifier is not None and not verifier(crop):
+            continue
         warnings = photo_warnings(crop) if len(crops) > 1 else quality
         result = classify(crop, warnings, top_k)
         if result["status"] != "identified":

@@ -41,9 +41,12 @@ def validated_result(result: dict) -> dict:
     return result
 
 
-def public_prediction(result: dict) -> dict:
+def public_prediction(result: dict, required_model_version: str | None = None) -> dict:
     """Publish a crab label or box only when verification and classification agree."""
     result = validated_result(result)
+    if (required_model_version and result["status"] == "identified"
+            and result.get("model_version") != required_model_version):
+        result = {**result, "status": "insufficient_information", "reason": "crab_validation_required"}
     subjects = [subject for subject in result.get("subjects", [])
                 if subject["status"] == "identified" and subject["candidates"]]
     if result["status"] == "identified" and subjects:
@@ -121,11 +124,14 @@ def create_app(settings: Settings | None = None):
             app.state.detector_confidence = detector_config["proposal_confidence"]
         if settings.experimental_classifier:
             from .classifier import ExperimentalClassifier
+            from .crab_verifier import CrabVerifier
             app.state.inference = ExperimentalClassifier(
                 settings.experimental_classifier, ids,
                 detector_checkpoint=detector_checkpoint,
                 detection_confidence=app.state.detector_confidence if detector_config else settings.crab_detection_confidence,
                 detector=app.state.detector,
+                verifier=(CrabVerifier(settings.experimental_crab_verifier, settings.crab_verifier_threshold)
+                          if settings.experimental_crab_verifier else None),
             )
             # The bundled classifier owns detection and cropping in the same inference call.
             app.state.detector = None
@@ -361,7 +367,14 @@ def create_app(settings: Settings | None = None):
             raise HTTPException(422, "Invalid pagination")
         with sessions() as db:
             records = db.scalars(select(Prediction).where(Prediction.owner == user, Prediction.created_at > time.time() - 30 * 86400).order_by(Prediction.created_at.desc()).limit(limit).offset(offset))
-            return {"items": [public_prediction(r.result) for r in records], "limit": limit, "offset": offset}
+            required = active_verifier_model_version()
+            return {"items": [public_prediction(r.result, required) for r in records], "limit": limit, "offset": offset}
+
+    def active_verifier_model_version():
+        inference = app.state.inference
+        if settings.experimental_crab_verifier:
+            return inference.info()["version"]
+        return None
 
     @app.get("/api/predictions/{prediction_id}")
     def prediction(prediction_id: str, user: str = Depends(owner)):
@@ -369,7 +382,7 @@ def create_app(settings: Settings | None = None):
             record = owned(db, Prediction, prediction_id, user)
             if record.created_at < time.time() - 30 * 86400:
                 raise HTTPException(410, "Prediction expired")
-            return public_prediction(record.result)
+            return public_prediction(record.result, active_verifier_model_version())
 
     @app.delete("/api/predictions/{prediction_id}", status_code=204)
     def delete_prediction(prediction_id: str, user: str = Depends(owner)):
