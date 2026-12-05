@@ -4,7 +4,7 @@ Run these commands from the KuhGungGeng repository root.
 
 ## Run the browser prototype from a fresh clone
 
-The prototype uses `crab-prompts.npz` to initialize YOLOE and the bundled `runs/classify/crabs-yolov8n-2/weights/best.pt` for species classification. The prompt file stores numeric embeddings and model metadata. The prototype can run without a photo dataset. Ultralytics downloads `yoloe-26m-seg.pt` into `crab-annotator/models` on first use. For offline use, place the checkpoint there in advance. [Official YOLOE weights](https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26m-seg.pt)
+The prototype uses the bundled `crab-annotator/models/yoloe-26m-seg.pt` checkpoint and `crab-prompts.npz` to initialize YOLOE. Species classification uses `runs/classify/crabs-yolov8n-2/weights/best.pt`. The prompt file stores numeric embeddings and model metadata, so the prototype can run without a photo dataset. Ultralytics downloads the YOLOE checkpoint on startup if it is missing. [Official YOLOE weights](https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26m-seg.pt)
 
 Install Python 3.11 and Node.js 24 or later. On Windows with a compatible NVIDIA GPU, create the annotation environment below and then install the app dependencies and start the API.
 
@@ -86,4 +86,4 @@ The existing experimental species classifier runs on each detected crop. Accepte
 
 To try the evaluated detector in the development app, set `EXPERIMENTAL_CRAB_DETECTOR=crab-annotator/models/crab.pt` and set `CRAB_DETECTION_CONFIDENCE` to the validated threshold in the repository's `.env`. The app returns no species candidates when the detector finds no crab above that threshold. When it finds crabs, it sends the highest-scoring detection crop to the existing species classifier.
 
-For repository handoff, keep the source code, configuration, requirements, prompt embeddings, and bundled classifier. Store training photos and reviewed labels separately. The local photo folder, output, model downloads, virtual environments, and databases are ignored by Git.
+For repository handoff, keep the source code, configuration, requirements, prompt embeddings, and the two bundled checkpoints. Store training photos and reviewed labels separately. Git ignores the local photo folder, generated output, additional checkpoints, virtual environments, and databases.
