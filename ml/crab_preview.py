@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 
+from PIL import Image
+
 from .annotate_crabs import CONFIG, load_proposer
 
 DATA = CONFIG.parent.parent / "data" / "crab-preview"
@@ -28,6 +30,24 @@ class ProposalDetector:
         if self.retry_size != self.size and (boxes is None or not len(boxes)):
             results = self.model.predict(imgsz=self.retry_size, **options)
         return results
+
+
+class LocalProposalGuard:
+    """Use the local detector as a crab-presence check in the preview app."""
+
+    def __init__(self, inference):
+        self.inference = inference
+
+    def info(self):
+        return {"configured": True, "required": True, "policy": "experimental_local_crab_presence"}
+
+    def check(self, image):
+        try:
+            with Image.open(image) as source, self.inference.lock:
+                crop = self.inference._detect_crop(source.convert("RGB"))
+        except (OSError, RuntimeError):
+            return "crab_validation_unavailable"
+        return "no_crab_detected" if crop is None else None
 
 
 def create_preview_app(data_dir=DATA):
@@ -57,6 +77,7 @@ def create_preview_app(data_dir=DATA):
             inference.detector = ProposalDetector(config)
             inference.detection_confidence = config["proposal_confidence"]
             inference.version += f"-yoloe-26m-visual-prototype-conf-{inference.detection_confidence}"
+            app.state.crab_guard = LocalProposalGuard(inference)
             yield
 
     app.router.lifespan_context = lifespan

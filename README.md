@@ -40,6 +40,43 @@ Alternatively: `docker compose up --build`, then open **http://localhost:8080**.
 
 ## What works
 
+### Crab-only vision connector
+
+Species identification requires a separate crab-only check through an OpenAI-compatible
+`/chat/completions` vision endpoint. Configure these server-side settings in `.env`, then restart:
+
+```dotenv
+CRAB_GUARD_BASE_URL=https://api.openai.com/v1
+CRAB_GUARD_API_KEY=your-provider-key
+CRAB_GUARD_MODEL=your-vision-model-id
+```
+
+Choose a model supporting image inputs and strict JSON Schema responses. A local model
+server can use a loopback URL such as `http://127.0.0.1:1234/v1` and a blank key if supported.
+Credentials never go to the browser. Requests use re-encoded, metadata-free image pixels,
+with storage disabled in the request; the configured provider's retention policy still applies.
+The photo picker discloses vision-service processing. No provider call is made until a
+model is configured and identification is requested.
+
+Every API prediction checks the sanitized photo before invoking the species classifier.
+People (including hands), other animals, non-photographic images, and uncertain crab
+subjects are blocked with no species candidates. The UI explicitly identifies non-crab
+uploads. Missing configuration, timeouts, refusals, malformed responses and connector
+failures block identification rather than allowing the crab classifier to guess.
+Saved guesses created before crab-only validation have their species scores hidden
+and must be submitted again for validation.
+Uploads remain private under the existing retention/deletion rules; rejection blocks
+species inference, not private image storage. If the species model itself is absent,
+the existing model-unavailable result is returned without a provider request.
+
+`CRAB_GUARD_TIMEOUT` defaults to 20 seconds. `CRAB_GUARD_MIN_CONFIDENCE` defaults to
+0.95 and cannot be reduced below that value. This is an uncalibrated model self-report,
+not a security guarantee or measured accuracy. Evaluate real crabs, humans, mixed scenes,
+lookalikes, image-text attacks and unknown animals before deployment. Model mistakes
+remain possible. The connector follows the [official OpenAI request format](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+
+### Existing features
+
 - Responsive photo upload/camera selection, field guide, private observation history, corrections, and reviewer queues.
 - Server-side content decoding, size/pixel bounds, approximate image-quality checks, EXIF removal, private sanitized image storage, and optional ClamAV scanning.
 - Cookie sessions, CSRF validation, origin checks, reviewer-key authorization, bounded inference concurrency, and rate limits.

@@ -22,7 +22,7 @@ npm ci
 npm run dev -- --port 3000 --strictPort
 ```
 
-Open `http://localhost:3000` and upload a photo. The separate YOLOv8 crab detector below still needs to be trained. The bundled species classifier and YOLOE prototype are ready for inference.
+Open `http://localhost:3000` and upload a photo. This preview factory checks for crab presence with local YOLOE. The standard API uses its configured crab-only vision connector. The separate YOLOv8 crab detector below still needs to be trained.
 
 ## Set up Windows
 
