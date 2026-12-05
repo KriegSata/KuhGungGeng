@@ -1,0 +1,11 @@
+[
+  {"image": "1K Asian Shore Crab/Varuna_litterata_000195.jpg", "bbox_xyxy": [0,0.20968,1,0.86022]},
+  {"image": "1k Horn-Eyed Ghost Crab (Ocypode ceratophthalma)/Ocypode_ceratophthalma_000105.jpg", "bbox_xyxy": [0.06452,0.26344,0.96774,0.87634]},
+  {"image": "1k Mangrove Land Crab (Cardisoma carnifex)/Cardisoma_carnifex_000090.jpg", "bbox_xyxy": [0.06452,0.16129,0.89919,0.75806]},
+  {"image": "1k Mangrove Land Crab (Cardisoma carnifex)/Cardisoma_carnifex_000433.jpg", "bbox_xyxy": [0.09286,0.47312,0.64286,0.83333]},
+  {"image": "1k Three-Spot Swimming Crab (Portunus sanguinolentus)/Originals/Portunus_sanguinolentus_000031.jpg", "bbox_xyxy": [0.17857,0.34409,0.84524,0.67204]},
+  {"image": "Blue Swimming Crab (Portunus pelagicus)/6251069808795390475.jpg", "bbox_xyxy": [0.02952,0.02688,0.97417,0.92473]},
+  {"image": "Crucifix Crab (Charybdis feriata/6262702822205886584.jpg", "bbox_xyxy": [0.1597,0.09677,0.8289,0.90323]},
+  {"image": "Giant Mud Crab (Scylla serrata)/Picture414.png", "bbox_xyxy": [0.02158,0.05376,0.97842,0.99462]},
+  {"image": "Red Frog Crab _ Spanner Crab (Ranina ranina)/11 (43).png", "bbox_xyxy": [0.03125,0.02688,0.925,0.93011]}
+]

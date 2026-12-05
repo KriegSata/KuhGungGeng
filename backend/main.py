@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import secrets
 import threading
 import time
@@ -17,7 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import Settings
-from .crab_guard import CrabGuard
+from .crab_guard import CONFIG as DETECTOR_CONFIG, CrabValidationUnavailable, LocalCrabDetector, detect_crop
 from .db import Audit, Base, DatasetItem, Feedback, Prediction, SessionRecord, Species, Upload, database
 from .images import sanitize, scan
 from .inference import Inference
@@ -47,7 +48,6 @@ def create_app(settings: Settings | None = None):
     limiter = defaultdict(deque)
     limiter_lock = threading.Lock()
     inference_lock = threading.BoundedSemaphore(2)
-    crab_guard = CrabGuard(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -72,13 +72,27 @@ def create_app(settings: Settings | None = None):
                     db.add(Species(id=document["id"], document=enrich(document)))
         with sessions() as db:
             ids = set(db.scalars(select(Species.id)).all())
+        app.state.detector = None
+        app.state.detector_confidence = None
+        detector_config = None
+        detector_checkpoint = settings.experimental_crab_detector.strip()
+        uses_bundle = bool(settings.model_manifest) and not settings.experimental_classifier
+        if (settings.experimental_classifier and not detector_checkpoint) or uses_bundle:
+            os.environ.setdefault("YOLO_CONFIG_DIR", str(settings.data_dir.resolve() / "ultralytics"))
+            detector_config = json.loads(DETECTOR_CONFIG.read_text(encoding="utf-8"))
+        if detector_config is not None:
+            app.state.detector = LocalCrabDetector(detector_config)
+            app.state.detector_confidence = detector_config["proposal_confidence"]
         if settings.experimental_classifier:
             from .classifier import ExperimentalClassifier
             app.state.inference = ExperimentalClassifier(
                 settings.experimental_classifier, ids,
-                detector_checkpoint=settings.experimental_crab_detector.strip(),
-                detection_confidence=settings.crab_detection_confidence,
+                detector_checkpoint=detector_checkpoint,
+                detection_confidence=app.state.detector_confidence if detector_config else settings.crab_detection_confidence,
+                detector=app.state.detector,
             )
+            # The bundled classifier owns detection and cropping in the same inference call.
+            app.state.detector = None
         else:
             app.state.inference = Inference(settings.model_manifest, ids)
         if settings.app_env == "production":
@@ -88,11 +102,11 @@ def create_app(settings: Settings | None = None):
                     if document.get("identification_status") not in {"verified", "expert_reviewed"} or not document.get("last_reviewed") or not document.get("accepted_taxon_id"):
                         raise RuntimeError("Every released class requires reviewed knowledge and an accepted taxon identifier")
         app.state.sessions = sessions
-        app.state.crab_guard = crab_guard
         yield
         engine.dispose()
 
-    app = FastAPI(title="Shellfie API", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Shellfie API", version="0.1.0", lifespan=lifespan,
+                  docs_url=None, redoc_url=None)
     app.add_middleware(CORSMiddleware, allow_origins=settings.origins, allow_credentials=True,
                        allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-CSRF-Token", "X-Admin-Key"])
 
@@ -195,7 +209,9 @@ def create_app(settings: Settings | None = None):
 
     @app.get("/api/model")
     def model():
-        return {**app.state.inference.info(), "crab_guard": app.state.crab_guard.info()}
+        info = app.state.inference.info()
+        return {**info, "crab_guard": {"configured": info["available"], "required": True,
+                                       "policy": "local_crab_presence"}}
 
     @app.get("/api/species")
     def species():
@@ -252,16 +268,25 @@ def create_app(settings: Settings | None = None):
                 path = uploads_dir / item.object_key
                 if item.expires_at < time.time() or not path.exists():
                     raise HTTPException(410, "Image expired; upload it again")
-                # Gate every prediction on the server, including direct API calls and old uploads.
-                rejection = (app.state.crab_guard.check(path)
-                             if app.state.inference.info()["available"] else None)
+                inference = app.state.inference
+                model_info = inference.info()
+                rejection = None
+                try:
+                    # Separate ONNX bundles use the local detector as a gate.
+                    detector = app.state.detector
+                    if detector is not None and detect_crop(detector, path, app.state.detector_confidence) is None:
+                        rejection = "no_crab_detected"
+                    if rejection is None:
+                        result = inference.predict(path, item.warnings, body.top_k)
+                except CrabValidationUnavailable:
+                    rejection = "crab_validation_unavailable"
                 if rejection:
                     result = {"status": "insufficient_information", "reason": rejection, "candidates": [],
-                              "ood": {"detected": None, "score": None, "method": "vision_crab_guard"}}
-                else:
-                    result = app.state.inference.predict(path, item.warnings, body.top_k)
-                result["image_validation"] = {"policy_version": 1,
-                    "passed": rejection is None and app.state.inference.info()["available"]}
+                              "ood": {"detected": None, "score": None, "method": "local_crab_detection"}}
+                result["image_validation"] = {"policy_version": 2,
+                    "passed": model_info["available"] and result["reason"] not in {
+                        "no_crab_detected", "crab_validation_unavailable",
+                    }}
                 for candidate in result["candidates"]:
                     document = db.get(Species, candidate["species_id"]).document
                     candidate.update({"scientific_name": document["scientific_name"], "english_name": document["english_name"], "names": document["names"],
@@ -269,7 +294,7 @@ def create_app(settings: Settings | None = None):
                                       "knowledge_revision": document["revision"], "sources": document["sources"], "last_reviewed": document["last_reviewed"]})
                 identity = str(uuid.uuid4())
                 result.update({"id": identity, "request_id": request.state.request_id, "upload_id": item.id,
-                               "model_version": app.state.inference.info()["version"], "created_at": time.time(),
+                               "model_version": model_info["version"], "created_at": time.time(),
                                "quality_warnings": item.warnings, "safety_disclaimer": SAFETY_WARNING,
                                "confidence_explanation": result.get("confidence_explanation", "Scores are calibrated relative to supported species, not the probability that a crab is safe or that all other species are excluded."),
                                "suggested_photos": ["dorsal", "side", "claw", "legs", "carapace", "ventral_if_safely_visible"],

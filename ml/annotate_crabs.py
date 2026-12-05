@@ -38,7 +38,9 @@ def prepare_proposer(config_path, dataset, device):
     from ultralytics import YOLOE, settings
 
     models = config_path.parent / "models"
-    models.mkdir(parents=True, exist_ok=True)
+    checkpoint = models / "yoloe-26m-seg.pt"
+    if not checkpoint.is_file():
+        raise FileNotFoundError(f"Local YOLOE checkpoint is missing: {checkpoint}")
     settings.update({"weights_dir": str(models)})
     references = json.loads((config_path.parent / "proposal-references.json").read_text(encoding="utf-8"))
     if not references:
@@ -57,7 +59,7 @@ def prepare_proposer(config_path, dataset, device):
         boxes.append([left + x1 * image.width, top + y1 * image.height,
                       left + x2 * image.width, top + y2 * image.height])
 
-    detector = YOLOE(str(models / "yoloe-26m-seg.pt"))
+    detector = YOLOE(str(checkpoint))
     prompts = {"bboxes": np.array(boxes, dtype="float32"), "cls": np.arange(len(boxes))}
     # Extract the embeddings once and reuse them for the rest of the run.
     detector.predict(source=board, refer_image=board, visual_prompts=prompts,
@@ -66,10 +68,16 @@ def prepare_proposer(config_path, dataset, device):
 
 
 def load_proposer(config_path):
+    checkpoint = config_path.parent / "models" / "yoloe-26m-seg.pt"
+    prompts = config_path.parent / "crab-prompts.npz"
+    for asset in (checkpoint, prompts):
+        if not asset.is_file():
+            raise FileNotFoundError(f"Bundled crab detection asset is missing: {asset}")
+
     from ultralytics import YOLOE
 
-    detector = YOLOE(str(config_path.parent / "models" / "yoloe-26m-seg.pt"))
-    detector.load_prompt_embeddings(config_path.parent / "crab-prompts.npz")
+    detector = YOLOE(str(checkpoint))
+    detector.load_prompt_embeddings(prompts)
     return detector
 
 
