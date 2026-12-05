@@ -144,6 +144,7 @@ function resultTitle(prediction: Prediction) {
 function resultMessage(prediction: Prediction, topSuggestion?: string) {
   switch (prediction.reason) {
     case 'model_unavailable': return 'The identification model is unavailable. Browse the field guide to compare species.';
+    case 'no_crab_detected': return 'No crab was detected. Try a clear photo with the crab in view.';
     case 'poor_image_quality': return topSuggestion
       ? `${topSuggestion} scored highest. Use a clearer photo to check the match.`
       : 'Use a clearer photo to help identify the crab.';

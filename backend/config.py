@@ -1,6 +1,6 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 
 class Settings(BaseSettings):
@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     admin_api_key: str = ""
     model_manifest: str = ""
     experimental_classifier: str = ""
+    experimental_crab_detector: str = ""
+    crab_detection_confidence: float = Field(default=0.35, gt=0, le=1)
     use_bundled_classifier: bool = True
     clamav_host: str = ""
     clamav_port: int = 3310
@@ -27,6 +29,10 @@ class Settings(BaseSettings):
                 Path(__file__).resolve().parents[1]
                 / "runs/classify/crabs-yolov8n-2/weights/best.pt"
             )
+        if self.experimental_crab_detector.strip() and (
+            self.app_env != "development" or not self.experimental_classifier.strip()
+        ):
+            raise ValueError("The experimental crab detector requires a development species classifier")
         return self
 
     @property

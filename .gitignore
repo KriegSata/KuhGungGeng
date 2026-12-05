@@ -1,5 +1,6 @@
 .venv/
 .venv-training/
+.venv-annotation/
 .python/
 runs/
 yolov8n-cls.pt
@@ -18,5 +19,8 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 Crabs/
+/Crab  Pictures/
 crabs_annotations.jsonl
 crabs_annotations.report.json
+/crab-annotator/models/
+/crab-annotator/output/

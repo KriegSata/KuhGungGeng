@@ -1,0 +1,15 @@
+{
+  "dataset_dir": "../Crab  Pictures",
+  "model_path": "models/crab.pt",
+  "classifier_path": "../runs/classify/crabs-yolov8n-2/weights/best.pt",
+  "output_dir": "output",
+  "device": "0",
+  "image_size": 640,
+  "confidence": 0.35,
+  "proposal_image_size": 640,
+  "proposal_retry_image_size": 960,
+  "proposal_confidence": 0.26,
+  "proposal_iou": 0.4,
+  "iou": 0.5,
+  "half_precision": false
+}

@@ -71,6 +71,8 @@ Images become inaccessible after 24 hours; prediction history expires after 30 d
 
 ## Model development
 
+See [local crab annotation](crab-annotator/README.md) for GPU-assisted bounding-box drafts and the optional crab detector that runs before the bundled species classifier.
+
 1. Obtain licensed, expert-reviewed photographs and create a provenance JSONL manifest as described in [the production plan](docs/production-plan.md).
 2. `python -m ml.split curated.jsonl split.jsonl` creates grouped splits. Freeze and audit these assignments; ensure all classes occur in train/validation/calibration/test.
 3. Install optional training dependencies: `pip install -e ".[training]"`.

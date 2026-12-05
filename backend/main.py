@@ -63,7 +63,11 @@ def create_app(settings: Settings | None = None):
             ids = set(db.scalars(select(Species.id)).all())
         if settings.experimental_classifier:
             from .classifier import ExperimentalClassifier
-            app.state.inference = ExperimentalClassifier(settings.experimental_classifier, ids)
+            app.state.inference = ExperimentalClassifier(
+                settings.experimental_classifier, ids,
+                detector_checkpoint=settings.experimental_crab_detector.strip(),
+                detection_confidence=settings.crab_detection_confidence,
+            )
         else:
             app.state.inference = Inference(settings.model_manifest, ids)
         if settings.app_env == "production":

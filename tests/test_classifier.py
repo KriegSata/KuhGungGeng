@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 import pytest
 
 pytest.importorskip('ultralytics', reason='Requires optional training dependencies')
@@ -42,6 +43,44 @@ def test_experimental_checkpoint_is_blocked_in_production(settings):
     with pytest.raises(RuntimeError, match='local development only'):
         with TestClient(create_app(settings)):
             pass
+
+
+def test_crab_detector_gates_and_crops_species_inference(tmp_path, monkeypatch):
+    import torch
+
+    checkpoint = tmp_path / 'species.pt'
+    detector_checkpoint = tmp_path / 'crab.pt'
+    checkpoint.write_bytes(b'species')
+    detector_checkpoint.write_bytes(b'detector')
+    calls = []
+    species = SimpleNamespace(
+        task='classify', names={0: 'a', 1: 'b'},
+        predict=lambda **kwargs: calls.append(kwargs['source'].size) or [
+            SimpleNamespace(probs=SimpleNamespace(data=torch.tensor([.95, .05])))
+        ],
+    )
+    detector = SimpleNamespace(task='detect', names={0: 'crab'},
+                               predict=lambda **kwargs: [SimpleNamespace(boxes=[])])
+    monkeypatch.setattr('backend.classifier.YOLO',
+                        lambda path, **kwargs: species if path == str(checkpoint) else detector)
+    classifier = ExperimentalClassifier(str(checkpoint), {'a', 'b'},
+                                        detector_checkpoint=str(detector_checkpoint))
+    image = Image.new('RGB', (100, 80))
+    result = classifier.predict(image, [], 2)
+    assert result['reason'] == 'no_crab_detected'
+    assert result['candidates'] == []
+    assert calls == []
+
+    class Boxes:
+        conf = torch.tensor([.4, .8])
+        xyxy = torch.tensor([[0, 0, 90, 70], [15, 20, 55, 45]])
+
+        def __len__(self):
+            return len(self.conf)
+
+    detector.predict = lambda **kwargs: [SimpleNamespace(boxes=Boxes())]
+    assert classifier.predict(image, [], 2)['candidates'][0]['species_id'] == 'a'
+    assert calls == [(40, 25)]
 
 
 @pytest.mark.parametrize('configuration', ['example', 'missing', 'legacy_blank'])
