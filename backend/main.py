@@ -18,7 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import Settings
-from .crab_guard import CONFIG as DETECTOR_CONFIG, CrabValidationUnavailable, LocalCrabDetector, detect_crop
+from .crab_guard import CONFIG as DETECTOR_CONFIG, POLICY_VERSION, CrabValidationUnavailable, LocalCrabDetector, predict_subjects
 from .db import Audit, Base, DatasetItem, Feedback, Prediction, SessionRecord, Species, Upload, database
 from .images import sanitize, scan
 from .inference import Inference
@@ -31,12 +31,48 @@ def digest(value: str) -> str:
 
 
 def validated_result(result: dict) -> dict:
-    """Do not present legacy closed-set guesses as validated crab matches."""
+    """Apply the current display policy to both new and saved observations."""
+    if result.get("reason") == "poor_image_quality" and not result.get("subjects"):
+        return {**result, "candidates": []}
     if ((result.get("candidates") or result.get("status") == "identified")
-            and result.get("image_validation", {}).get("passed") is not True):
+            and result.get("image_validation") != {"passed": True, "policy_version": POLICY_VERSION}):
         return {**result, "status": "insufficient_information", "reason": "crab_validation_required",
                 "candidates": [], "ood": {"detected": None, "score": None, "method": "not_evaluated"}}
     return result
+
+
+def public_prediction(result: dict) -> dict:
+    """Publish a crab label or box only when verification and classification agree."""
+    result = validated_result(result)
+    subjects = [subject for subject in result.get("subjects", [])
+                if subject["status"] == "identified" and subject["candidates"]]
+    if result["status"] == "identified" and subjects:
+        return {**result, "subjects": subjects}
+    reason = result.get("reason")
+    if reason in {"ambiguous_species", "out_of_distribution"} or result["status"] == "identified":
+        reason = "crab_not_confirmed"
+    elif reason == "multiple_crabs_in_views":
+        reason = "multiple_subjects_in_views"
+    return {**result, "status": "insufficient_information", "reason": reason,
+            "candidates": [], "subjects": [],
+            "image_validation": {"passed": False, "policy_version": POLICY_VERSION}}
+
+
+def combine_views(views: list[tuple[Upload, dict]]) -> tuple[Upload, dict]:
+    item, primary = views[0]
+    usable = [(upload, result) for upload, result in views
+              if len(result.get("subjects", [])) == 1 and result["candidates"]]
+    multiple_crabs = any(len(result.get("subjects", [])) > 1 for _, result in views)
+    if usable:
+        item, primary = usable[0]
+    elif any(result.get("subjects") for _, result in views):
+        item, primary = next((upload, result) for upload, result in views if result.get("subjects"))
+    conflict = len({result["candidates"][0]["species_id"] for _, result in usable}) > 1
+    if multiple_crabs or conflict:
+        primary = {**primary, "status": "insufficient_information",
+                   "reason": "multiple_crabs_in_views" if multiple_crabs else "conflicting_views",
+                   "candidates": [], "subjects": []}
+    return item, primary
 
 
 def create_app(settings: Settings | None = None):
@@ -264,30 +300,45 @@ def create_app(settings: Settings | None = None):
             raise HTTPException(503, "Inference is busy; retry shortly", headers={"Retry-After": "2"})
         try:
             with sessions.begin() as db:
-                item = owned(db, Upload, body.upload_id, user)
-                path = uploads_dir / item.object_key
-                if item.expires_at < time.time() or not path.exists():
-                    raise HTTPException(410, "Image expired; upload it again")
+                upload_ids = list(dict.fromkeys([body.upload_id, *body.additional_upload_ids]))
+                items = [owned(db, Upload, identity, user) for identity in upload_ids]
+                for item in items:
+                    if item.expires_at < time.time() or not (uploads_dir / item.object_key).exists():
+                        raise HTTPException(410, "Image expired; upload it again")
                 inference = app.state.inference
                 model_info = inference.info()
-                rejection = None
-                try:
-                    # Separate ONNX bundles use the local detector as a gate.
-                    detector = app.state.detector
-                    if detector is not None and detect_crop(detector, path, app.state.detector_confidence) is None:
-                        rejection = "no_crab_detected"
-                    if rejection is None:
-                        result = inference.predict(path, item.warnings, body.top_k)
-                except CrabValidationUnavailable:
-                    rejection = "crab_validation_unavailable"
-                if rejection:
-                    result = {"status": "insufficient_information", "reason": rejection, "candidates": [],
-                              "ood": {"detected": None, "score": None, "method": "local_crab_detection"}}
-                result["image_validation"] = {"policy_version": 2,
-                    "passed": model_info["available"] and result["reason"] not in {
-                        "no_crab_detected", "crab_validation_unavailable",
-                    }}
-                for candidate in result["candidates"]:
+                views = []
+                seen = set()
+                detector = app.state.detector
+                for item in items:
+                    if item.sha256 in seen:
+                        continue
+                    seen.add(item.sha256)
+                    path = uploads_dir / item.object_key
+                    try:
+                        result = (predict_subjects(detector, path, app.state.detector_confidence,
+                                                   item.warnings, body.top_k, inference.predict)
+                                  if detector is not None else inference.predict(path, item.warnings, body.top_k))
+                    except CrabValidationUnavailable:
+                        result = {"status": "insufficient_information", "reason": "crab_validation_unavailable",
+                                  "candidates": [], "ood": {"detected": None, "score": None, "method": "local_crab_detection"}}
+                    result["image_validation"] = {"policy_version": POLICY_VERSION,
+                                                   "passed": bool(result.get("subjects"))}
+                    views.append((item, validated_result(result)))
+                item, result = combine_views(views) if len(views) > 1 else views[0]
+                result = public_prediction(result)
+                if len(upload_ids) > 1:
+                    result["upload_ids"] = upload_ids
+                    if result["candidates"]:
+                        explanation = result.get("confidence_explanation", "")
+                        result["confidence_explanation"] = (
+                            "Scores are from the first usable view. Usable views must agree on the top species. "
+                            + explanation
+                        )
+                candidates = result["candidates"] if not result.get("subjects") else [
+                    candidate for subject in result["subjects"] for candidate in subject["candidates"]
+                ]
+                for candidate in candidates:
                     document = db.get(Species, candidate["species_id"]).document
                     candidate.update({"scientific_name": document["scientific_name"], "english_name": document["english_name"], "names": document["names"],
                                       "toxicity": document.get("toxicity", "unknown"),
@@ -310,7 +361,7 @@ def create_app(settings: Settings | None = None):
             raise HTTPException(422, "Invalid pagination")
         with sessions() as db:
             records = db.scalars(select(Prediction).where(Prediction.owner == user, Prediction.created_at > time.time() - 30 * 86400).order_by(Prediction.created_at.desc()).limit(limit).offset(offset))
-            return {"items": [validated_result(r.result) for r in records], "limit": limit, "offset": offset}
+            return {"items": [public_prediction(r.result) for r in records], "limit": limit, "offset": offset}
 
     @app.get("/api/predictions/{prediction_id}")
     def prediction(prediction_id: str, user: str = Depends(owner)):
@@ -318,7 +369,7 @@ def create_app(settings: Settings | None = None):
             record = owned(db, Prediction, prediction_id, user)
             if record.created_at < time.time() - 30 * 86400:
                 raise HTTPException(410, "Prediction expired")
-            return validated_result(record.result)
+            return public_prediction(record.result)
 
     @app.delete("/api/predictions/{prediction_id}", status_code=204)
     def delete_prediction(prediction_id: str, user: str = Depends(owner)):
@@ -326,10 +377,11 @@ def create_app(settings: Settings | None = None):
             record = owned(db, Prediction, prediction_id, user)
             for feedback in db.scalars(select(Feedback).where(Feedback.prediction_id == record.id)):
                 db.delete(feedback)
-            item = db.get(Upload, record.upload_id)
-            if item:
-                (uploads_dir / item.object_key).unlink(missing_ok=True)
-                db.delete(item)
+            for identity in record.result.get("upload_ids", [record.upload_id]):
+                item = db.get(Upload, identity)
+                if item and item.owner == user:
+                    (uploads_dir / item.object_key).unlink(missing_ok=True)
+                    db.delete(item)
             db.delete(record)
         return Response(status_code=204)
 

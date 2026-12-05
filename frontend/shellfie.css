@@ -1016,3 +1016,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .specimen-page .species-source-grid > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
   .specimen-page .nutrition-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.detected-crab-photo {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto;
+}
+
+.detected-crab-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 28rem;
+}
+
+.detected-crab-photo span {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid white;
+  color: white;
+  text-shadow: 0 1px 3px black;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.detected-crab-photo span[data-selected="true"] {
+  border: 3px solid #2049f5;
+  box-shadow: 0 0 0 1px white;
+}

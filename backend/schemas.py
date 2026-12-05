@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Annotated, Literal
 from pydantic import BaseModel, Field, HttpUrl, field_validator
 
 SAFETY_WARNING = "Do not consume, handle, buy, or harvest a crab based solely on this identification. A photograph cannot establish food safety. Consult a qualified local expert and current local advisories."
@@ -6,6 +6,7 @@ SAFETY_WARNING = "Do not consume, handle, buy, or harvest a crab based solely on
 
 class PredictRequest(BaseModel):
     upload_id: str = Field(min_length=36, max_length=36)
+    additional_upload_ids: list[Annotated[str, Field(min_length=36, max_length=36)]] = Field(default_factory=list, max_length=2)
     top_k: int = Field(default=3, ge=1, le=5)
 
 

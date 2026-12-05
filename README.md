@@ -42,9 +42,9 @@ Alternatively: `docker compose up --build`, then open **http://localhost:8080**.
 
 ### Offline crab detection
 
-Every prediction checks the sanitized photo on the machine running Shellfie. If the detector finds a crab, the bundled species classifier uses the highest-scoring crop. A missing detection or a detector error results in zero species candidates. Missing model files produce a startup error. Restore them from the checkout to start the app.
+Every prediction checks the sanitized photo on the machine running Shellfie. The detector proposes up to five subjects and checks each crop again before passing it to the species classifier. The observation view lets you select individual crabs in a multi-crab photo. Failed detection, failed photo-quality checks, and uncertain species results return zero species candidates for that subject. Missing model files produce a startup error. Restore them from the checkout to start the app.
 
-The local detector estimates crab presence and can miss crabs or accept lookalikes and mixed scenes. Saved guesses created before validation still have their species scores hidden. Uploads follow the existing retention and deletion rules.
+The second pass uses a provisional minimum detector score of 0.60. This rejected the reported shrimp photo in a local regression check, but it can also reject real crabs and still accept other lookalikes. Measure crab recall, false positives on non-crab photos, and per-subject results on independently labeled photos before changing or releasing the model. Saved guesses from older validation policies have their species scores hidden. Uploads follow the existing retention and deletion rules.
 
 ### Existing features
 

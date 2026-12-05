@@ -144,10 +144,13 @@ function resultTitle(prediction: Prediction) {
   if (prediction.reason === 'crab_validation_required') return 'Photo needs crab validation';
   if (prediction.reason === 'model_unavailable') return 'Identification unavailable';
   if (prediction.reason === 'poor_image_quality') return 'Photo quality warning';
+  if (['multiple_crabs_in_views', 'multiple_subjects_in_views'].includes(prediction.reason ?? '')) return 'More than one possible subject';
+  if (prediction.reason === 'conflicting_views') return 'The views disagree';
+  if (['ambiguous_species', 'out_of_distribution'].includes(prediction.reason ?? '')) return 'Crab could not be confirmed';
   return (prediction.candidates[0]?.confidence ?? 0) > .8 ? 'Confident match' : 'Unsure match';
 }
 
-function resultMessage(prediction: Prediction, topSuggestion?: string) {
+function resultMessage(prediction: Prediction) {
   switch (prediction.reason) {
     case 'not_crab': return 'The uploaded photo is not a crab photo. Upload a clear photograph containing only a crab.';
     case 'no_crab_detected': return 'The local model did not detect a crab. Try a clear photograph of the whole crab.';
@@ -156,10 +159,12 @@ function resultMessage(prediction: Prediction, topSuggestion?: string) {
     case 'crab_validation_unavailable': return 'We could not validate this photo, so identification was blocked. Please try again later.';
     case 'crab_validation_required': return 'This saved result was created before crab-only validation. Its species scores have been hidden. Submit the photo again to validate it.';
     case 'model_unavailable': return 'The identification model is unavailable. Browse the field guide to compare species.';
-    case 'poor_image_quality': return topSuggestion
-      ? `${topSuggestion} scored highest. Use a clearer photo to check the match.`
-      : 'Use a clearer photo to help identify the crab.';
-    case 'ambiguous_species': return 'The model could not settle on one species.';
+    case 'poor_image_quality': return 'Use a clearer photo to help identify the crab.';
+    case 'ambiguous_species':
+    case 'out_of_distribution': return 'The photo did not provide enough evidence to verify a crab.';
+    case 'multiple_crabs_in_views':
+    case 'multiple_subjects_in_views': return 'For a multi-photo identification, use photos showing one crab at a time.';
+    case 'conflicting_views': return 'The photos suggest different species. Try clearer views of the same crab.';
     case null: return 'Look at the same part of both crabs and compare what you can see.';
     default: return 'The model needs more information. Try another view of the crab.';
   }
@@ -197,6 +202,7 @@ async function photoDimensions(file: File) {
 
 function usePhotoIdentification(onIdentified: (prediction: Prediction) => void) {
   const [photo, setPhoto] = useState<PhotoSelection>();
+  const [extraPhotos, setExtraPhotos] = useState<PhotoSelection[]>([]);
   const [preview, setPreview] = useState('');
   const [stage, setStage] = useState<PhotoStage>();
   const [photoError, setPhotoError] = useState('');
@@ -209,19 +215,23 @@ function usePhotoIdentification(onIdentified: (prediction: Prediction) => void) 
     return () => URL.revokeObjectURL(url);
   }, [photo?.file]);
 
-  async function preparePhoto(file: File) {
+  async function preparePhotos(files: File[], append = false) {
     if (activity.current) return;
     activity.current = true;
     setPhotoError('');
     setStage('preparing');
     try {
-      const invalid = validateFile(file);
-      if (invalid) throw new Error(invalid);
-      const {width, height} = await photoDimensions(file);
-      if (Math.min(width, height) < 224 || width * height > 24_000_000 || Math.max(width, height) > 12000) {
-        throw new Error('Use a photo at least 224 × 224 pixels, up to 24 megapixels and 12,000 pixels on either side.');
+      if (append && extraPhotos.length + files.length > 2) throw new Error('Add up to two more photos.');
+      for (const file of files) {
+        const invalid = validateFile(file);
+        if (invalid) throw new Error(invalid);
+        const {width, height} = await photoDimensions(file);
+        if (Math.min(width, height) < 224 || width * height > 24_000_000 || Math.max(width, height) > 12000) {
+          throw new Error('Use a photo at least 224 × 224 pixels, up to 24 megapixels and 12,000 pixels on either side.');
+        }
       }
-      setPhoto({file});
+      if (append) setExtraPhotos([...extraPhotos, ...files.map(file => ({file}))]);
+      else setPhoto({file: files[0]});
     } catch (error) {
       setPhotoError((error as Error).message);
     } finally {
@@ -235,7 +245,7 @@ function usePhotoIdentification(onIdentified: (prediction: Prediction) => void) 
     const sourceRoute = currentRoute();
     activity.current = true;
     setPhotoError('');
-    setStage(photo.uploadId ? 'analyzing' : 'uploading');
+    setStage(photo.uploadId && extraPhotos.every(extra => extra.uploadId) ? 'analyzing' : 'uploading');
     try {
       await startSession();
       let uploadId = photo.uploadId;
@@ -245,14 +255,32 @@ function usePhotoIdentification(onIdentified: (prediction: Prediction) => void) 
         ({id: uploadId} = await api<{id: string}>('/uploads', {method: 'POST', body: form}));
         setPhoto({...photo, uploadId});
       }
+      const additionalUploadIds = [];
+      const uploadedExtras = [...extraPhotos];
+      for (const [index, extra] of extraPhotos.entries()) {
+        let id = extra.uploadId;
+        if (!id) {
+          const form = new FormData();
+          form.append('file', extra.file);
+          ({id} = await api<{id: string}>('/uploads', {method: 'POST', body: form}));
+          uploadedExtras[index] = {...extra, uploadId: id};
+          setExtraPhotos([...uploadedExtras]);
+        }
+        additionalUploadIds.push(id);
+      }
       setStage('analyzing');
-      const prediction = await api<Prediction>('/predictions', {method: 'POST', body: JSON.stringify({upload_id: uploadId, top_k: 3})});
+      const prediction = await api<Prediction>('/predictions', {method: 'POST', body: JSON.stringify({
+        upload_id: uploadId, top_k: 3, ...(additionalUploadIds.length && {additional_upload_ids: additionalUploadIds}),
+      })});
       if (currentRoute() === sourceRoute) {
         onIdentified(prediction);
         location.hash = observationLink(prediction.id);
       }
     } catch (error) {
-      if (error instanceof ApiError && error.status === 410) setPhoto({...photo, uploadId: undefined});
+      if (error instanceof ApiError && error.status === 410) {
+        setPhoto({...photo, uploadId: undefined});
+        setExtraPhotos(extraPhotos.map(({file}) => ({file})));
+      }
       setPhotoError((error as Error).message);
     } finally {
       setStage(undefined);
@@ -261,11 +289,16 @@ function usePhotoIdentification(onIdentified: (prediction: Prediction) => void) 
   }
 
   return {
-    photo, preview, stage, error: photoError,
-    onFile: (file: File) => void preparePhoto(file),
+    photo, extraPhotos, preview, stage, error: photoError,
+    onFile: (file: File) => void preparePhotos([file]),
+    onAddPhotos: (files: File[]) => {if (files.length) void preparePhotos(files, true);},
+    onRemoveExtra: (index: number) => {
+      if (!activity.current) setExtraPhotos(extraPhotos.filter((_, position) => position !== index));
+    },
     onRemove: () => {
       if (activity.current) return;
       setPhoto(undefined);
+      setExtraPhotos([]);
       setPhotoError('');
     },
     onSubmit: () => void submitPhoto(),
@@ -527,8 +560,9 @@ function FeaturedCarousel({species, onOpen}: {species: Species[]; onOpen: () => 
 
 type PhotoPickerProps = ReturnType<typeof usePhotoIdentification> & {model: Resource<Model>; retryModel: () => void};
 
-function PhotoPicker({photo, preview, stage, error, model, retryModel, onFile, onRemove, onSubmit, retake = false}: PhotoPickerProps & {retake?: boolean}) {
+function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryModel, onFile, onAddPhotos, onRemoveExtra, onRemove, onSubmit, retake = false}: PhotoPickerProps & {retake?: boolean}) {
   const library = useRef<HTMLInputElement>(null);
+  const extraLibrary = useRef<HTMLInputElement>(null);
   const previewImage = useRef<HTMLImageElement>(null);
   const uploadButton = useRef<HTMLButtonElement>(null);
   const cameraButton = useRef<HTMLButtonElement>(null);
@@ -583,7 +617,22 @@ function PhotoPicker({photo, preview, stage, error, model, retryModel, onFile, o
         (retake ? cameraButton : uploadButton).current?.focus({preventScroll: true});
       }}><X size={17} aria-hidden="true"/></button>
     </figure>}
+    {photo && <>
+      <input ref={extraLibrary} type="file" multiple hidden accept="image/jpeg,image/png,image/webp"
+        aria-label="Choose additional crab photos" onChange={event => {
+          onAddPhotos(Array.from(event.currentTarget.files ?? []));
+          event.currentTarget.value = '';
+        }}/>
+      {extraPhotos.length > 0 && <ul aria-label="Additional photos">
+        {extraPhotos.map(({file}, index) => <li key={index}>{file.name}{' '}
+          <button type="button" className="secondary" disabled={!!stage}
+            aria-label={`Remove additional photo ${index + 1}`} onClick={() => onRemoveExtra(index)}>Remove</button>
+        </li>)}
+      </ul>}
+    </>}
     <div className="capture-buttons">
+      {photo && extraPhotos.length < 2 && <button type="button" className="secondary" disabled={!!stage}
+        onClick={() => extraLibrary.current?.click()}><ImagePlus size={19}/> Add another view</button>}
       {photo && <button className="primary capture-submit" disabled={!!stage || model.status !== 'ready'} onClick={onSubmit}>
         Identify crab <ArrowRight size={18}/>
       </button>}
@@ -594,6 +643,7 @@ function PhotoPicker({photo, preview, stage, error, model, retryModel, onFile, o
         <ImagePlus size={19}/>{photo ? 'Change photo' : 'Upload photo'}
       </button>}
     </div>
+    {photo && <p className="capture-privacy">Add up to two more views of the same crab, such as the front or side.</p>}
     {stage && <p className="capture-status" role="status"><LoaderCircle className="spin" size={18}/>{stages[stage]}</p>}
     {error && <p className="capture-error" role="alert">{error}</p>}
     {photo && <CaptureModelStatus model={model} retryModel={retryModel}/>}
@@ -915,13 +965,20 @@ function ObservationPage({id, prediction, species, model, retryModel, candidateI
   onSelect: (id: string) => void; onSpecies: (id: string) => void; onIdentified: (prediction: Prediction) => void;
 }) {
   const [record, retry] = useResource<Prediction>(prediction ? null : '/predictions/' + id, true);
-  const result = prediction ?? (record.status === 'ready' ? record.data : undefined);
+  const observation = prediction ?? (record.status === 'ready' ? record.data : undefined);
+  const [selectedSubject, setSelectedSubject] = useState<{id: string; index: number}>();
   const [view, setView] = useState<'input' | 'reference'>(candidateId ? 'reference' : 'input');
   const [showFeature, setShowFeature] = useState(false);
   const [failedReferenceSrc, setFailedReferenceSrc] = useState<string>();
   const referenceFrameId = useId();
   const retakePicker = usePhotoIdentification(onIdentified);
-  if (!result) return <LoadState state={record} label="Loading the observation…" retry={retry}/>;
+  if (!observation) return <LoadState state={record} label="Loading the observation…" retry={retry}/>;
+  const subjects = observation.subjects ?? [];
+  const subjectIndex = selectedSubject?.id === id ? selectedSubject.index
+    : Math.max(0, subjects.findIndex(subject => subject.status === 'identified'));
+  const subject = subjects[subjectIndex];
+  const result = {...observation, ...subject};
+  if (result.reason === 'poor_image_quality') result.candidates = [];
   const example = species.find(item => item.id === exampleFor(result.id));
   const candidate = result.candidates.find(item => item.species_id === candidateId) ?? result.candidates[0];
   const reference = candidate && species.find(item => item.id === candidate.species_id);
@@ -942,7 +999,25 @@ function ObservationPage({id, prediction, species, model, retryModel, candidateI
   return <article className="shell-page observation-page">
     <a className="back-link" href={observations}><ChevronLeft size={18}/> My observations</a>
     <h1>{resultTitle(result)}</h1>
-    <p className="shell-lead">{resultMessage(result, matches[0]?.name)}</p>
+    <p className="shell-lead">{resultMessage(result)}</p>
+    {subjects.length > 1 && <section aria-label="Detected crabs">
+      <div className="comparison-candidates" role="group" aria-label="Select a crab">
+        {subjects.map((_, index) => <button type="button" className="match-candidate" key={index}
+          aria-pressed={subjectIndex === index} onClick={() => {
+            setSelectedSubject({id, index});
+            setShowFeature(false);
+            setFailedReferenceSrc(undefined);
+            setView('input');
+          }}>Crab {index + 1}</button>)}
+      </div>
+      {!expired && <div className="detected-crab-photo">
+        <img src={observationPhotoUrl(result.upload_id)} alt="Uploaded photo with numbered crab detections"/>
+        {subjects.map(({bounds: [left, top, right, bottom]}, index) =>
+          <span key={index} aria-hidden="true" data-selected={index === subjectIndex}
+            style={{left: `${left * 100}%`, top: `${top * 100}%`, width: `${(right - left) * 100}%`,
+              height: `${(bottom - top) * 100}%`}}>{index + 1}</span>)}
+      </div>}
+    </section>}
     {photoTip && <section className="result-photo-tip" aria-labelledby="result-photo-tip-heading">
       <span className="result-photo-tip-icon"><Lightbulb size={21} aria-hidden="true"/></span>
       <div>
@@ -1022,7 +1097,15 @@ function ObservationPage({id, prediction, species, model, retryModel, candidateI
         <a className="secondary" href={photoTips}>Photo tips</a>
       </div>
     </>}
-    {result.reason === 'poor_image_quality' && candidate && !photoTip?.retake && <a className="secondary" href={guide}>Try another photo</a>}
+    {!expired && !!result.upload_ids?.some(uploadId => uploadId !== result.upload_id) &&
+      <section aria-label="Additional submitted photos">
+        <h2>Additional submitted photos</h2>
+        <div className="comparison-grid">
+          {result.upload_ids.filter(uploadId => uploadId !== result.upload_id).map((uploadId, index) =>
+            <ObservationPhoto key={uploadId} prediction={{...result, upload_id: uploadId}}
+              alt={`Additional submitted view ${index + 1}`} lazy/>)}
+        </div>
+      </section>}
     <div className="observation-overview">
       {reference && <SpeciesFacts key={reference.id} species={reference} onMore={() => onSpecies(reference.id)}/>}
       <div className="observation-support">
@@ -1036,7 +1119,7 @@ function ObservationPage({id, prediction, species, model, retryModel, candidateI
             <li key={angle}>{photoAngleLabels[angle] ?? words(angle)}</li>)}</ul>}
           <p>{result.safety_disclaimer}</p>
         </ResultDisclosure>
-        <Correction species={species} prediction={result}/>
+        {subjects.length < 2 && <Correction species={species} prediction={result}/>}
       </div>
     </div>
   </article>;

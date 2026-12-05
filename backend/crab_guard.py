@@ -1,12 +1,13 @@
 """Crab presence validation using the bundled local YOLOE model."""
 
-from math import ceil, floor
+from math import ceil, floor, isfinite
 import os
 from threading import Lock
 
 from PIL import Image
 
 from ml.annotate_crabs import CONFIG, load_proposer
+from .images import photo_warnings
 
 
 # Ultralytics reads these settings on import.
@@ -40,22 +41,61 @@ class LocalCrabDetector:
         return results
 
 
-def detect_crop(detector, image, confidence):
-    """Return the highest-confidence crab crop, or None when no box passes."""
+POLICY_VERSION = 3
+MIN_VERIFICATION_CONFIDENCE = 0.60
+MAX_SUBJECTS = 5
+
+
+def _boxes(detector, image, confidence):
     try:
-        if not isinstance(image, Image.Image):
-            with Image.open(image) as source:
-                image = source.convert("RGB")
         result = detector.predict(source=image, imgsz=640, device="cpu",
                                   conf=confidence, verbose=False)[0]
-    except (OSError, RuntimeError, ValueError) as error:
+        boxes = result.boxes
+        if boxes is None or not len(boxes):
+            return []
+        proposals = []
+        for coordinates, score in zip(boxes.xyxy.tolist(), boxes.conf.tolist(), strict=True):
+            if not all(map(isfinite, (*coordinates, score))):
+                raise ValueError("Nonfinite detection")
+            left, top, right, bottom = coordinates
+            bounds = (max(0, floor(left)), max(0, floor(top)),
+                      min(image.width, ceil(right)), min(image.height, ceil(bottom)))
+            if score >= confidence and bounds[0] < bounds[2] and bounds[1] < bounds[3]:
+                proposals.append((score, bounds))
+        return sorted(proposals, reverse=True)
+    except (OSError, RuntimeError, ValueError, IndexError) as error:
         raise CrabValidationUnavailable("Local crab detection failed") from error
-    boxes = result.boxes
-    if boxes is None or not len(boxes):
-        return None
-    left, top, right, bottom = boxes.xyxy[int(boxes.conf.argmax().item())].tolist()
-    crop = (max(0, floor(left)), max(0, floor(top)),
-            min(image.width, ceil(right)), min(image.height, ceil(bottom)))
-    if crop[0] >= crop[2] or crop[1] >= crop[3]:
-        return None
-    return image.crop(crop)
+
+
+def verified_crops(detector, image, confidence):
+    """Require a second detection on each proposed crop before classification."""
+    if not isinstance(image, Image.Image):
+        try:
+            with Image.open(image) as source:
+                image = source.convert("RGB")
+        except OSError as error:
+            raise CrabValidationUnavailable("Could not read the photo for detection") from error
+    threshold = max(confidence, MIN_VERIFICATION_CONFIDENCE)
+    for _, (left, top, right, bottom) in _boxes(detector, image, confidence)[:MAX_SUBJECTS]:
+        crop = image.crop((left, top, right, bottom))
+        if _boxes(detector, crop, threshold):
+            yield ([left / image.width, top / image.height,
+                    right / image.width, bottom / image.height], crop)
+
+
+def predict_subjects(detector, image, confidence, quality, top_k, classify):
+    subjects = []
+    crops = list(verified_crops(detector, image, confidence))
+    for bounds, crop in crops:
+        warnings = photo_warnings(crop) if len(crops) > 1 else quality
+        result = classify(crop, warnings, top_k)
+        if result["status"] != "identified":
+            result["candidates"] = []
+            if result["reason"] == "no_crab_detected":
+                result["reason"] = "ambiguous_species"
+        subjects.append({**result, "bounds": bounds, "quality_warnings": warnings})
+    if not subjects:
+        return {"status": "insufficient_information", "reason": "no_crab_detected",
+                "candidates": [], "ood": {"detected": None, "score": None, "method": "not_evaluated"}}
+    primary = next((subject for subject in subjects if subject["status"] == "identified"), subjects[0])
+    return {**{key: value for key, value in primary.items() if key != "bounds"}, "subjects": subjects}
