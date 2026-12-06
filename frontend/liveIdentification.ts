@@ -3,7 +3,7 @@ import type {RefObject} from 'react';
 import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
-type Subject = {bounds: Bounds; species_id: string; name: string};
+type Subject = {bounds: Bounds; species_id: string | null; name: string | null};
 type Track = Subject & {id: number; agreement: number};
 type LiveResult = {subjects: Subject[]; reason: string | null};
 
@@ -30,7 +30,7 @@ export function updateTracks(previous: Track[], subjects: Subject[], nextId: () 
   return subjects.map((subject, index) => {
     const track = assigned.get(index);
     return {...subject, id: track?.id ?? nextId(),
-      agreement: track?.species_id === subject.species_id ? track.agreement + 1 : 1};
+      agreement: !subject.species_id ? 0 : track?.species_id === subject.species_id ? track.agreement + 1 : 1};
   });
 }
 
@@ -91,7 +91,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         latest = updateTracks(latest, result.subjects, () => ++identity);
         setTracks(latest);
         const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement).map(track => track.name))];
-        setMessage(names.length ? names.join(', ') : latest.length ? 'Checking species…'
+        setMessage(names.length ? names.join(', ') : latest.length ? 'Crab detected. Checking species…'
           : result.reason === 'poor_image_quality' ? 'Hold steady and use even light.'
           : 'No crab confirmed. Keep the whole crab in view.');
         window.clearTimeout(expires);

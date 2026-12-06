@@ -118,9 +118,11 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
         {tracks.map(({id, bounds: [left, top, right, bottom], name, agreement}) =>
           <div className="live-camera-box" key={id}
             data-confirmed={agreement >= requiredAgreement}
+            data-tag-inside={top < .09}
+            data-tag-right={left > .55}
             style={{left: `${left * 100}%`, top: `${top * 100}%`,
               width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`}}>
-            {agreement >= requiredAgreement && <span>{name}</span>}
+            <span>{agreement >= requiredAgreement && name ? name : 'CRAB'}</span>
           </div>)}
       </div>}
       {!ready && !error && <p role="status">Allow camera access to see the live preview.</p>}

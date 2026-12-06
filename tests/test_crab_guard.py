@@ -13,7 +13,7 @@ from backend.main import public_prediction
 from ml.annotate_crabs import load_proposer
 
 
-def test_live_frames_use_crab_policy_without_saving_observations(client, photo):
+def test_live_frames_use_crab_policy_without_saving_observations(client, photo, settings):
     inference = Mock()
     inference.info.return_value = {"available": True}
     candidates = [{"species_id": "scylla-serrata", "confidence": .95}]
@@ -23,6 +23,10 @@ def test_live_frames_use_crab_policy_without_saving_observations(client, photo):
             {"status": "insufficient_information", "bounds": [0, 0, .1, .1], "candidates": []},
         ]},
         {"status": "insufficient_information", "reason": "no_crab_detected", "candidates": []},
+        {"status": "insufficient_information", "reason": "ambiguous_species", "candidates": [], "subjects": [
+            {"status": "insufficient_information", "reason": "ambiguous_species",
+             "bounds": [.2, .3, .7, .8], "candidates": []},
+        ]},
     ]
     client.app.state.inference = inference
     frame = {"file": ("frame.jpg", photo, "image/jpeg")}
@@ -33,6 +37,12 @@ def test_live_frames_use_crab_policy_without_saving_observations(client, photo):
         {"species_id": "scylla-serrata", "name": "Giant mud crab", "bounds": [.2, .3, .7, .8]},
     ]}
     assert client.post("/api/live-identification", files=frame).json() == {"subjects": [], "reason": "no_crab_detected"}
+    settings.experimental_crab_verifier = "configured-by-test"
+    assert client.post("/api/live-identification", files=frame).json() == {
+        "reason": "ambiguous_species", "subjects": [
+            {"bounds": [.2, .3, .7, .8], "species_id": None, "name": None},
+        ],
+    }
     with client.app.state.sessions() as db:
         assert db.scalars(select(Upload)).first() is None
         assert db.scalars(select(Prediction)).first() is None

@@ -13,6 +13,9 @@ describe('live tracking', () => {
     expect(third.map(track => [track.id, track.agreement])).toEqual([[1, requiredAgreement], [2, requiredAgreement]]);
     const changed = updateTracks(third, [{...mud, species_id: 'different'}], nextId);
     expect(changed.map(track => [track.id, track.agreement])).toEqual([[1, 1]]);
+    const uncertain = updateTracks(third, [{...mud, species_id: null, name: null}], nextId);
+    expect(uncertain.map(track => [track.id, track.agreement])).toEqual([[1, 0]]);
+    expect(updateTracks(uncertain, [mud], nextId)[0].agreement).toBe(1);
     expect(updateTracks(changed, [], nextId)).toEqual([]);
     expect(updateTracks([], [mud], nextId)[0].id).toBe(3);
   });

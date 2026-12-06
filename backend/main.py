@@ -329,14 +329,18 @@ def create_app(settings: Settings | None = None):
             details = sanitize(content, sanitized, settings)
             sanitized.seek(0)
             with Image.open(sanitized) as image:
-                result = public_prediction(inspect_photo(image, details["warnings"], 1))
+                result = inspect_photo(image, details["warnings"], 1)
+        has_independent_verifier = bool(settings.experimental_crab_verifier)
         with sessions() as db:
             subjects = []
-            for subject in result["subjects"]:
-                identity = subject["candidates"][0]["species_id"]
-                species = db.get(Species, identity).document
-                subjects.append({"bounds": subject["bounds"], "species_id": identity,
-                                 "name": species.get("english_name") or species["scientific_name"]})
+            for subject in result.get("subjects", []):
+                if subject["status"] == "identified" and subject["candidates"]:
+                    identity = subject["candidates"][0]["species_id"]
+                    species = db.get(Species, identity).document
+                    subjects.append({"bounds": subject["bounds"], "species_id": identity,
+                                     "name": species.get("english_name") or species["scientific_name"]})
+                elif has_independent_verifier and subject.get("reason") == "ambiguous_species":
+                    subjects.append({"bounds": subject["bounds"], "species_id": None, "name": None})
         return {"subjects": subjects, "reason": result["reason"]}
 
     @app.post("/api/live-identification", dependencies=[Depends(live_rate)])

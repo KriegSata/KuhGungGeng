@@ -35,7 +35,8 @@ Open **http://127.0.0.1:5173**. The API schema is at **http://127.0.0.1:8000/ope
 For a classroom demo, use **Take a photo** or **Upload photo** from the field guide, then select **Identify crab**. Switch between the model's suggestions to compare them with your photo. The result is available under **My observations**.
 
 Select **Live camera** in the field guide to track verified crabs across sampled frames.
-The camera shows a species name after three consecutive matching checks on a track.
+The camera draws a yellow **CRAB** box on a verified subject and shows its species
+name after three consecutive matching checks on that track.
 Live frames do not create observations. Use **Capture photo** to start a saved
 identification from the camera.
 
