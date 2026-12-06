@@ -607,6 +607,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .camera-frame { position: relative; display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 4 / 3; max-height: 53svh; border-radius: 12px; background: var(--ink); color: white; }
 .camera-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
 .camera-frame[data-ready="true"] video { opacity: 1; }
+.live-camera-overlay { position: relative; pointer-events: none; overflow: hidden; }
+.live-camera-box { position: absolute; border: 2px dashed #fff; box-shadow: 0 0 0 1px #101c34; border-radius: 6px; }
+.live-camera-box[data-confirmed="true"] { border: 2px solid #7fe8ff; }
+.live-camera-box span {
+  position: absolute; top: 0; left: 0; min-width: max-content; max-width: 180px;
+  padding: 3px 7px; border-radius: 0 0 6px 0; background: #101c34; color: #fff; font-size: 13px; font-weight: 700;
+}
 .camera-frame p { max-width: 24ch; margin: 0; padding: 12px; text-align: center; }
 .camera-capture .camera-message { margin: 12px 0; color: var(--muted); font-size: 15px; }
 .camera-capture .camera-message[role="alert"] { color: #8a2c1e; }

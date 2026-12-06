@@ -566,7 +566,7 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
   const previewImage = useRef<HTMLImageElement>(null);
   const uploadButton = useRef<HTMLButtonElement>(null);
   const cameraButton = useRef<HTMLButtonElement>(null);
-  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraMode, setCameraMode] = useState<'photo' | 'live'>();
   const tipsDialog = useRef<HTMLDialogElement>(null);
   const pendingPhotoAction = useRef<(() => void) | null>(null);
   const [skipTips, setSkipTips] = useState(false);
@@ -636,9 +636,11 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
       {photo && <button className="primary capture-submit" disabled={!!stage || model.status !== 'ready'} onClick={onSubmit}>
         Identify crab <ArrowRight size={18}/>
       </button>}
-      <button ref={cameraButton} className={photo ? 'secondary' : 'primary'} disabled={!!stage} onClick={() => withPhotoTips(() => setCameraOpen(true))}>
+      <button ref={cameraButton} className={photo ? 'secondary' : 'primary'} disabled={!!stage} onClick={() => withPhotoTips(() => setCameraMode('photo'))}>
         <Camera size={19}/>{retake || photo ? 'Retake photo' : 'Take a photo'}
       </button>
+      {!retake && <button type="button" className="secondary" disabled={!!stage || model.status !== 'ready' || !model.data.available}
+        onClick={() => setCameraMode('live')}><Focus size={19} aria-hidden="true"/> Live camera</button>}
       {(!retake || photo) && <button ref={uploadButton} className="secondary" disabled={!!stage} onClick={() => withPhotoTips(() => library.current?.click())}>
         <ImagePlus size={19}/>{photo ? 'Change photo' : 'Upload photo'}
       </button>}
@@ -665,7 +667,8 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
         <button type="button" className="primary" onClick={continuePhotoAction}>Continue</button>
       </div>
     </dialog>
-    {cameraOpen && <CameraCapture onClose={() => setCameraOpen(false)} onPhoto={onFile} onUpload={() => library.current?.click()}/>}
+    {cameraMode && <CameraCapture live={cameraMode === 'live'} onClose={() => setCameraMode(undefined)}
+      onPhoto={onFile} onUpload={() => library.current?.click()}/>}
   </div>;
 }
 

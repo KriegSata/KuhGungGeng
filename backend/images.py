@@ -52,7 +52,7 @@ def photo_warnings(image: Image.Image) -> list[str]:
     return flags
 
 
-def sanitize(content: bytes, destination: Path, settings: Settings) -> dict:
+def sanitize(content: bytes, destination: Path | io.BytesIO, settings: Settings) -> dict:
     Image.MAX_IMAGE_PIXELS = settings.max_pixels
     try:
         with warnings.catch_warnings():
@@ -72,7 +72,8 @@ def sanitize(content: bytes, destination: Path, settings: Settings) -> dict:
                 rgb.thumbnail((2048, 2048))
                 clean = Image.fromarray(np.asarray(rgb))
                 clean.save(destination, "JPEG", quality=90)
+        cleaned = destination.getbuffer() if isinstance(destination, io.BytesIO) else destination.read_bytes()
         return {"width": width, "height": height, "warnings": flags,
-                "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()}
+                "sha256": hashlib.sha256(cleaned).hexdigest()}
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         raise HTTPException(422, "Invalid, damaged, or excessively large image") from exc

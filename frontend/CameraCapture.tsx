@@ -1,5 +1,6 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useId, useRef, useState} from 'react';
 import {Camera, ImagePlus, X} from 'lucide-react';
+import {captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
 
 function cameraError(error: unknown) {
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';
@@ -11,14 +12,38 @@ function cameraError(error: unknown) {
   return 'The camera could not start. Try again or upload a photo.';
 }
 
-export default function CameraCapture({onClose, onPhoto, onUpload}: {
-  onClose: () => void; onPhoto: (photo: File) => void; onUpload: () => void;
+export default function CameraCapture({onClose, onPhoto, onUpload, live = false}: {
+  onClose: () => void; onPhoto: (photo: File) => void; onUpload: () => void; live?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const preview = useRef<HTMLVideoElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const headingId = useId();
   const [ready, setReady] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [overlay, setOverlay] = useState({width: 0, height: 0});
+  const {tracks, message} = useLiveIdentification(preview, live && ready && !error);
+
+  useEffect(() => {
+    const video = preview.current;
+    const container = frame.current;
+    if (!live || !ready || !video || !container) return;
+    const measure = () => {
+      const {videoWidth: width, videoHeight: height} = video;
+      if (!width || !height) return;
+      const scale = Math.min(container.clientWidth / width, container.clientHeight / height);
+      setOverlay({width: width * scale, height: height * scale});
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    video.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      video.removeEventListener('resize', measure);
+    };
+  }, [live, ready]);
 
   useEffect(() => {
     const modal = dialog.current;
@@ -62,54 +87,47 @@ export default function CameraCapture({onClose, onPhoto, onUpload}: {
     onClose();
   }
 
-  function takePhoto() {
+  async function takePhoto() {
     const video = preview.current;
     if (!video || !video.videoWidth || !video.videoHeight || saving) return;
-    const canvas = document.createElement('canvas');
-    const scale = Math.min(1, 2048 / Math.max(video.videoWidth, video.videoHeight));
-    canvas.width = Math.round(video.videoWidth * scale);
-    canvas.height = Math.round(video.videoHeight * scale);
-    const context = canvas.getContext('2d');
-    if (!context) {
-      setError('Could not capture this frame. You can upload a photo instead.');
-      return;
-    }
     setSaving(true);
     setError('');
-    function showCaptureError() {
+    try {
+      const blob = await captureFrame(video, 2048, .9);
+      if (!dialog.current?.open) return;
+      close();
+      onPhoto(new File([blob], 'shellfie-camera.jpg', {type: 'image/jpeg'}));
+    } catch {
+      if (!dialog.current?.open) return;
       setError('Could not save this frame. Try taking the photo again.');
       setSaving(false);
     }
-    try {
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob(blob => {
-        if (!dialog.current?.open) return;
-        if (!blob) {
-          showCaptureError();
-          return;
-        }
-        close();
-        onPhoto(new File([blob], 'shellfie-camera.jpg', {type: 'image/jpeg'}));
-      }, 'image/jpeg', .9);
-    } catch {
-      showCaptureError();
-    }
   }
 
-  return <dialog ref={dialog} className="camera-capture" aria-labelledby="camera-heading" onCancel={event => {
+  return <dialog ref={dialog} className="camera-capture" aria-labelledby={headingId} onCancel={event => {
     event.preventDefault();
     close();
   }}>
     <header className="camera-toolbar">
-      <h2 id="camera-heading">Take a crab photo</h2>
+      <h2 id={headingId}>{live ? 'Live crab identification' : 'Take a crab photo'}</h2>
       <button type="button" autoFocus className="camera-close" aria-label="Close camera" onClick={close}><X size={20}/></button>
     </header>
-    <div className="camera-frame" data-ready={ready}>
+    <div ref={frame} className="camera-frame" data-ready={ready}>
       <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview" onLoadedData={() => setReady(true)}/>
+      {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
+        {tracks.map(({id, bounds: [left, top, right, bottom], name, agreement}) =>
+          <div className="live-camera-box" key={id}
+            data-confirmed={agreement >= requiredAgreement}
+            style={{left: `${left * 100}%`, top: `${top * 100}%`,
+              width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`}}>
+            {agreement >= requiredAgreement && <span>{name}</span>}
+          </div>)}
+      </div>}
       {!ready && !error && <p role="status">Allow camera access to see the live preview.</p>}
       {!ready && error && <Camera size={32} aria-hidden="true"/>}
     </div>
     {error ? <p className="camera-message" role="alert">{error}</p>
+      : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
       : <p className="camera-message">Keep the whole crab in view.</p>}
     <div className="camera-actions">
       <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
