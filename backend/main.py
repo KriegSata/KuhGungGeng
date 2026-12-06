@@ -1,4 +1,5 @@
 import hashlib
+from io import BytesIO
 import json
 import os
 import secrets
@@ -13,6 +14,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, Up
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
+from PIL import Image
 from sqlalchemy import select, text
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -192,8 +194,14 @@ def create_app(settings: Settings | None = None):
         return JSONResponse({"request_id": getattr(request.state, "request_id", None), "error": {"code": "internal_error", "message": "Processing failed. Please retry or contact support with the request ID."}}, 500)
 
     def rate(request: Request):
+        check_rate(request, "photos", settings.rate_limit)
+
+    def live_rate(request: Request):
+        check_rate(request, "live", 60)
+
+    def check_rate(request: Request, group: str, limit: int):
         # Do not trust caller-supplied X-Forwarded-For. Production ingress limits also required.
-        key = request.client.host if request.client else "unknown"
+        key = (group, request.client.host if request.client else "unknown")
         now = time.monotonic()
         with limiter_lock:
             for stale in [k for k, q in limiter.items() if not q or q[-1] < now - 60]:
@@ -201,7 +209,7 @@ def create_app(settings: Settings | None = None):
             queue = limiter[key]
             while queue and queue[0] < now - 60:
                 queue.popleft()
-            if len(queue) >= settings.rate_limit:
+            if len(queue) >= limit:
                 raise HTTPException(429, "Too many requests; try again in a minute", headers={"Retry-After": "60"})
             queue.append(now)
 
@@ -268,16 +276,22 @@ def create_app(settings: Settings | None = None):
                 raise HTTPException(404, "Species not found")
             return record.document
 
-    @app.post("/api/uploads", status_code=201, dependencies=[Depends(rate)])
-    async def upload(file: UploadFile = File(...), user: str = Depends(owner)):
-        if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
-            raise HTTPException(415, "Use JPEG, PNG, or WebP")
-        content = await file.read(settings.max_upload_bytes + 1)
-        await file.close()
-        if len(content) > settings.max_upload_bytes:
-            raise HTTPException(413, "Image exceeds 10 MiB")
+    async def read_photo(file: UploadFile, limit: int, limit_message: str):
+        try:
+            if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
+                raise HTTPException(415, "Use JPEG, PNG, or WebP")
+            content = await file.read(limit + 1)
+        finally:
+            await file.close()
+        if len(content) > limit:
+            raise HTTPException(413, limit_message)
         if not content:
             raise HTTPException(422, "Image is empty")
+        return content
+
+    @app.post("/api/uploads", status_code=201, dependencies=[Depends(rate)])
+    async def upload(file: UploadFile = File(...), user: str = Depends(owner)):
+        content = await read_photo(file, settings.max_upload_bytes, "Image exceeds 10 MiB")
         identity = str(uuid.uuid4())
         destination = uploads_dir / f"{identity}.jpg"
         try:
@@ -300,6 +314,45 @@ def create_app(settings: Settings | None = None):
                 raise HTTPException(410, "Image has expired")
         return FileResponse(path, media_type="image/jpeg")
 
+    def inspect_photo(image, warnings, top_k):
+        inference = app.state.inference
+        detector = app.state.detector
+        result = (predict_subjects(detector, image, app.state.detector_confidence,
+                                   warnings, top_k, inference.predict)
+                  if detector is not None else inference.predict(image, warnings, top_k))
+        result["image_validation"] = {"policy_version": POLICY_VERSION, "passed": bool(result.get("subjects"))}
+        return result
+
+    def inspect_live_frame(content):
+        with BytesIO() as sanitized:
+            scan(content, settings)
+            details = sanitize(content, sanitized, settings)
+            sanitized.seek(0)
+            with Image.open(sanitized) as image:
+                result = public_prediction(inspect_photo(image, details["warnings"], 1))
+        with sessions() as db:
+            subjects = []
+            for subject in result["subjects"]:
+                identity = subject["candidates"][0]["species_id"]
+                species = db.get(Species, identity).document
+                subjects.append({"bounds": subject["bounds"], "species_id": identity,
+                                 "name": species.get("english_name") or species["scientific_name"]})
+        return {"subjects": subjects, "reason": result["reason"]}
+
+    @app.post("/api/live-identification", dependencies=[Depends(live_rate)])
+    async def live_identification(file: UploadFile = File(...), user: str = Depends(owner)):
+        content = await read_photo(file, min(settings.max_upload_bytes, 1024 * 1024), "Camera frame exceeds 1 MiB")
+        if not app.state.inference.info()["available"]:
+            raise HTTPException(503, "Live identification is unavailable")
+        if not inference_lock.acquire(blocking=False):
+            raise HTTPException(503, "Inference is busy; retry shortly", headers={"Retry-After": "2"})
+        try:
+            return await run_in_threadpool(inspect_live_frame, content)
+        except CrabValidationUnavailable as error:
+            raise HTTPException(503, "Live crab verification is temporarily unavailable") from error
+        finally:
+            inference_lock.release()
+
     @app.post("/api/predictions", status_code=201, dependencies=[Depends(rate)])
     def predict(body: PredictRequest, request: Request, user: str = Depends(owner)):
         if not inference_lock.acquire(blocking=False):
@@ -315,21 +368,16 @@ def create_app(settings: Settings | None = None):
                 model_info = inference.info()
                 views = []
                 seen = set()
-                detector = app.state.detector
                 for item in items:
                     if item.sha256 in seen:
                         continue
                     seen.add(item.sha256)
                     path = uploads_dir / item.object_key
                     try:
-                        result = (predict_subjects(detector, path, app.state.detector_confidence,
-                                                   item.warnings, body.top_k, inference.predict)
-                                  if detector is not None else inference.predict(path, item.warnings, body.top_k))
+                        result = inspect_photo(path, item.warnings, body.top_k)
                     except CrabValidationUnavailable:
                         result = {"status": "insufficient_information", "reason": "crab_validation_unavailable",
                                   "candidates": [], "ood": {"detected": None, "score": None, "method": "local_crab_detection"}}
-                    result["image_validation"] = {"policy_version": POLICY_VERSION,
-                                                   "passed": bool(result.get("subjects"))}
                     views.append((item, validated_result(result)))
                 item, result = combine_views(views) if len(views) > 1 else views[0]
                 result = public_prediction(result)
