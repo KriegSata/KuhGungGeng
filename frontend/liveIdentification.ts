@@ -4,7 +4,7 @@ import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
 type Subject = {bounds: Bounds; species_id: string | null; name: string | null};
-type Track = Subject & {id: number; agreement: number};
+type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
 type LiveResult = {subjects: Subject[]; reason: string | null};
 type FrameDetail = {high: boolean; misses: number};
 
@@ -34,33 +34,78 @@ export function updateTracks(previous: Track[], subjects: Subject[], nextId: () 
   const used = new Set<number>();
   for (const {index, prior} of matches) {
     if (assigned.has(index) || used.has(prior)) continue;
+    const score = overlap(subjects[index].bounds, previous[prior].bounds);
+    if (matches.some(other => (other.index === index) !== (other.prior === prior)
+      && other.score >= score - .1)) continue;
     assigned.set(index, previous[prior]);
     used.add(prior);
   }
   return subjects.map((subject, index) => {
     const track = assigned.get(index);
-    return {...subject, id: track?.id ?? nextId(),
+    const displayBounds = track && track.species_id === subject.species_id
+      ? subject.bounds.map((edge, i) => edge * .75 + track.displayBounds[i] * .25) as Bounds
+      : subject.bounds;
+    return {...subject, displayBounds, id: track?.id ?? nextId(),
       agreement: !subject.species_id ? 0 : track?.species_id === subject.species_id ? track.agreement + 1 : 1};
   });
 }
 
-export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number, minSide = 0, maxBytes = Infinity) {
+function sharpness(pixels: ImageData) {
+  const {data, width, height} = pixels;
+  const gray = new Float32Array(width * height);
+  for (let i = 0; i < gray.length; i++) {
+    gray[i] = .299 * data[4 * i] + .587 * data[4 * i + 1] + .114 * data[4 * i + 2];
+  }
+  let energy = 0;
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x;
+      const laplacian = 4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - width] - gray[i + width];
+      energy += laplacian ** 2;
+    }
+  }
+  return energy;
+}
+
+export async function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number,
+  minSide = 0, maxBytes = Infinity, signal?: AbortSignal) {
   const canvas = document.createElement('canvas');
   const {videoWidth: width, videoHeight: height} = video;
   const scale = Math.min(maxSize / Math.max(width, height), Math.max(1, minSide / Math.min(width, height)));
   canvas.width = Math.round(video.videoWidth * scale);
   canvas.height = Math.round(video.videoHeight * scale);
+  if (Math.min(canvas.width, canvas.height) < minSide) {
+    throw new Error('The camera frame is too narrow. Try a wider camera view.');
+  }
+  const context = canvas.getContext('2d');
+  if (!context || !canvas.width || !canvas.height) throw new Error('Could not capture a camera frame.');
+  const draw = () => context.drawImage(video, 0, 0, canvas.width, canvas.height);
+  draw();
+  if (signal) {
+    const thumbnail = document.createElement('canvas');
+    const scale = 128 / Math.max(width, height);
+    thumbnail.width = Math.max(3, Math.round(width * scale));
+    thumbnail.height = Math.max(3, Math.round(height * scale));
+    const probe = thumbnail.getContext('2d', {willReadFrequently: true});
+    if (probe) {
+      const score = () => {
+        probe.drawImage(video, 0, 0, thumbnail.width, thumbnail.height);
+        return sharpness(probe.getImageData(0, 0, thumbnail.width, thumbnail.height));
+      };
+      let best = score();
+      for (let sample = 0; sample < 2; sample++) {
+        await new Promise<void>(resolve => window.setTimeout(resolve, 50));
+        signal.throwIfAborted();
+        if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.paused) break;
+        const candidate = score();
+        if (candidate >= best) {
+          best = candidate;
+          draw();
+        }
+      }
+    }
+  }
   return new Promise<Blob>((resolve, reject) => {
-    if (Math.min(canvas.width, canvas.height) < minSide) {
-      reject(new Error('The camera frame is too narrow. Try a wider camera view.'));
-      return;
-    }
-    const context = canvas.getContext('2d');
-    if (!context || !canvas.width || !canvas.height) {
-      reject(new Error('Could not capture a camera frame.'));
-      return;
-    }
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
     const encode = (compression: number) => canvas.toBlob(blob => {
       if (!blob) {
         reject(new Error('Could not capture a camera frame.'));
@@ -142,7 +187,8 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
       }, 20_000);
       try {
         if (detail.high && !latest.length) setMessage('Checking a sharper frame…');
-        const frame = await captureFrame(video, detail.high ? 2048 : 960, detail.high ? .9 : .86, 224, 1024 * 1024);
+        const frame = await captureFrame(video, detail.high ? 2048 : 960, detail.high ? .9 : .86,
+          224, 1024 * 1024, controller.signal);
         captured = true;
         if (stopped || document.hidden) return;
         await startSession();

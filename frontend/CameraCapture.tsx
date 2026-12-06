@@ -149,7 +149,7 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
       <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview"
         onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
       {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
-        {tracks.map(({id, bounds: [left, top, right, bottom], name, agreement}) =>
+        {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement}) =>
           <div className="live-camera-box" key={id}
             data-confirmed={agreement >= requiredAgreement}
             data-tag-inside={top < .09}

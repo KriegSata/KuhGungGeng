@@ -33,4 +33,17 @@ describe('live tracking', () => {
     expect(updateTracks(changed, [], nextId)).toEqual([]);
     expect(updateTracks([], [mud], nextId)[0].id).toBe(3);
   });
+  it('smooths box jitter and resets confirmation when two tracks overlap the same detection', () => {
+    let id = 0;
+    const nextId = () => ++id;
+    const crab = {bounds: [.1, .1, .4, .4] as [number, number, number, number], species_id: 'mud', name: 'Mud crab'};
+    const moved = {...crab, bounds: [.14, .1, .44, .4] as typeof crab.bounds};
+    const original = updateTracks([], [crab], nextId);
+    const tracked = updateTracks(original, [moved], nextId);
+    expect(tracked[0].bounds).toEqual(moved.bounds);
+    expect(tracked[0].displayBounds[0]).toBeCloseTo(.13);
+    const crossing = updateTracks([], [crab, moved], nextId);
+    const middle = {...crab, bounds: [.12, .1, .42, .4] as typeof crab.bounds};
+    expect(updateTracks(crossing, [middle], nextId)[0].agreement).toBe(1);
+  });
 });
