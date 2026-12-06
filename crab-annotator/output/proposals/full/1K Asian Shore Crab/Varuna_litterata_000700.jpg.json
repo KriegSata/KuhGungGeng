@@ -1,0 +1,59 @@
+{
+  "image": "1K Asian Shore Crab/Varuna_litterata_000700.jpg",
+  "width": 2048,
+  "height": 1536,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-9958d5404dbc6d0da87f",
+      "bbox_xyxy": [
+        331.0690002441406,
+        121.6786117553711,
+        1912.6810302734375,
+        1178.4014892578125
+      ],
+      "localization_confidence": 0.948943,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    },
+    {
+      "object_id": "crab-5946a2121336f47861ad",
+      "bbox_xyxy": [
+        389.06561279296875,
+        33.957618713378906,
+        794.5386962890625,
+        559.7125854492188
+      ],
+      "localization_confidence": 0.443858,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    },
+    {
+      "object_id": "crab-2470c379acea77cd569f",
+      "bbox_xyxy": [
+        385.5490417480469,
+        33.67519760131836,
+        1710.1304931640625,
+        658.9542236328125
+      ],
+      "localization_confidence": 0.400984,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    },
+    {
+      "object_id": "crab-9fef2b8312438778a060",
+      "bbox_xyxy": [
+        334.7456970214844,
+        658.2926025390625,
+        1591.395751953125,
+        1177.934814453125
+      ],
+      "localization_confidence": 0.356748,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

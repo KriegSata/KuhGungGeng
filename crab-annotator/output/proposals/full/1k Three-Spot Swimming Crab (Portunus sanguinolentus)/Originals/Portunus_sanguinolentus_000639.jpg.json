@@ -1,0 +1,23 @@
+{
+  "image": "1k Three-Spot Swimming Crab (Portunus sanguinolentus)/Originals/Portunus_sanguinolentus_000639.jpg",
+  "width": 2048,
+  "height": 1147,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-575a257a3b1714159496",
+      "bbox_xyxy": [
+        38.537109375,
+        97.17604064941406,
+        1817.1566162109375,
+        934.7213134765625
+      ],
+      "localization_confidence": 0.469256,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

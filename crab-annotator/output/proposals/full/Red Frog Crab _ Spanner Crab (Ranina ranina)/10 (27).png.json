@@ -1,0 +1,23 @@
+{
+  "image": "Red Frog Crab _ Spanner Crab (Ranina ranina)/10 (27).png",
+  "width": 358,
+  "height": 518,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-92e525614bb51c6e7609",
+      "bbox_xyxy": [
+        0,
+        4.06154727935791,
+        313.2728271484375,
+        513.5120239257812
+      ],
+      "localization_confidence": 0.699561,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

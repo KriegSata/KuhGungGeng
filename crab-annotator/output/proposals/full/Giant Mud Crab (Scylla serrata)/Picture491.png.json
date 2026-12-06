@@ -1,0 +1,23 @@
+{
+  "image": "Giant Mud Crab (Scylla serrata)/Picture491.png",
+  "width": 720,
+  "height": 468,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-bd2f619cfda866a36e44",
+      "bbox_xyxy": [
+        220.3856964111328,
+        41.40742492675781,
+        718.8157958984375,
+        464.90997314453125
+      ],
+      "localization_confidence": 0.422315,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

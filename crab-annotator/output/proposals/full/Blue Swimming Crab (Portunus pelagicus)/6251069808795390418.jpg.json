@@ -1,0 +1,23 @@
+{
+  "image": "Blue Swimming Crab (Portunus pelagicus)/6251069808795390418.jpg",
+  "width": 978,
+  "height": 626,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-e961d4510319d1c92e67",
+      "bbox_xyxy": [
+        0,
+        5.420225620269775,
+        975.171142578125,
+        626
+      ],
+      "localization_confidence": 0.404257,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

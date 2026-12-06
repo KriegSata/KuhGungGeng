@@ -1,0 +1,59 @@
+{
+  "image": "1k Three-Spot Swimming Crab (Portunus sanguinolentus)/Originals/Portunus_sanguinolentus_000707.jpg",
+  "width": 2048,
+  "height": 1308,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-c6611d7779c5cc4f35e7",
+      "bbox_xyxy": [
+        1364.64453125,
+        443.5440673828125,
+        1910.0443115234375,
+        825.95654296875
+      ],
+      "localization_confidence": 0.840543,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    },
+    {
+      "object_id": "crab-45014f103b471683f199",
+      "bbox_xyxy": [
+        706.4462280273438,
+        747.8854370117188,
+        1377.6065673828125,
+        1197.1966552734375
+      ],
+      "localization_confidence": 0.610141,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    },
+    {
+      "object_id": "crab-129a4194ae2ee1288379",
+      "bbox_xyxy": [
+        728.5162353515625,
+        262.6310729980469,
+        1361.6990966796875,
+        507.3256530761719
+      ],
+      "localization_confidence": 0.49812,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    },
+    {
+      "object_id": "crab-31f68a16f1dc730685b6",
+      "bbox_xyxy": [
+        86.11821746826172,
+        577.2183837890625,
+        744.5216674804688,
+        846.6719360351562
+      ],
+      "localization_confidence": 0.417104,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

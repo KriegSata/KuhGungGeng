@@ -1,0 +1,23 @@
+{
+  "image": "Crucifix Crab (Charybdis feriata/Doc2_ (284).png",
+  "width": 928,
+  "height": 452,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": [
+    {
+      "object_id": "crab-c0a21bfa149329391de9",
+      "bbox_xyxy": [
+        31.837162017822266,
+        39.747474670410156,
+        923.7857055664062,
+        395.61529541015625
+      ],
+      "localization_confidence": 0.936651,
+      "detector_class_id": 0,
+      "detector_label": "crab"
+    }
+  ]
+}

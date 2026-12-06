@@ -1,0 +1,10 @@
+{
+  "image": "1K Asian Shore Crab/Screenshot 2026-11-13 051649.png",
+  "width": 191,
+  "height": 368,
+  "coordinate_system": "original-image pixels; origin top-left",
+  "model": "yoloe-26m-seg.pt",
+  "annotation_status": "proposal_unreviewed",
+  "classifier_version": null,
+  "objects": []
+}
