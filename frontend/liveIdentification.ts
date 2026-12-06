@@ -129,7 +129,9 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         timer = window.setTimeout(sample, 1250);
         return;
       }
-      let delay = 1250;
+      
+      const nextSampleAt = performance.now() + 1150;
+      let retryDelay: number | undefined;
       let captured = false;
       let timedOut = false;
       const controller = new AbortController();
@@ -174,11 +176,13 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
           error,
         });
         if (missingRoute) stopped = true;
-        delay = limited ? 60_000 : 2500;
+        retryDelay = limited ? 60_000 : 2500;
       } finally {
         window.clearTimeout(timeout);
         request = undefined;
-        if (!stopped) timer = window.setTimeout(sample, delay);
+        if (!stopped) {
+          timer = window.setTimeout(sample, retryDelay ?? Math.max(0, nextSampleAt - performance.now()));
+        }
       }
     }
 

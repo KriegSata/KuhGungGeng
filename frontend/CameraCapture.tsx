@@ -24,6 +24,8 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
   const [error, setError] = useState('');
   const [overlay, setOverlay] = useState({width: 0, height: 0});
   const {tracks, message} = useLiveIdentification(preview, live && ready && !error);
+  const confirmedSpecies = new Map(tracks.filter(track => track.agreement >= requiredAgreement)
+    .map(track => [track.species_id, track.name]));
 
   useEffect(() => {
     const video = preview.current;
@@ -132,7 +134,11 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
     {error ? <p className="camera-message" role="alert">{error}</p>
       : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
       : <p className="camera-message">Keep the whole crab in view.</p>}
-    {(!live || error) && <div className="camera-actions">
+    {(!live || error || confirmedSpecies.size > 0) && <div className="camera-actions">
+      {live && ready && !error && [...confirmedSpecies].map(([speciesId, name]) => speciesId && name &&
+        <a className="primary" key={speciesId} href={`#/field-guide/${encodeURIComponent(speciesId)}`} onClick={close}>
+          View {name} profile
+        </a>)}
       {!live && <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
         <Camera size={18} aria-hidden="true"/> {saving ? 'Saving photo…' : 'Capture photo'}
       </button>}
