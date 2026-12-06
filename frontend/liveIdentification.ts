@@ -71,6 +71,7 @@ async function identifyFrame(body: FormData, signal: AbortSignal) {
 function retryMessage(error: unknown, timedOut: boolean, captured: boolean) {
   if (timedOut) return 'The model is taking longer than expected. Trying another frame…';
   if (error instanceof ApiError) {
+    if (error.status === 404) return 'This server does not have live crab identification. Open the current Shellfie app or close the live camera and choose Take a photo.';
     if (error.status === 429) return 'Camera checks paused. Resuming shortly.';
     if (error.status === 503) return `${error.message} Trying another frame…`;
     if (error.status === 403 && error.message === 'Origin not permitted') return 'Open Shellfie from its configured local address to check camera frames.';
@@ -140,6 +141,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         clearTracks();
         window.clearTimeout(expires);
         const limited = error instanceof ApiError && error.status === 429;
+        const missingRoute = error instanceof ApiError && error.status === 404;
         setMessage(retryMessage(error, timedOut, captured));
         console.warn('Shellfie live camera check failed', {
           stage: captured ? 'request' : 'capture',
@@ -147,6 +149,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
           requestId: error instanceof ApiError ? error.requestId : undefined,
           error,
         });
+        if (missingRoute) stopped = true;
         delay = limited ? 60_000 : 2500;
       } finally {
         window.clearTimeout(timeout);

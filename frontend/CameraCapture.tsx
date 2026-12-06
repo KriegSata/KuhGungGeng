@@ -131,13 +131,13 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
     {error ? <p className="camera-message" role="alert">{error}</p>
       : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
       : <p className="camera-message">Keep the whole crab in view.</p>}
-    <div className="camera-actions">
-      <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
+    {(!live || error) && <div className="camera-actions">
+      {!live && <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
         <Camera size={18} aria-hidden="true"/> {saving ? 'Saving photo…' : 'Capture photo'}
-      </button>
+      </button>}
       {error && <button type="button" className="secondary" onClick={() => {close(); onUpload();}}>
         <ImagePlus size={18} aria-hidden="true"/> Upload instead
       </button>}
-    </div>
+    </div>}
   </dialog>;
 }

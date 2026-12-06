@@ -37,8 +37,8 @@ For a classroom demo, use **Take a photo** or **Upload photo** from the field gu
 Select **Live camera** in the field guide to track verified crabs across sampled frames.
 The camera draws a yellow **CRAB** box on a verified subject and shows its species
 name after three consecutive matching checks on that track.
-Live frames do not create observations. Use **Capture photo** to start a saved
-identification from the camera.
+Live frames do not create observations. Use the separate **Take a photo** mode
+to start a saved identification from the camera.
 
 Development startup automatically loads the bundled models, including when an older `.env` leaves `EXPERIMENTAL_CLASSIFIER` blank. The detector uses CUDA when available and otherwise runs on CPU. The species classifier runs on CPU. To disable predictions, set `USE_BUNDLED_CLASSIFIER=false` and clear `EXPERIMENTAL_CLASSIFIER`. Set `MODEL_MANIFEST` to use an approved local bundle when `EXPERIMENTAL_CLASSIFIER` is blank. Production requires an approved bundle.
 
