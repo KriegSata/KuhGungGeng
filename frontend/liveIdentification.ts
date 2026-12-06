@@ -3,7 +3,7 @@ import type {RefObject} from 'react';
 import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
-type Subject = {bounds: Bounds; species_id: string | null; name: string | null};
+type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null};
 type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
 type LiveResult = {subjects: Subject[]; reason: string | null};
 type FrameDetail = {high: boolean; misses: number};
@@ -27,6 +27,16 @@ function overlap(a: Bounds, b: Bounds) {
 }
 
 export function updateTracks(previous: Track[], subjects: Subject[], nextId: () => number): Track[] {
+  if (subjects.every(subject => subject.track_id !== undefined)) {
+    return subjects.map(subject => {
+      const prior = previous.find(track => track.id === subject.track_id);
+      const displayBounds = prior && prior.species_id === subject.species_id && overlap(prior.bounds, subject.bounds) >= .5
+        ? subject.bounds.map((edge, i) => edge * .75 + prior.displayBounds[i] * .25) as Bounds
+        : subject.bounds;
+      return {...subject, id: subject.track_id!, displayBounds,
+        agreement: !subject.species_id ? 0 : prior?.species_id === subject.species_id ? prior.agreement + 1 : 1};
+    });
+  }
   const matches = subjects.flatMap((subject, index) => previous.map((track, prior) => ({
     index, prior, score: overlap(subject.bounds, track.bounds),
   }))).filter(match => match.score >= .25).sort((a, b) => b.score - a.score);
@@ -48,6 +58,16 @@ export function updateTracks(previous: Track[], subjects: Subject[], nextId: () 
     return {...subject, displayBounds, id: track?.id ?? nextId(),
       agreement: !subject.species_id ? 0 : track?.species_id === subject.species_id ? track.agreement + 1 : 1};
   });
+}
+
+export function updateTrackHistory(history: Map<number, {track: Track; seen: number}>,
+  subjects: Subject[], now: number, nextId: () => number): Track[] {
+  for (const [id, item] of history) {
+    if (now - item.seen > 5000) history.delete(id);
+  }
+  const tracks = updateTracks([...history.values()].map(item => item.track), subjects, nextId);
+  for (const track of tracks) history.set(track.id, {track, seen: now});
+  return tracks;
 }
 
 function sharpness(pixels: ImageData) {
@@ -154,13 +174,17 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
     if (!enabled) return;
     let stopped = false;
     let latest: Track[] = [];
+    const history = new Map<number, {track: Track; seen: number}>();
     let identity = 0;
+    let streamId = crypto.randomUUID();
     let timer: number;
     let expires: number;
     let request: AbortController | undefined;
     let detail = normalDetail;
 
     function clearTracks() {
+      history.clear();
+      streamId = crypto.randomUUID();
       latest = [];
       detail = normalDetail;
       setTracks([]);
@@ -175,7 +199,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         return;
       }
       
-      const nextSampleAt = performance.now() + 1150;
+      const nextSampleAt = performance.now() + 250;
       let retryDelay: number | undefined;
       let captured = false;
       let timedOut = false;
@@ -194,10 +218,11 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         await startSession();
         const body = new FormData();
         body.append('file', frame, 'live-frame.jpg');
+        body.append('stream_id', streamId);
         const result = await identifyFrame(body, controller.signal);
         if (stopped || document.hidden) return;
         detail = nextFrameDetail(detail, result, Math.max(video.videoWidth, video.videoHeight) > 960);
-        latest = updateTracks(latest, result.subjects, () => ++identity);
+        latest = updateTrackHistory(history, result.subjects, performance.now(), () => ++identity);
         setTracks(latest);
         const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement).map(track => track.name))];
         const touchesEdge = latest.some(({bounds: [left, top, right, bottom]}) =>

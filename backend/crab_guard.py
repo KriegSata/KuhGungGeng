@@ -67,7 +67,7 @@ def _boxes(detector, image, confidence):
         raise CrabValidationUnavailable("Local crab detection failed") from error
 
 
-def verified_crops(detector, image, confidence):
+def verified_crops(detector, image, confidence, *, with_scores=False):
     """Require a second detection on each proposed crop before classification."""
     if not isinstance(image, Image.Image):
         try:
@@ -76,17 +76,18 @@ def verified_crops(detector, image, confidence):
         except OSError as error:
             raise CrabValidationUnavailable("Could not read the photo for detection") from error
     threshold = max(confidence, MIN_VERIFICATION_CONFIDENCE)
-    for _, (left, top, right, bottom) in _boxes(detector, image, confidence)[:MAX_SUBJECTS]:
+    for score, (left, top, right, bottom) in _boxes(detector, image, confidence)[:MAX_SUBJECTS]:
         crop = image.crop((left, top, right, bottom))
         if _boxes(detector, crop, threshold):
-            yield ([left / image.width, top / image.height,
-                    right / image.width, bottom / image.height], crop)
+            item = ([left / image.width, top / image.height,
+                     right / image.width, bottom / image.height], crop)
+            yield (*item, score) if with_scores else item
 
 
 def predict_subjects(detector, image, confidence, quality, top_k, classify, verifier=None):
     subjects = []
-    crops = list(verified_crops(detector, image, confidence))
-    for bounds, crop in crops:
+    crops = list(verified_crops(detector, image, confidence, with_scores=True))
+    for bounds, crop, detection_confidence in crops:
         if verifier is not None and not verifier(crop):
             continue
         warnings = photo_warnings(crop) if len(crops) > 1 else quality
@@ -95,7 +96,7 @@ def predict_subjects(detector, image, confidence, quality, top_k, classify, veri
             result["candidates"] = []
             if result["reason"] == "no_crab_detected":
                 result["reason"] = "ambiguous_species"
-        subjects.append({**result, "bounds": bounds, "quality_warnings": warnings})
+        subjects.append({**result, "bounds": bounds, "detection_confidence": detection_confidence, "quality_warnings": warnings})
     if not subjects:
         return {"status": "insufficient_information", "reason": "no_crab_detected",
                 "candidates": [], "ood": {"detected": None, "score": None, "method": "not_evaluated"}}

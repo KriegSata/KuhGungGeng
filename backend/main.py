@@ -10,7 +10,7 @@ from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -89,6 +89,8 @@ def create_app(settings: Settings | None = None):
     limiter = defaultdict(deque)
     limiter_lock = threading.Lock()
     inference_lock = threading.BoundedSemaphore(2)
+    from .live_tracking import LiveTrackers
+    live_trackers = LiveTrackers()
 
     @asynccontextmanager
     async def lifespan(app):
@@ -197,7 +199,7 @@ def create_app(settings: Settings | None = None):
         check_rate(request, "photos", settings.rate_limit)
 
     def live_rate(request: Request):
-        check_rate(request, "live", 60)
+        check_rate(request, "live", 240)
 
     def check_rate(request: Request, group: str, limit: int):
         # Do not trust caller-supplied X-Forwarded-For. Production ingress limits also required.
@@ -323,7 +325,7 @@ def create_app(settings: Settings | None = None):
         result["image_validation"] = {"policy_version": POLICY_VERSION, "passed": bool(result.get("subjects"))}
         return result
 
-    def inspect_live_frame(content):
+    def inspect_live_frame(content, user, stream_id):
         with BytesIO() as sanitized:
             scan(content, settings)
             details = sanitize(content, sanitized, settings)
@@ -341,19 +343,23 @@ def create_app(settings: Settings | None = None):
                                      "name": species.get("english_name") or species["scientific_name"]})
                 elif has_independent_verifier and subject.get("reason") == "ambiguous_species":
                     subjects.append({"bounds": subject["bounds"], "species_id": None, "name": None})
+        subjects = live_trackers.update(user, stream_id, result.get("subjects", []), subjects)
         return {"subjects": subjects, "reason": result["reason"]}
 
     @app.post("/api/live-identification", dependencies=[Depends(live_rate)])
-    async def live_identification(file: UploadFile = File(...), user: str = Depends(owner)):
+    async def live_identification(file: UploadFile = File(...), user: str = Depends(owner),
+                                  stream_id: uuid.UUID = Form(default=uuid.UUID(int=0))):
         content = await read_photo(file, min(settings.max_upload_bytes, 1024 * 1024), "Camera frame exceeds 1 MiB")
         if not app.state.inference.info()["available"]:
             raise HTTPException(503, "Live identification is unavailable")
         if not inference_lock.acquire(blocking=False):
             raise HTTPException(503, "Inference is busy; retry shortly", headers={"Retry-After": "2"})
         try:
-            return await run_in_threadpool(inspect_live_frame, content)
+            return await run_in_threadpool(inspect_live_frame, content, user, str(stream_id))
         except CrabValidationUnavailable as error:
             raise HTTPException(503, "Live crab verification is temporarily unavailable") from error
+        except ImportError as error:
+            raise HTTPException(503, "Live tracking dependencies are missing; install the ML or training extras") from error
         finally:
             inference_lock.release()
 

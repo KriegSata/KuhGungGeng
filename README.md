@@ -35,6 +35,12 @@ Open **http://127.0.0.1:5173**. The API schema is at **http://127.0.0.1:8000/ope
 For a classroom demo, use **Take a photo** or **Upload photo** from the field guide, then select **Identify crab**. Switch between the model's suggestions to compare them with your photo. The result is available under **My observations**.
 
 Select **Live camera** in the field guide to track verified crabs across sampled frames.
+Live tracking uses Ultralytics ByteTrack with separate, temporary state for each camera session.
+Only verified detections feed tracking; low-score verified boxes can recover an existing track.
+Missing boxes are hidden immediately, and species confirmation is retained for up to five seconds when the same track returns.
+Camera checks run sequentially with a 250 ms minimum interval; actual speed depends on inference latency.
+Tracking state expires after 30 seconds without frames. The training/ML extras include `lap`,
+the assignment solver required by ByteTrack.
 The camera draws a yellow **CRAB** box on a verified subject and shows its species
 name after three consecutive matching checks on that track.
 After two missed checks, it tries a sharper frame if the camera can provide one.

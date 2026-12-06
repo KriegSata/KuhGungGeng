@@ -34,13 +34,13 @@ def test_live_frames_use_crab_policy_without_saving_observations(client, photo, 
     first = client.post("/api/live-identification", files=frame)
     assert first.status_code == 200
     assert first.json() == {"reason": None, "subjects": [
-        {"species_id": "scylla-serrata", "name": "Giant mud crab", "bounds": [.2, .3, .7, .8]},
+        {"species_id": "scylla-serrata", "name": "Giant mud crab", "bounds": [.2, .3, .7, .8], "track_id": 1},
     ]}
     assert client.post("/api/live-identification", files=frame).json() == {"subjects": [], "reason": "no_crab_detected"}
     settings.experimental_crab_verifier = "configured-by-test"
     assert client.post("/api/live-identification", files=frame).json() == {
         "reason": "ambiguous_species", "subjects": [
-            {"bounds": [.2, .3, .7, .8], "species_id": None, "name": None},
+            {"bounds": [.2, .3, .7, .8], "species_id": None, "name": None, "track_id": 1},
         ],
     }
     with client.app.state.sessions() as db:

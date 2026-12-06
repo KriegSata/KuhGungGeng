@@ -1,7 +1,28 @@
 import {describe, expect, it} from 'vitest';
-import {nextFrameDetail, requiredAgreement, updateTracks} from './liveIdentification';
+import {nextFrameDetail, requiredAgreement, updateTrackHistory, updateTracks} from './liveIdentification';
 
 describe('live tracking', () => {
+  it('retains confirmation across short gaps but hides missing boxes and expires old identities', () => {
+    const history = new Map();
+    const crab = {track_id: 1, bounds: [.1, .1, .4, .4] as [number, number, number, number], species_id: 'mud', name: 'Mud crab'};
+    expect(updateTrackHistory(history, [crab], 0, () => 99)[0].agreement).toBe(1);
+    expect(updateTrackHistory(history, [], 500, () => 99)).toEqual([]);
+    expect(updateTrackHistory(history, [crab], 1000, () => 99)[0].agreement).toBe(2);
+    expect(updateTrackHistory(history, [crab], 1500, () => 99)[0].agreement).toBe(3);
+    expect(updateTrackHistory(history, [{...crab, species_id: 'blue'}], 2000, () => 99)[0].agreement).toBe(1);
+    expect(updateTrackHistory(history, [crab], 8000, () => 99)[0].agreement).toBe(1);
+  });
+  it('uses server track IDs across movement and resets species confirmation after a miss', () => {
+    const crab = {track_id: 12, bounds: [.1, .1, .4, .4] as [number, number, number, number], species_id: 'mud', name: 'Mud crab'};
+    const first = updateTracks([], [crab], () => 99);
+    const moved = {...crab, bounds: [.6, .6, .9, .9] as typeof crab.bounds};
+    const second = updateTracks(first, [moved], () => 99);
+    expect(second[0].id).toBe(12);
+    expect(second[0].displayBounds).toEqual(moved.bounds);
+    expect(second[0].agreement).toBe(2);
+    expect(updateTracks(second, [{...moved, track_id: 13}], () => 99)[0].agreement).toBe(1);
+    expect(updateTracks(updateTracks(second, [], () => 99), [crab], () => 99)[0].agreement).toBe(1);
+  });
   it('tries sharper frames after two misses and keeps that resolution for a recovered track', () => {
     const normal = {high: false, misses: 0};
     const miss = {subjects: [], reason: 'no_crab_detected'};
