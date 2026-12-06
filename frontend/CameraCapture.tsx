@@ -113,7 +113,8 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
       <button type="button" autoFocus className="camera-close" aria-label="Close camera" onClick={close}><X size={20}/></button>
     </header>
     <div ref={frame} className="camera-frame" data-ready={ready}>
-      <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview" onLoadedData={() => setReady(true)}/>
+      <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview"
+        onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
       {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
         {tracks.map(({id, bounds: [left, top, right, bottom], name, agreement}) =>
           <div className="live-camera-box" key={id}

@@ -37,6 +37,7 @@ For a classroom demo, use **Take a photo** or **Upload photo** from the field gu
 Select **Live camera** in the field guide to track verified crabs across sampled frames.
 The camera draws a yellow **CRAB** box on a verified subject and shows its species
 name after three consecutive matching checks on that track.
+After two missed checks, it tries a sharper frame if the camera can provide one.
 Live frames do not create observations. Use the separate **Take a photo** mode
 to start a saved identification from the camera.
 

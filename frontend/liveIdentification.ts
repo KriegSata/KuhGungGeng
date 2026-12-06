@@ -6,8 +6,18 @@ type Bounds = [number, number, number, number];
 type Subject = {bounds: Bounds; species_id: string | null; name: string | null};
 type Track = Subject & {id: number; agreement: number};
 type LiveResult = {subjects: Subject[]; reason: string | null};
+type FrameDetail = {high: boolean; misses: number};
 
 export const requiredAgreement = 3;
+const normalDetail: FrameDetail = {high: false, misses: 0};
+
+export function nextFrameDetail(current: FrameDetail, result: LiveResult, canUseMoreDetail: boolean): FrameDetail {
+  if (!canUseMoreDetail) return normalDetail;
+  if (result.subjects.length) return {high: current.high, misses: 0};
+  if (result.reason === 'poor_image_quality') return normalDetail;
+  if (current.high) return normalDetail;
+  return current.misses >= 1 ? {high: true, misses: 0} : {high: false, misses: current.misses + 1};
+}
 
 function overlap(a: Bounds, b: Bounds) {
   const area = (box: Bounds) => (box[2] - box[0]) * (box[3] - box[1]);
@@ -34,7 +44,7 @@ export function updateTracks(previous: Track[], subjects: Subject[], nextId: () 
   });
 }
 
-export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number, minSide = 0) {
+export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number, minSide = 0, maxBytes = Infinity) {
   const canvas = document.createElement('canvas');
   const {videoWidth: width, videoHeight: height} = video;
   const scale = Math.min(maxSize / Math.max(width, height), Math.max(1, minSide / Math.min(width, height)));
@@ -51,8 +61,18 @@ export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: 
       return;
     }
     context.drawImage(video, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not capture a camera frame.')),
-      'image/jpeg', quality);
+    const encode = (compression: number) => canvas.toBlob(blob => {
+      if (!blob) {
+        reject(new Error('Could not capture a camera frame.'));
+      } else if (blob.size <= maxBytes) {
+        resolve(blob);
+      } else if (compression > .72) {
+        encode(.72);
+      } else {
+        reject(new Error('The camera frame is too large. Checking a smaller frame next.'));
+      }
+    }, 'image/jpeg', compression);
+    encode(quality);
   });
 }
 
@@ -93,9 +113,11 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
     let timer: number;
     let expires: number;
     let request: AbortController | undefined;
+    let detail = normalDetail;
 
     function clearTracks() {
       latest = [];
+      detail = normalDetail;
       setTracks([]);
     }
 
@@ -117,7 +139,8 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         controller.abort();
       }, 20_000);
       try {
-        const frame = await captureFrame(video, 960, .86, 224);
+        if (detail.high && !latest.length) setMessage('Checking a sharper frame…');
+        const frame = await captureFrame(video, detail.high ? 2048 : 960, detail.high ? .9 : .86, 224, 1024 * 1024);
         captured = true;
         if (stopped || document.hidden) return;
         await startSession();
@@ -125,11 +148,12 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         body.append('file', frame, 'live-frame.jpg');
         const result = await identifyFrame(body, controller.signal);
         if (stopped || document.hidden) return;
+        detail = nextFrameDetail(detail, result, Math.max(video.videoWidth, video.videoHeight) > 960);
         latest = updateTracks(latest, result.subjects, () => ++identity);
         setTracks(latest);
         const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement).map(track => track.name))];
         setMessage(names.length ? names.join(', ') : latest.length ? 'Crab detected. Checking species…'
-          : result.reason === 'poor_image_quality' ? 'Hold steady and use even light.'
+          : result.reason === 'poor_image_quality' ? 'Move closer, hold steady, and use even light.'
           : 'No crab confirmed. Keep the whole crab in view.');
         window.clearTimeout(expires);
         expires = window.setTimeout(() => {

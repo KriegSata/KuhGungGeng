@@ -1,7 +1,21 @@
 import {describe, expect, it} from 'vitest';
-import {requiredAgreement, updateTracks} from './liveIdentification';
+import {nextFrameDetail, requiredAgreement, updateTracks} from './liveIdentification';
 
 describe('live tracking', () => {
+  it('tries sharper frames after two misses and keeps that resolution for a recovered track', () => {
+    const normal = {high: false, misses: 0};
+    const miss = {subjects: [], reason: 'no_crab_detected'};
+    const first = nextFrameDetail(normal, miss, true);
+    const sharper = nextFrameDetail(first, miss, true);
+    expect(first.high).toBe(false);
+    expect(sharper.high).toBe(true);
+    expect(nextFrameDetail(sharper, {subjects: [
+      {bounds: [.1, .1, .9, .9], species_id: null, name: null},
+    ], reason: null}, true)).toEqual(sharper);
+    expect(nextFrameDetail(sharper, miss, true)).toEqual(normal);
+    expect(nextFrameDetail(first, miss, false)).toEqual(normal);
+    expect(nextFrameDetail(first, {subjects: [], reason: 'poor_image_quality'}, true)).toEqual(normal);
+  });
   it('keeps separate tracks, resets disagreement, and removes missing subjects', () => {
     let id = 0;
     const nextId = () => ++id;
