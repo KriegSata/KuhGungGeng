@@ -34,12 +34,17 @@ export function updateTracks(previous: Track[], subjects: Subject[], nextId: () 
   });
 }
 
-export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number) {
+export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number, minSide = 0) {
   const canvas = document.createElement('canvas');
-  const scale = Math.min(1, maxSize / Math.max(video.videoWidth, video.videoHeight));
+  const {videoWidth: width, videoHeight: height} = video;
+  const scale = Math.min(maxSize / Math.max(width, height), Math.max(1, minSide / Math.min(width, height)));
   canvas.width = Math.round(video.videoWidth * scale);
   canvas.height = Math.round(video.videoHeight * scale);
   return new Promise<Blob>((resolve, reject) => {
+    if (Math.min(canvas.width, canvas.height) < minSide) {
+      reject(new Error('The camera frame is too narrow. Try a wider camera view.'));
+      return;
+    }
     const context = canvas.getContext('2d');
     if (!context || !canvas.width || !canvas.height) {
       reject(new Error('Could not capture a camera frame.'));
@@ -49,6 +54,30 @@ export function captureFrame(video: HTMLVideoElement, maxSize: number, quality: 
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not capture a camera frame.')),
       'image/jpeg', quality);
   });
+}
+
+async function identifyFrame(body: FormData, signal: AbortSignal) {
+  const init = {method: 'POST', body, signal};
+  try {
+    return await api<LiveResult>('/live-identification', init);
+  } catch (error) {
+    if (!(error instanceof ApiError) || (error.status !== 401
+      && !(error.status === 403 && error.message === 'CSRF check failed'))) throw error;
+    await startSession(true);
+    return api<LiveResult>('/live-identification', init);
+  }
+}
+
+function retryMessage(error: unknown, timedOut: boolean, captured: boolean) {
+  if (timedOut) return 'The model is taking longer than expected. Trying another frame…';
+  if (error instanceof ApiError) {
+    if (error.status === 429) return 'Camera checks paused. Resuming shortly.';
+    if (error.status === 503) return `${error.message} Trying another frame…`;
+    if (error.status === 403 && error.message === 'Origin not permitted') return 'Open Shellfie from its configured local address to check camera frames.';
+    return `${error.message} (HTTP ${error.status})`;
+  }
+  if (!captured) return error instanceof Error ? error.message : 'The camera frame could not be read.';
+  return 'Could not reach Shellfie for a camera check. Retrying…';
 }
 
 export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null>, enabled: boolean) {
@@ -72,21 +101,28 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
     async function sample() {
       const video = preview.current;
       if (stopped) return;
-      if (document.hidden || !video?.videoWidth || video.paused) {
+      if (document.hidden || !video?.videoWidth || video.paused || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
         clearTracks();
         timer = window.setTimeout(sample, 1250);
         return;
       }
       let delay = 1250;
-      request = new AbortController();
-      const timeout = window.setTimeout(() => request?.abort(), 8000);
+      let captured = false;
+      let timedOut = false;
+      const controller = new AbortController();
+      request = controller;
+      const timeout = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 20_000);
       try {
-        await startSession();
-        const frame = await captureFrame(video, 720, .82);
+        const frame = await captureFrame(video, 960, .86, 224);
+        captured = true;
         if (stopped || document.hidden) return;
+        await startSession();
         const body = new FormData();
         body.append('file', frame, 'live-frame.jpg');
-        const result = await api<LiveResult>('/live-identification', {method: 'POST', body, signal: request.signal});
+        const result = await identifyFrame(body, controller.signal);
         if (stopped || document.hidden) return;
         latest = updateTracks(latest, result.subjects, () => ++identity);
         setTracks(latest);
@@ -104,7 +140,13 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         clearTracks();
         window.clearTimeout(expires);
         const limited = error instanceof ApiError && error.status === 429;
-        setMessage(limited ? 'Camera checks paused. Resuming shortly.' : 'Camera check interrupted. Retrying…');
+        setMessage(retryMessage(error, timedOut, captured));
+        console.warn('Shellfie live camera check failed', {
+          stage: captured ? 'request' : 'capture',
+          status: error instanceof ApiError ? error.status : undefined,
+          requestId: error instanceof ApiError ? error.requestId : undefined,
+          error,
+        });
         delay = limited ? 60_000 : 2500;
       } finally {
         window.clearTimeout(timeout);

@@ -1,7 +1,7 @@
 let csrf = '';
 let sessionPromise:Promise<void>|null = null;
 export class ApiError extends Error {
-  constructor(message: string, readonly status: number) {
+  constructor(message: string, readonly status: number, readonly requestId?: string) {
     super(message);
   }
 }
@@ -14,13 +14,18 @@ export async function api<T>(path:string, init:RequestInit = {}, adminKey?:strin
   const response = await fetch(`/api${path}`, {...init, headers, credentials:'include'});
   if (!response.ok) {
     const payload = await response.json().catch(()=>null);
-    throw new ApiError(payload?.error?.message || `Request failed (${response.status})`, response.status);
+    throw new ApiError(payload?.error?.message || `Request failed (${response.status})`, response.status,
+      response.headers?.get('X-Request-ID') ?? undefined);
   }
   return response.status === 204 ? undefined as T : response.json();
 }
-export function startSession() {
-  if (!sessionPromise) sessionPromise = api<{csrf_token:string}>('/session').then(session=>{csrf=session.csrf_token;}).catch(error=>{sessionPromise=null;throw error;});
-  return sessionPromise;
+export function startSession(refresh = false) {
+  if (refresh) csrf = '';
+  if (!sessionPromise && !csrf) {
+    sessionPromise = api<{csrf_token:string}>('/session').then(session => {csrf = session.csrf_token;})
+      .finally(() => {sessionPromise = null;});
+  }
+  return sessionPromise ?? Promise.resolve();
 }
 export function validateFile(file:File) {
   if (!['image/jpeg','image/png','image/webp'].includes(file.type)) return 'Choose a JPEG, PNG, or WebP image.';
