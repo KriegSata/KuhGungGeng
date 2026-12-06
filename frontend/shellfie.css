@@ -619,6 +619,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .load-state { padding-block: 25px; }
 
 .observation-page { max-width: 1120px; margin-inline: auto; }
+.observation-page--single { max-width: 36rem; }
 .observation-page .back-link { min-height: 32px; }
 .observation-page h1 { margin-top: 4px; font-size: clamp(38px, 5vw, 68px); }
 .observation-page .shell-lead { margin-block: 12px 9px; }
@@ -736,9 +737,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .comparison-credits { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13px; }
 .comparison-credits p { margin: 0; }
 .comparison-switch { display: none; }
-.single-observation-photo { margin: 0 0 18px; max-width: 550px; }
-.single-observation-photo img { display: block; width: 100%; max-height: 400px; object-fit: contain; background: var(--plate); }
-.single-observation-photo figcaption { margin-bottom: 6px; }
+.single-observation-photo { margin: 16px 0; }
+.single-observation-photo img { display: block; width: 100%; max-height: 320px; object-fit: contain; background: var(--plate); }
+.single-observation-photo img, .single-observation-photo .photo-unavailable { border-radius: 14px; }
+.single-observation-photo figcaption { margin-bottom: 8px; }
+.observation-page--single .observation-overview { margin-top: 22px; }
 .result-caution { background: #fff1ce; color: #4d341d; border: 0; border-radius: 12px; padding: 15px; margin-block: 22px; }
 .observation-overview { display: grid; gap: 16px; }
 .observation-safety-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }

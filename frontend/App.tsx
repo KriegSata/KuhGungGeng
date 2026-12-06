@@ -153,7 +153,7 @@ function resultTitle(prediction: Prediction) {
 function resultMessage(prediction: Prediction) {
   switch (prediction.reason) {
     case 'not_crab': return 'The uploaded photo is not a crab photo. Upload a clear photograph containing only a crab.';
-    case 'no_crab_detected': return 'The local model did not detect a crab. Try a clear photograph of the whole crab.';
+    case 'no_crab_detected': return 'Try a clear photo that shows the whole crab.';
     case 'human_detected': return 'This photo is blocked because it contains a person or human body part. Upload a crab-only photo with no people or hands visible.';
     case 'crab_not_confirmed': return 'We could not confidently confirm a crab in this photo. Identification was blocked. Try a clear photograph of the whole crab.';
     case 'crab_validation_unavailable': return 'We could not validate this photo, so identification was blocked. Please try again later.';
@@ -996,7 +996,7 @@ function ObservationPage({id, prediction, species, model, retryModel, candidateI
       riskLabel: speciesRiskLabel(toxicity)};
   });
 
-  return <article className="shell-page observation-page">
+  return <article className={candidate ? 'shell-page observation-page' : 'shell-page observation-page observation-page--single'}>
     <a className="back-link" href={observations}><ChevronLeft size={18}/> My observations</a>
     <h1>{resultTitle(result)}</h1>
     <p className="shell-lead">{resultMessage(result)}</p>
