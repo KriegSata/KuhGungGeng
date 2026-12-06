@@ -25,7 +25,9 @@ export type Species = {
 export type Prediction = {
   experimental?:boolean;
   id:string; upload_id:string; status:string; reason:string|null; model_version:string; created_at:number;
+  upload_ids?: string[];
   candidates:{species_id:string; scientific_name:string; english_name?:string; names:Species['names']; confidence:number; toxicity?:string}[];
+  subjects?: (Pick<Prediction, 'status' | 'reason' | 'candidates' | 'quality_warnings'> & {bounds: [number, number, number, number]})[];
   ood:{detected:boolean|null; score:number|null; method:string}; quality_warnings:string[];
   safety_disclaimer:string; confidence_explanation:string; suggested_photos:string[]; photo_guidance:string;
 };

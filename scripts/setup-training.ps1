@@ -19,5 +19,5 @@ Invoke-Checked $trainingPython @('scripts/check_training.py')
 if ($LASTEXITCODE -eq 0) {
     $freeze = & uv --cache-dir .cache/uv pip freeze --python $trainingPython
     if ($LASTEXITCODE -ne 0) { throw 'Could not freeze training dependencies' }
-    $freeze | Set-Content -Encoding ascii requirements-training.lock
+    $freeze | Where-Object { $_ -notmatch '^-e\s+' } | Set-Content -Encoding ascii requirements-training.lock
 }

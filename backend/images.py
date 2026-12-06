@@ -37,6 +37,21 @@ def scan(content: bytes, settings: Settings) -> None:
         raise HTTPException(503, "Content scanner unavailable; retry later") from exc
 
 
+def photo_warnings(image: Image.Image) -> list[str]:
+    small = np.asarray(image.resize((256, 256)).convert("L"), dtype=np.float32)
+    flags = []
+    if small.mean() < 35:
+        flags.append("underexposed")
+    if small.mean() > 225:
+        flags.append("overexposed")
+    gradient = np.abs(np.diff(small, axis=0)).mean() + np.abs(np.diff(small, axis=1)).mean()
+    if gradient < 7:
+        flags.append("possible_blur_or_low_detail")
+    if min(image.size) < 480:
+        flags.append("low_resolution")
+    return flags
+
+
 def sanitize(content: bytes, destination: Path, settings: Settings) -> dict:
     Image.MAX_IMAGE_PIXELS = settings.max_pixels
     try:
@@ -53,18 +68,7 @@ def sanitize(content: bytes, destination: Path, settings: Settings) -> dict:
                 original.load()
                 rgb = ImageOps.exif_transpose(original).convert("RGB")
                 width, height = rgb.size
-                small = np.asarray(rgb.resize((256, 256)).convert("L"), dtype=np.float32)
-                flags = []
-                if small.mean() < 35:
-                    flags.append("underexposed")
-                if small.mean() > 225:
-                    flags.append("overexposed")
-                # Advisory heuristic only; not a validated crab-quality classifier.
-                gradient = np.abs(np.diff(small, axis=0)).mean() + np.abs(np.diff(small, axis=1)).mean()
-                if gradient < 7:
-                    flags.append("possible_blur_or_low_detail")
-                if min(width, height) < 480:
-                    flags.append("low_resolution")
+                flags = photo_warnings(rgb)
                 rgb.thumbnail((2048, 2048))
                 clean = Image.fromarray(np.asarray(rgb))
                 clean.save(destination, "JPEG", quality=90)

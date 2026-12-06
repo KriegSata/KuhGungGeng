@@ -42,9 +42,9 @@ Alternatively: `docker compose up --build`, then open **http://localhost:8080**.
 
 ### Offline crab detection
 
-Every prediction checks the sanitized photo on the machine running Shellfie. If the detector finds a crab, the bundled species classifier uses the highest-scoring crop. A missing detection or a detector error results in zero species candidates. Missing model files produce a startup error. Restore them from the checkout to start the app.
+Every prediction checks the sanitized photo on the machine running Shellfie. The detector proposes up to five subjects and checks each crop again before passing it to the species classifier. The observation view lets you select individual crabs in a multi-crab photo. Failed detection, failed photo-quality checks, and uncertain species results return zero species candidates for that subject. Missing model files produce a startup error. Restore them from the checkout to start the app.
 
-The local detector estimates crab presence and can miss crabs or accept lookalikes and mixed scenes. Saved guesses created before validation still have their species scores hidden. Uploads follow the existing retention and deletion rules.
+The second pass uses a provisional minimum detector score of 0.60. This rejected the reported shrimp photo in a local regression check, but it can also reject real crabs and still accept other lookalikes. Measure crab recall, false positives on non-crab photos, and per-subject results on independently labeled photos before changing or releasing the model. Saved guesses from older validation policies have their species scores hidden. Uploads follow the existing retention and deletion rules.
 
 ### Existing features
 
@@ -66,6 +66,27 @@ npm run build
 ```
 
 `python scripts/smoke.py` additionally starts temporary local API/frontend processes, verifies the real HTTP upload/history/delete flow through the frontend proxy, and stops those processes. Ports 8000 and 5173 must be free. The Python constraint file targets Python 3.12 across platforms; optional ML/training dependencies need a separate environment lock after hardware selection.
+
+With Shellfie running, run `.venv-annotation\Scripts\python.exe scripts/qa_species.py` to replay the 14 labeled regression photos through the web proxy. The runner checks each source image's SHA-256, reports the result and latency per photo, and deletes the test observations after reading them. Pass `--require-pass` to fail the run if any case fails. Use these known examples for regression checks and reserve a separate labeled set for release evaluation.
+
+To evaluate a separate crab verifier, train on labeled detector crops with
+`python -m ml.train_crab_verifier TRAIN.jsonl VALIDATION.jsonl PRETRAINED.pth OUTPUT_DIR`
+in the CUDA environment. Use the QA manifest format with local photo paths and
+`expected: "non-crab"` for negatives. Use a MobileNetV3 Small ImageNet checkpoint
+for initialization. To include manually boxed crabs, pass `--positive-boxes`
+with the directory of YOLO labels keyed by the training photo's SHA-256.
+In an isolated development API, set
+`EXPERIMENTAL_CRAB_VERIFIER` to the exported `verifier.ts` and
+`CRAB_VERIFIER_THRESHOLD` to the value from `calibration.json`. Run the same
+held-out photos with and without the verifier and compare false crab labels,
+missed crab labels, species accuracy, and latency.
+
+To see where automatic predictions stop, run
+`python -m scripts.qa_detection_stages MANIFEST.jsonl --output REPORT_DIR`
+with the configured detector, verifier, and classifier. The runner uses a
+temporary database and writes per-photo decisions plus a stage summary. The
+proposal count is an image-level measurement. It does not measure box overlap
+or count every crab in a multi-crab scene.
 
 ## Reviewer access
 

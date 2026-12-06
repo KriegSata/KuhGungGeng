@@ -1,4 +1,4 @@
-﻿import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import App from './App';
 import type {Prediction, Source} from './types';
@@ -308,9 +308,9 @@ describe('Shellfie classroom demo', () => {
     expect(screen.queryByRole('button', {name: 'Enlarge reference photo'})).not.toBeInTheDocument();
   });
 
-  it.each([[1, '100%'], [.9998, '>99.9%']] as const)(
-    'explains an exposure warning alongside a top model score of %s',
-    async (confidence, shownScore) => {
+  it.each([1, .9998])(
+    'withholds a top model score of %s after an exposure warning',
+    async (confidence) => {
       const candidates = [
         {...result.candidates[0], confidence},
         {...result.candidates[1], confidence: confidence === 1 ? 0 : .0002},
@@ -320,15 +320,44 @@ describe('Shellfie classroom demo', () => {
       render(<App/>);
 
       expect(await screen.findByRole('heading', {name: 'Photo quality warning'})).toBeVisible();
-      expect(screen.getByText(/Three-spot swimming crab scored highest/)).toBeVisible();
-      const scores = within(screen.getByRole('group', {name: 'Model suggestions'}));
-      expect(scores.getByText(shownScore, {exact: true})).toBeVisible();
-      expect(scores.getByText(confidence === 1 ? '0%' : '<0.1%', {exact: true})).toBeVisible();
+      expect(screen.getByText('Use a clearer photo to help identify the crab.')).toBeVisible();
+      expect(screen.queryByRole('group', {name: 'Model suggestions'})).not.toBeInTheDocument();
       expect(screen.getByRole('button', {name: 'Retake photo'})).toBeVisible();
-      const overview = within(await screen.findByRole('region', {name: 'Selected species reference'}));
-      expect(overview.getByRole('heading', {name: threeSpot.english_name})).toBeVisible();
+      expect(screen.queryByRole('region', {name: 'Selected species reference'})).not.toBeInTheDocument();
     },
   );
+
+  it('shows the selected crab result without exposing guesses for an uncertain crab', async () => {
+    mockApi({prediction: {...result, subjects: [
+      {bounds: [.05, .1, .4, .8], status: 'identified', reason: null,
+        candidates: [result.candidates[0]], quality_warnings: []},
+      {bounds: [.5, .1, .9, .8], status: 'insufficient_information', reason: 'ambiguous_species',
+        candidates: [], quality_warnings: []},
+    ]}});
+    history.replaceState(null, '', '/#/observations/' + result.id);
+    render(<App/>);
+    expect(await screen.findByRole('group', {name: 'Model suggestions'})).toBeVisible();
+    fireEvent.click(screen.getByRole('button', {name: 'Crab 2'}));
+    expect(screen.getByRole('heading', {name: 'Crab could not be confirmed'})).toBeVisible();
+    expect(screen.queryByRole('group', {name: 'Model suggestions'})).not.toBeInTheDocument();
+  });
+
+  it('submits a primary photo and two additional views as one observation', async () => {
+    const respond = fetchMock.getMockImplementation()!;
+    let upload = 0;
+    fetchMock.mockImplementation(async (url, options) => url === '/api/uploads'
+      ? ok({id: `view-${++upload}`}) : respond(url, options));
+    render(<App/>);
+    const photo = (name: string) => new File(['photo'], name, {type: 'image/jpeg'});
+    fireEvent.change(screen.getByLabelText('Choose crab photograph'), {target: {files: [photo('top.jpg')]}});
+    fireEvent.change(await screen.findByLabelText('Choose additional crab photos'),
+      {target: {files: [photo('front.jpg'), photo('side.jpg')]}});
+    await screen.findByText('side.jpg');
+    fireEvent.click(screen.getByRole('button', {name: 'Identify crab'}));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/predictions', expect.objectContaining({
+      method: 'POST', body: JSON.stringify({upload_id: 'view-1', top_k: 3, additional_upload_ids: ['view-2', 'view-3']}),
+    })));
+  });
 
   it('flags toxic and reported-risk candidates even when neither is selected', async () => {
     const floral = {...blue, id: 'atergatis-floridus', english_name: 'Floral egg crab', toxicity: 'toxic'};
@@ -397,7 +426,7 @@ describe('Shellfie classroom demo', () => {
     expect(fetchMock.mock.calls.filter(([url]) => url === '/api/uploads')).toHaveLength(1);
   });
 
-  it.each([['identified', 'Unsure match'], ['insufficient_information', 'Unsure match']])(
+  it.each([['identified', 'Unsure match'], ['insufficient_information', 'Crab could not be confirmed']])(
     'shows the selected species facts while preserving result wording for %s',
     async (status, title) => {
       mockApi({prediction: {...result, candidates: [result.candidates[1]], status, reason: status === 'identified' ? null : 'ambiguous_species'}});
@@ -464,9 +493,9 @@ describe('Shellfie classroom demo', () => {
     history.replaceState(null, '', '/#/observations');
     render(<App/>);
     const unresolved = await screen.findByRole('link', {name: 'Unresolved observation'});
-    expect(within(unresolved).getByText('Unsure match')).toBeInTheDocument();
+    expect(within(unresolved).getByText('Crab could not be confirmed')).toBeInTheDocument();
     expect(within(unresolved).getByText('Photo expired')).toBeInTheDocument();
-    expect(unresolved).toHaveAccessibleDescription('Unsure match Photo expired');
+    expect(unresolved).toHaveAccessibleDescription('Crab could not be confirmed Photo expired');
     expect(unresolved).not.toHaveTextContent(threeSpot.scientific_name);
     const match = await screen.findByRole('link', {name: blue.english_name});
     expect(within(match).getByText('Unsure match')).toBeInTheDocument();

@@ -1,13 +1,27 @@
 import time
+import io
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+from PIL import Image
 from sqlalchemy import select
 
 from backend.config import Settings
 from backend.db import Prediction, SessionRecord
+from backend.main import public_prediction
 from ml.annotate_crabs import load_proposer
+
+
+def test_active_verifier_requires_saved_guesses_to_be_rechecked():
+    candidates = [{"species_id": "ocypode-ceratophthalma", "confidence": .76}]
+    saved = {"status": "identified", "reason": None, "model_version": "before-verifier",
+             "candidates": candidates, "subjects": [{"status": "identified", "candidates": candidates}],
+             "image_validation": {"passed": True, "policy_version": 3}}
+    assert public_prediction(saved, "before-verifier")["candidates"] == candidates
+    result = public_prediction(saved, "with-verifier")
+    assert result["reason"] == "crab_validation_required"
+    assert result["candidates"] == result["subjects"] == []
 
 
 def test_legacy_online_settings_are_ignored(monkeypatch):
@@ -60,3 +74,53 @@ def test_saved_unvalidated_guess_is_hidden(client):
     for result in [detail, history]:
         assert result['reason'] == 'crab_validation_required'
         assert result['candidates'] == []
+
+
+def test_inconclusive_species_cannot_publish_a_crab_detection(client, photo):
+    inference = Mock()
+    inference.info.return_value = {"available": True, "version": "test"}
+    verdict = {"status": "insufficient_information", "reason": "ambiguous_species", "candidates": []}
+    inference.predict.return_value = {**verdict, "subjects": [{**verdict, "bounds": [0, 0, 1, 1]}]}
+    client.app.state.inference = inference
+    upload = client.post("/api/uploads", files={"file": ("fish.jpg", photo, "image/jpeg")}).json()
+    result = client.post("/api/predictions", json={"upload_id": upload["id"]}).json()
+    with client.app.state.sessions.begin() as db:
+        saved = db.get(Prediction, result["id"])
+        saved.result = {**saved.result, **inference.predict.return_value,
+                        "image_validation": {"passed": True, "policy_version": 3}}
+    for entry in [result, client.get("/api/predictions/" + result["id"]).json(),
+                  client.get("/api/predictions").json()["items"][0]]:
+        assert entry["reason"] == "crab_not_confirmed"
+        assert entry["subjects"] == entry["candidates"] == []
+        assert entry["image_validation"]["passed"] is False
+
+
+@pytest.mark.parametrize("other_species", ["scylla-serrata", "charybdis-feriata"])
+def test_combines_views_and_deletes_all_photos(client, photo, other_species):
+    stream = io.BytesIO()
+    Image.new("RGB", (640, 480), "green").save(stream, "JPEG")
+    ids = [client.post("/api/uploads", files={"file": ("view.jpg", content, "image/jpeg")}).json()["id"]
+           for content in (photo, stream.getvalue(), photo)]
+    inference = Mock()
+    inference.info.return_value = {"available": True, "version": "test"}
+    client.app.state.inference = inference
+
+    def result(species):
+        candidates = [{"species_id": species, "confidence": .9}]
+        return {"status": "identified", "reason": None, "candidates": candidates,
+                "subjects": [{"status": "identified", "reason": None, "candidates": candidates,
+                              "bounds": [0, 0, 1, 1]}]}
+
+    inference.predict.side_effect = [result("scylla-serrata"), result(other_species)]
+    response = client.post("/api/predictions", json={"upload_id": ids[0], "additional_upload_ids": ids[1:]})
+    assert response.status_code == 201
+    body = response.json()
+    assert body["upload_ids"] == ids
+    assert inference.predict.call_count == 2
+    if other_species == "scylla-serrata":
+        assert body["candidates"][0]["species_id"] == "scylla-serrata"
+    else:
+        assert body["reason"] == "conflicting_views"
+        assert body["candidates"] == []
+    assert client.delete("/api/predictions/" + body["id"]).status_code == 204
+    assert all(client.get(f"/api/uploads/{identity}/image").status_code == 404 for identity in ids)

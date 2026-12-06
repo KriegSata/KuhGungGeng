@@ -79,9 +79,30 @@ def test_crab_detector_gates_and_crops_species_inference(tmp_path, monkeypatch):
         def __len__(self):
             return len(self.conf)
 
-    detector.predict = lambda **kwargs: [SimpleNamespace(boxes=Boxes())]
-    assert classifier.predict(image, [], 2)['candidates'][0]['species_id'] == 'a'
+    def predict_detection(**kwargs):
+        boxes = Boxes()
+        if kwargs['source'].size == (90, 70):
+            boxes.conf = torch.tensor([.4, .4])
+        return [SimpleNamespace(boxes=boxes)]
+
+    detector.predict = predict_detection
+    result = classifier.predict(image, [], 2)
+    assert result['candidates'][0]['species_id'] == 'a'
+    assert [subject['bounds'] for subject in result['subjects']] == [[.15, .25, .55, .5625]]
     assert calls == [(40, 25)]
+    result = classifier.predict(image, ['underexposed'], 2)
+    assert result['reason'] == 'poor_image_quality'
+    assert result['subjects'][0]['candidates'] == []
+    assert calls == [(40, 25)]
+
+    detector.predict = lambda **kwargs: [SimpleNamespace(boxes=Boxes())]
+    monkeypatch.setattr('backend.crab_guard.photo_warnings', lambda crop: [])
+    result = classifier.predict(image, [], 2)
+    assert len(result['subjects']) == 2
+    assert calls[-2:] == [(40, 25), (90, 70)]
+    classifier.verifier = lambda crop: False
+    assert classifier.predict(image, [], 2)['reason'] == 'no_crab_detected'
+    assert calls[-2:] == [(40, 25), (90, 70)]
 
 
 @pytest.mark.parametrize('configuration', ['example', 'missing', 'legacy_blank'])
@@ -121,7 +142,7 @@ def test_fresh_checkout_uses_bundled_checkpoint(tmp_path, monkeypatch, configura
         assert inference.detector is not None
         headers = {"X-CSRF-Token": client.get('/api/session').json()["csrf_token"]}
         paths = [
-            (root / 'public/images/species/scylla-serrata.jpg', True),
+            (root / 'public/images/species/portunus-pelagicus.jpg', True),
             (Path(ultralytics.__file__).parent / 'assets/zidane.jpg', False),
         ]
         for image, is_crab in paths:
@@ -135,7 +156,8 @@ def test_fresh_checkout_uses_bundled_checkpoint(tmp_path, monkeypatch, configura
             result = response.json()
             assert result['image_validation']['passed'] is is_crab
             if is_crab:
-                assert len(result['candidates']) == 3
+                assert result['subjects']
+                assert bool(result['candidates']) == (result['status'] == 'identified')
                 assert all(0 <= item['confidence'] <= 1 for item in result['candidates'])
             else:
                 assert result['reason'] == 'no_crab_detected'

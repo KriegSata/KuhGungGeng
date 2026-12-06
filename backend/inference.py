@@ -92,9 +92,11 @@ class Inference:
             return {"status": "insufficient_information", "reason": "model_unavailable", "candidates": [],
                     "ood": {"detected": None, "score": None, "method": "not_evaluated"}}
         m = self.manifest
-        with Image.open(image) as im:
-            rgb = ImageOps.pad(im.convert("RGB"), (m.input_size, m.input_size), color=(127, 127, 127))
-            tensor = np.asarray(rgb, dtype=np.float32) / 255
+        if not isinstance(image, Image.Image):
+            with Image.open(image) as im:
+                image = im.convert("RGB")
+        rgb = ImageOps.pad(image.convert("RGB"), (m.input_size, m.input_size), color=(127, 127, 127))
+        tensor = np.asarray(rgb, dtype=np.float32) / 255
         tensor = ((tensor - np.array(m.mean, dtype=np.float32)) / np.array(m.std, dtype=np.float32)).transpose(2, 0, 1)[None]
         if getattr(m, "task", "classification") == "detection":
             detections = self._detections(tensor)
