@@ -668,7 +668,7 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
       </div>
     </dialog>
     {cameraMode && <CameraCapture live={cameraMode === 'live'} onClose={() => setCameraMode(undefined)}
-      onPhoto={onFile} onUpload={() => library.current?.click()}/>}
+      onPhoto={onFile} onUpload={() => library.current?.click()} onUsePhotoMode={() => setCameraMode('photo')}/>}
   </div>;
 }
 

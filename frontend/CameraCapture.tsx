@@ -12,8 +12,9 @@ function cameraError(error: unknown) {
   return 'The camera could not start. Try again or upload a photo.';
 }
 
-export default function CameraCapture({onClose, onPhoto, onUpload, live = false}: {
+export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMode, live = false}: {
   onClose: () => void; onPhoto: (photo: File) => void; onUpload: () => void; live?: boolean;
+  onUsePhotoMode: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const preview = useRef<HTMLVideoElement>(null);
@@ -22,10 +23,28 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
   const [ready, setReady] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [cameraId, setCameraId] = useState('');
+  const [nextCameraId, setNextCameraId] = useState('');
+  const [offerPhoto, setOfferPhoto] = useState(false);
+  const [lastSpecies, setLastSpecies] = useState<[string, string][]>([]);
   const [overlay, setOverlay] = useState({width: 0, height: 0});
   const {tracks, message} = useLiveIdentification(preview, live && ready && !error);
-  const confirmedSpecies = new Map(tracks.filter(track => track.agreement >= requiredAgreement)
-    .map(track => [track.species_id, track.name]));
+
+  useEffect(() => {
+    const confirmed = new Map<string, string>();
+    for (const track of tracks) {
+      if (track.agreement >= requiredAgreement && track.species_id && track.name) {
+        confirmed.set(track.species_id, track.name);
+      }
+    }
+    if (confirmed.size) setLastSpecies([...confirmed]);
+  }, [tracks]);
+
+  useEffect(() => {
+    if (!live || !ready || error || lastSpecies.length) return;
+    const timer = window.setTimeout(() => setOfferPhoto(true), 7000);
+    return () => window.clearTimeout(timer);
+  }, [live, ready, error, lastSpecies.length]);
 
   useEffect(() => {
     const video = preview.current;
@@ -66,10 +85,22 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           audio: false,
-          video: {facingMode: {ideal: 'environment'}, width: {ideal: 1600}, height: {ideal: 1200}},
+          video: {...(cameraId ? {deviceId: {exact: cameraId}} : {facingMode: {ideal: 'environment'}}),
+            width: {ideal: 1600}, height: {ideal: 1200}},
         });
-        if (active) video.srcObject = stream;
-        else stream.getTracks().forEach(track => track.stop());
+        if (!active) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        video.srcObject = stream;
+        const currentId = stream.getVideoTracks()[0]?.getSettings?.().deviceId ?? cameraId;
+        const devices = await navigator.mediaDevices.enumerateDevices?.().catch(() => []);
+        if (!active) return;
+        const cameras = devices?.filter(device => device.kind === 'videoinput' && device.deviceId) ?? [];
+        const currentIndex = cameras.findIndex(device => device.deviceId === currentId);
+        if (cameras.length > 1 && currentIndex >= 0) {
+          setNextCameraId(cameras[(currentIndex + 1) % cameras.length].deviceId);
+        }
       } catch (cause) {
         if (active) setError(cameraError(cause));
       }
@@ -82,7 +113,7 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
       stream?.getTracks().forEach(track => track.stop());
       video.srcObject = null;
     };
-  }, []);
+  }, [cameraId]);
 
   function close() {
     dialog.current?.close();
@@ -134,11 +165,20 @@ export default function CameraCapture({onClose, onPhoto, onUpload, live = false}
     {error ? <p className="camera-message" role="alert">{error}</p>
       : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
       : <p className="camera-message">Keep the whole crab in view.</p>}
-    {(!live || error || confirmedSpecies.size > 0) && <div className="camera-actions">
-      {live && ready && !error && [...confirmedSpecies].map(([speciesId, name]) => speciesId && name &&
+    {live && lastSpecies.length > 0 && <p className="camera-message">Last identified</p>}
+    {(!live || error || lastSpecies.length > 0 || (ready && (nextCameraId || offerPhoto))) && <div className="camera-actions">
+      {live && lastSpecies.map(([speciesId, name]) =>
         <a className="primary" key={speciesId} href={`#/field-guide/${encodeURIComponent(speciesId)}`} onClick={close}>
           View {name} profile
         </a>)}
+      {live && ready && nextCameraId && <button type="button" className="secondary" onClick={() => {
+        setReady(false);
+        setOfferPhoto(false);
+        setCameraId(nextCameraId);
+        setNextCameraId('');
+      }}>Switch camera</button>}
+      {live && ready && !error && offerPhoto && !lastSpecies.length &&
+        <button type="button" className="secondary" onClick={onUsePhotoMode}>Take a photo</button>}
       {!live && <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
         <Camera size={18} aria-hidden="true"/> {saving ? 'Saving photo…' : 'Capture photo'}
       </button>}

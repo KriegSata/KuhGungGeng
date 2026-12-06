@@ -154,8 +154,12 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         latest = updateTracks(latest, result.subjects, () => ++identity);
         setTracks(latest);
         const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement).map(track => track.name))];
-        setMessage(names.length ? names.join(', ') : latest.length ? 'Crab detected. Checking species…'
-          : result.reason === 'poor_image_quality' ? 'Move closer, hold steady, and use even light.'
+        const touchesEdge = latest.some(({bounds: [left, top, right, bottom]}) =>
+          left <= .02 || top <= .02 || right >= .98 || bottom >= .98);
+        setMessage(names.length ? names.join(', ')
+          : touchesEdge ? 'Move back to fit the whole crab in view.'
+          : latest.length ? 'Crab detected. Hold steady while checking the species.'
+          : result.reason === 'poor_image_quality' ? 'Hold steady, move closer, and aim for even light.'
           : 'No crab confirmed. Keep the whole crab in view.');
         window.clearTimeout(expires);
         expires = window.setTimeout(() => {
