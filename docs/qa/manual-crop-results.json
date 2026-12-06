@@ -1,0 +1,145 @@
+[
+  {
+    "case": 0,
+    "source": "https://www.inaturalist.org/observations/4112489",
+    "expected": "portunus-pelagicus",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "hemigrapsus-sanguineus",
+    "score": 0.9986966252326965,
+    "accepted": true,
+    "correct": false
+  },
+  {
+    "case": 1,
+    "source": "https://www.inaturalist.org/observations/230715275",
+    "expected": "portunus-pelagicus",
+    "web_reason": null,
+    "web_label": "portunus-sanguinolentus",
+    "crop_guess": "portunus-sanguinolentus",
+    "score": 0.99994957447052,
+    "accepted": true,
+    "correct": false
+  },
+  {
+    "case": 2,
+    "source": "https://www.inaturalist.org/observations/296995754",
+    "expected": "scylla-serrata",
+    "web_reason": null,
+    "web_label": "hemigrapsus-sanguineus",
+    "crop_guess": "hemigrapsus-sanguineus",
+    "score": 0.5279413461685181,
+    "accepted": false,
+    "correct": false
+  },
+  {
+    "case": 3,
+    "source": "https://www.inaturalist.org/observations/75305286",
+    "expected": "scylla-serrata",
+    "web_reason": null,
+    "web_label": "cardisoma-carnifex",
+    "crop_guess": "cardisoma-carnifex",
+    "score": 0.9838835597038269,
+    "accepted": true,
+    "correct": false
+  },
+  {
+    "case": 4,
+    "source": "https://www.inaturalist.org/observations/341786444",
+    "expected": "scylla-serrata",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "hemigrapsus-sanguineus",
+    "score": 1.0,
+    "accepted": true,
+    "correct": false
+  },
+  {
+    "case": 7,
+    "source": "https://www.inaturalist.org/observations/292599501",
+    "expected": "ocypode-ceratophthalma",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "ocypode-ceratophthalma",
+    "score": 0.9997900128364563,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 8,
+    "source": "https://www.inaturalist.org/observations/416125039",
+    "expected": "ocypode-ceratophthalma",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "ocypode-ceratophthalma",
+    "score": 0.7529658675193787,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 10,
+    "source": "https://www.inaturalist.org/observations/237287988",
+    "expected": "portunus-sanguinolentus",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "portunus-sanguinolentus",
+    "score": 0.9999997615814209,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 11,
+    "source": "https://www.inaturalist.org/observations/20847741",
+    "expected": "ranina-ranina",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "ranina-ranina",
+    "score": 0.8438875079154968,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 12,
+    "source": "https://www.inaturalist.org/observations/154224099",
+    "expected": "ranina-ranina",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "ranina-ranina",
+    "score": 0.9996857643127441,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 13,
+    "source": "https://www.inaturalist.org/observations/193600608",
+    "expected": "cardisoma-carnifex",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "cardisoma-carnifex",
+    "score": 0.9966722726821899,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 14,
+    "source": "https://www.inaturalist.org/observations/70408246",
+    "expected": "cardisoma-carnifex",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "cardisoma-carnifex",
+    "score": 0.9999791383743286,
+    "accepted": true,
+    "correct": true
+  },
+  {
+    "case": 15,
+    "source": "https://www.inaturalist.org/observations/246175767",
+    "expected": "hemigrapsus-sanguineus",
+    "web_reason": "no_crab_detected",
+    "web_label": null,
+    "crop_guess": "hemigrapsus-sanguineus",
+    "score": 1.0,
+    "accepted": true,
+    "correct": true
+  }
+]

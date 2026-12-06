@@ -1,0 +1,10 @@
+{
+  "epoch": 12,
+  "threshold": 0.9966226352920532,
+  "positive_kept": 17,
+  "negative_rejected": 9,
+  "training_positive": 54,
+  "training_negative": 34,
+  "validation_positive": 17,
+  "validation_negative": 11
+}

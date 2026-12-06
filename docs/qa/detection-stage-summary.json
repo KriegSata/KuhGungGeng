@@ -1,0 +1,48 @@
+{
+  "model": "experimental-yolov8-cls-6b99fea4533f-yoloe-26m-conf-0.26-verifier-c3b5a8fa0312-conf-0.5729107327098846",
+  "non_crab": {
+    "photos": 109,
+    "proposal": 66,
+    "redetection": 33,
+    "verified": 22,
+    "named": 15,
+    "correct_name": 0,
+    "stopped_at": {
+      "no_detector_proposal": 43,
+      "crop_redetection": 33,
+      "independent_verifier": 11,
+      "named": 15,
+      "species_uncertain": 6,
+      "photo_quality": 1
+    }
+  },
+  "unsupported_crab": {
+    "photos": 39,
+    "proposal": 27,
+    "redetection": 13,
+    "verified": 13,
+    "named": 12,
+    "correct_name": 0,
+    "stopped_at": {
+      "named": 12,
+      "no_detector_proposal": 12,
+      "species_uncertain": 1,
+      "crop_redetection": 14
+    }
+  },
+  "supported_crab": {
+    "photos": 46,
+    "proposal": 38,
+    "redetection": 25,
+    "verified": 25,
+    "named": 22,
+    "correct_name": 17,
+    "stopped_at": {
+      "no_detector_proposal": 8,
+      "named": 22,
+      "crop_redetection": 13,
+      "species_uncertain": 2,
+      "photo_quality": 1
+    }
+  }
+}
