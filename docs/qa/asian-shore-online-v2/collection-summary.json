@@ -1,0 +1,50 @@
+{
+  "species": "Hemigrapsus sanguineus",
+  "taxon_id": 48904,
+  "output": "C:\\Users\\User\\Documents\\new crab picture",
+  "requested_total": 1000,
+  "saved_total": 1000,
+  "target_reached": true,
+  "available_observations": 708,
+  "unique_observations": 662,
+  "unique_observers": 239,
+  "licenses": {
+    "cc-by": 756,
+    "cc-by-sa": 59,
+    "cc0": 185
+  },
+  "min_side": 256,
+  "media_size_this_run": "large",
+  "workers": 16,
+  "max_per_observer": 50,
+  "max_per_observation": 3,
+  "maximum_saved_per_observation": 3,
+  "maximum_saved_per_observer": 50,
+  "observation_cache_sha256": "4ce2e22e787dfadd4004cf6c845317f25d862740e8ed09c40d8d964e227400db",
+  "skipped_this_run": {
+    "ValueError": 2,
+    "duplicate": 2
+  },
+  "training_ready": false,
+  "approved_for_release": false,
+  "verification": {
+    "decoded_and_checksums_verified": 1000,
+    "flat_folder_image_count": 1000,
+    "unique_photo_ids": 1000,
+    "unique_byte_hashes": 1000,
+    "unique_decoded_hashes": 1000,
+    "original_100_manifest_prefix_unchanged": true,
+    "total_image_bytes": 460771209,
+    "source_manifest_sha256": "89f521b3ac412292925901f130b265c2e6d5811b14c124662f435522c4328cc8",
+    "focused_tests_passed": 5,
+    "images_per_observation_distribution": {
+      "1": 389,
+      "2": 208,
+      "3": 65
+    },
+    "image_size_variants": {
+      "original": 2,
+      "large": 998
+    }
+  }
+}

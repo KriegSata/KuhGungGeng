@@ -1,0 +1,96 @@
+{
+  "event": {
+    "event_id": "next-review-packet-03407-04406-v1",
+    "preference_event_id": "human-review-batch-size-1000-v1",
+    "date": "2026-12-07",
+    "raw_request": "make another 1k batch",
+    "photos": 1000,
+    "pages": 167,
+    "images_with_boxes": 890,
+    "missing_box_cases": 110,
+    "species_hint_counts": {
+      "ocypode-ceratophthalma": 668,
+      "portunus-pelagicus": 332
+    },
+    "pdf_sha256": "87ead6b9149d51118d5c0768a7f8f649bf828ee4ad570dd55b47a294acd0448f",
+    "bytes": 45554622,
+    "source_hashes": {
+      "native": "73cd656a83fef42c56827f247712d4ccd119f3e642a2a497eee486d58171cd99",
+      "preview": "37265c9e615b4f03c4dbe01fa11a73515e5e7a71063433db24c3579069638c88",
+      "human_review_csv": "ee1acde7bacd0aa762d00a5a0aaf1ef8f967029430d91ace1c2ad01c8c11a898",
+      "exclusions": "f98f08dbb046b926e9eb2e4cb7e18defe38b518b140a8a4d0d286adcf96459cd"
+    },
+    "approval_changes": 0,
+    "annotation_changes": 0,
+    "training_or_inference_rerun": false,
+    "previous_pending_packet_preserved": "data/review/crab-review-02407-03406-1000.pdf"
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      "1000 unique consecutive IDs; no overlap with pending packet",
+      "all source preview hashes match",
+      "167 independently rendered pages pixel-identical to source chunks",
+      "unchanged full annotations, human-review CSV and exclusion ledger",
+      "missing proposals explicitly flagged; no implicit negatives or approvals",
+      "2269 approvals / 137 exclusions preserved",
+      "both pending sessions retained"
+    ],
+    "chunks": [
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-01.pdf",
+        "sha256": "c203b81fba900783b82a309483632c6b2722e2bb588861d3e3594aa4ebbc8da9",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-02.pdf",
+        "sha256": "26efda68a4cef137c387fe6bb848d48693429c49b46b31db38c57c928e08b50a",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-03.pdf",
+        "sha256": "156dcfc6ad07b8c7f234df5bcdd59b4d65b9a221861e5c98440f0c8fe7e1de59",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-04.pdf",
+        "sha256": "95f609cea4cfa7e5726ff5bdc951050b6aa99e1642d0dfbb3ee707ae00708118",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-05.pdf",
+        "sha256": "a5cf0c9ff47d769f2825d582ab37bba77038f55c53b768c9e76a86a2937b859c",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-06.pdf",
+        "sha256": "f0d762c7df1177f5355cce3ad7f123e2b350cf6edd20cbb4ff61b44879bd9f62",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-07.pdf",
+        "sha256": "75fd8c42f35db88c2dc091e75c1a7d90a5b58160569a821538078a3523d548a2",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-08.pdf",
+        "sha256": "f818af0e63daedba9bcdfd944c44e113da34a52aaacaf9b3a16b2fb1c39c504a",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\03407-04406-v1\\chunk-09.pdf",
+        "sha256": "2e3793ed34d93f8f8fb6122842720676ade153c05c97a4fdec6afd436f87566f",
+        "photos": 40,
+        "pages": 7
+      }
+    ]
+  }
+}

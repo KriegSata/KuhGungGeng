@@ -1,0 +1,29 @@
+{
+  "schema_version": "shellfie.provenance-event.v1",
+  "event_id": "eight-species-authorship-training-permission-01",
+  "recorded_date": "2026-12-07",
+  "source": "user_chat",
+  "question": "For this older eight-species dataset, where did the images come from, and are they permitted for model training? Please also mention any known capture sessions or existing train/validation/test assignments.",
+  "raw_answer": "i took them, yes, there are already a previous session at best.pt",
+  "scope": {
+    "source_root": "C:\\Users\\User\\Documents\\crab pictures more\\Crab picture",
+    "inventory_manifest": "docs/qa/eight-species-v1/inventory.jsonl",
+    "inventory_sha256": "f760988084e261a0cc8b2e535fb2965607bff8d897fcea49083e0e2261171b97",
+    "source_files": 1907
+  },
+  "creator": "user_in_chat",
+  "creator_evidence": "user_assertion",
+  "training_rights": true,
+  "license": "permission-on-file",
+  "redistribution_permission": null,
+  "prior_training_run_reported": true,
+  "referenced_checkpoint": "best.pt",
+  "capture_session_ids": null,
+  "original_split_manifest": null,
+  "species_review_approval": false,
+  "notes": [
+    "The user confirms authorship and permission for training; do not re-ask this question.",
+    "A previous session at best.pt is recorded as prior training-run context, not as proof of a single photographic capture session.",
+    "This event does not resolve the held folder's species identity, screenshot suitability, exact old split assignments or expert review."
+  ]
+}

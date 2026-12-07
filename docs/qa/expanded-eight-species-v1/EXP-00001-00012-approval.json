@@ -1,0 +1,49 @@
+{
+  "event_id": "bulk-batch-approval-EXP-00001-00012-v1",
+  "date": "2026-12-07",
+  "reviewer": "user_in_chat",
+  "raw_reply": "Approve the remaining boxes and all 12 species labels.",
+  "review_ids": [
+    "EXP-00001",
+    "EXP-00002",
+    "EXP-00003",
+    "EXP-00004",
+    "EXP-00005",
+    "EXP-00006",
+    "EXP-00007",
+    "EXP-00008",
+    "EXP-00009",
+    "EXP-00010",
+    "EXP-00011",
+    "EXP-00012"
+  ],
+  "species_id": "cardisoma-carnifex",
+  "species_review_status": "user_reviewed",
+  "scope": "Remaining boxes in starter images 1-12 and all 12 species labels; retain corrected EXP-00004 single box and its prior extent approval",
+  "starter_pdf_sha256": "8aaf4b2b714c9b5da2d04598bd08c9cf57ba5fa0fbce37462e55330a61ea068a",
+  "corrected_EXP_00004_pdf_sha256": "45257cca23db779fef36f65d3c6ffdfab7580d3e4519bc5f45924c13908d569b",
+  "prior_box_approval_event_id": "bulk-box-approval-EXP-00004-v1",
+  "source_native_annotations_sha256": "ddee324afe9ff1ae0ef39c27331ec6c2ff9600a54e276b61cdfcf5e9c0d55848",
+  "source_review_annotations_sha256": "50c20db227885a262bc957f90bbbdd620316675d19e4fd5108a2aceae3fb531e",
+  "training_ready": false,
+  "approved_artifacts": {
+    "event_id": "bulk-batch-approval-EXP-00001-00012-v1",
+    "reviewed_images": 12,
+    "approved_boxes": 12,
+    "approved_species_labels": 12,
+    "remaining_images": 7602,
+    "species_counts": {
+      "cardisoma-carnifex": 12
+    },
+    "total_candidate_boxes": 7065,
+    "EXP_00004_corrected_single_box_retained": true,
+    "native_annotations_sha256": "4e28a73f2975a889aa7c170937a931d0bc0e3485e6570cf03f142134ac36afcd",
+    "review_annotations_sha256": "6520d94d6e16683a35c86d7f0991dd01fed526d6adf09dbf279b584088ef9e06",
+    "reviewed_records_sha256": "0ae9c23b4a16bd929e85762db04002c457a32b6410573c7e8e3384343583e325",
+    "approval_event_sha256": "60bc876d2e676e42dda5435d1fa21d85a42577ac4ad94a96e4c1391520c5228c",
+    "human_review_csv_sha256": "c90fcd462286876acb74589bec32c1b7a957fe2a971aa84d85fa0579929e8ab0",
+    "training_ready": false,
+    "split_assigned": false,
+    "note": "Box/species review does not resolve source-use/capture-group flags or establish training/evaluation readiness."
+  }
+}

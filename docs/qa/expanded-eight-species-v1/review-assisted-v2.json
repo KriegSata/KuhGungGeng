@@ -1,0 +1,71 @@
+{
+  "event_id": "assisted-review-05407-06406-v2",
+  "date": "2026-12-07",
+  "request": "Revise current and upcoming packets: group duplicates and use blue assistance over orange detector references",
+  "pdf": "data\\review\\crab-review-05407-06406-assisted-v2.pdf",
+  "pdf_sha256": "b201e7f8798a7ff672256fc6a493ab8bcf6815199420266eae008fb2ad871c54",
+  "bytes": 36854439,
+  "displayed_photos": 698,
+  "pages": 117,
+  "boxed_photos": 688,
+  "blue_boxes": 885,
+  "unresolved_crowds": [
+    "EXP-05444",
+    "EXP-05548",
+    "EXP-05579",
+    "EXP-05779",
+    "EXP-05783",
+    "EXP-05786",
+    "EXP-05795",
+    "EXP-05802",
+    "EXP-05809",
+    "EXP-05863"
+  ],
+  "original_scope": 1000,
+  "deferred_duplicate_photos": 302,
+  "future_scope": 1208,
+  "future_duplicate_matches": 844,
+  "future_representatives": 364,
+  "future_selection": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\06407-07614-assisted-plan-v1\\selection.json",
+  "future_packet_issued": false,
+  "visually_checked_photos": 698,
+  "nonempty_visual_redraw_photos": 433,
+  "fully_reviewed_images": 3922,
+  "approved_objects": 4158,
+  "exclusions": 419,
+  "human_decisions_added": 0,
+  "training_or_active_model_changes": false,
+  "proposals_gpu_run": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\assisted-review-v1\\gpu-proposals\\run.json",
+  "focused_tests": 19,
+  "verification": {
+    "status": "passed",
+    "pages_pixel_compared": 117,
+    "previews_checksum_checked": 698,
+    "other_pending_sessions_preserved": {
+      "data\\review\\crab-review-02407-03406-remaining-v13.session.json": "d7ebb3e33996145499e186e0da5209448bfd7131116a8fcca87f294c222316aa",
+      "data\\review\\crab-review-04407-05406-1000.session.json": "12dd86013c54b0c814b61db3c23912e280cf4dcfb3363c1d0a321b17b3fa77fc"
+    },
+    "source_hashes_preserved": {
+      "native_annotations": "e73b4f85dca599538c9a04d57bd4b4c9b4b566e023f5c55df830a7b5f6da3e24",
+      "review_annotations": "b1a91cc3da628d72e572d2d97d6a287203d409d37edaaa67dd69c8ac180deef3",
+      "excluded_records": "8685dc7bfe465e4a8ad91b554053e57cf51d9aba984460935193468b98117c2d"
+    },
+    "human_review_csv_sha256": "92f041ae72826b56777fe7aed8a8793e985e0011a02b12f868763a5638b05995",
+    "human_approvals_added": 0,
+    "duplicate_deferrals": 302,
+    "native_images_unchanged": true,
+    "original_photos_and_models_unchanged": true,
+    "focused_tests_passed": 19,
+    "all_698_preparation_photos_visually_checked": true,
+    "nonempty_visual_redraw_photos": 433,
+    "out_of_scope_annotations_equal_to_prior": true,
+    "all_885_blue_boxes_pending_unknown_species": true,
+    "pdf_headers_fit_columns": true
+  },
+  "limitations": [
+    "Conservative matching leaves some repeats and related views",
+    "Blue suggestions and species hints still require human review",
+    "Ten unresolved piles are pending, never negatives or approved empty lists",
+    "No measured accuracy or correction-round speedup claimed"
+  ]
+}

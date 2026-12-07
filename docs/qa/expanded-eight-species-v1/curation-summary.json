@@ -1,0 +1,57 @@
+{
+  "schema_version": "shellfie.curation-plan.v1",
+  "inventory_sha256": "c1ef68d326573abffb13a6cb886c0e6a969cc3b6b08d7d7ec6ad726cf7c6818e",
+  "source_files": 8096,
+  "unique_decoded_images": 7614,
+  "duplicate_aliases_not_repeated": 482,
+  "provisional_species_counts": {
+    "cardisoma-carnifex": 999,
+    "charybdis-feriata": 1076,
+    "hemigrapsus-sanguineus": 1000,
+    "ocypode-ceratophthalma": 999,
+    "portunus-pelagicus": 1077,
+    "portunus-sanguinolentus": 742,
+    "ranina-ranina": 1061,
+    "scylla-serrata": 660
+  },
+  "user_training_permission_recorded": true,
+  "permission_event_id": "expanded-eight-species-training-permission-01",
+  "source_documented_unique_images": 1742,
+  "flag_counts": {
+    "capture_group_not_recorded": 5872,
+    "source_license_use_review": 608
+  },
+  "source_sidecars": [
+    {
+      "path": "C:\\Users\\User\\Documents\\new crab picture\\sources.jsonl",
+      "sha256": "89f521b3ac412292925901f130b265c2e6d5811b14c124662f435522c4328cc8"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\new crab picture\\1k Three-Spot Swimming Crab (Portunus sanguinolentus)\\collection_log.csv",
+      "sha256": "0903b851f7f1884c621f16d0eb38874e2fe34d44818a28f68bf15c76008901ec"
+    }
+  ],
+  "selected_first_review_images": 96,
+  "selected_species_counts": {
+    "cardisoma-carnifex": 12,
+    "charybdis-feriata": 12,
+    "hemigrapsus-sanguineus": 12,
+    "ocypode-ceratophthalma": 12,
+    "portunus-pelagicus": 12,
+    "portunus-sanguinolentus": 12,
+    "ranina-ranina": 12,
+    "scylla-serrata": 12
+  },
+  "collection_sha256": "f068b421c7e5caa85f0b98c0a5e4b04091b59a1cece4afd4e1b927e4354caae4",
+  "reviewed_images": 0,
+  "splits_assigned": false,
+  "training_ready": false,
+  "approved_for_release": false,
+  "limitations": [
+    "Source/folder labels remain hints; no human/expert species or box approval inferred",
+    "Structured source attributions/licenses retained alongside user permission",
+    "Related observations/creators/near-duplicate candidates need grouping review",
+    "First review packet is a subset; it does not approve the rest of the collection",
+    "No independent baseline, Cleanlab predictions, training or model promotion performed"
+  ]
+}

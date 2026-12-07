@@ -23,3 +23,34 @@ Crabs/
 /Crab  Pictures/
 /crab-annotator/output/**/*.jpg
 /crab-annotator/output/proposals/full/
+
+# Keep source and complete weight artifacts; omit datasets, photos and generated previews.
+/crab-annotator/output/
+/crab photos/
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[aA][vV][iI][fF]
+# Small application artwork is not a training/photo dataset.
+!/public/shellfie.png
+!/public/shellfie-mascot.webp
+# Include complete experiment weights so a pull transfers them too.
+!/runs/
+/runs/**
+!/runs/**/
+!/runs/**/*.pt
+!/runs/**/*.pth
+!/runs/**/*.onnx
+!/runs/**/*.npz
+!/runs/**/*.safetensors
+# Incomplete downloads/cache segments are not usable weights.
+*.part
+*.tail
+/crab-annotator/models/clip/encoder-segment-*

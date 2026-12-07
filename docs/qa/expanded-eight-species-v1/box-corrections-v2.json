@@ -1,0 +1,432 @@
+{
+  "event_id": "expanded-box-feedback-01",
+  "source_annotations_sha256": "31a2a1fec734e3aa3a706881af5f648cdef7452ce0c28ed135cf974c909a59c3",
+  "corrections": [
+    {
+      "number": 1,
+      "asset_id": "asset-f1e8e183fd60ebfeb373",
+      "prepared_sha256": "7a90b2ef082167db032ff2e312602a310ca8ba7add594fe0aa7a4859f4edd6a3",
+      "boxes_xyxy": [
+        [
+          0.19,
+          0.2,
+          0.91,
+          0.96
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 2,
+      "asset_id": "asset-f72c2f100001f245faa8",
+      "prepared_sha256": "cba76b2be1078fd2ea4f92590a032c33dfafd532ec5d0e46afe870c9f09339f9",
+      "boxes_xyxy": [
+        [
+          0.32,
+          0.22,
+          0.94,
+          0.78
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 6,
+      "asset_id": "asset-f4d89fac700c1d575878",
+      "prepared_sha256": "cbb13d5ad3af56ee96d715097579694ac46efccab41cfaf914ee7b4c062ab91c",
+      "boxes_xyxy": [
+        [
+          0.12,
+          0.17,
+          0.82,
+          0.96
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 7,
+      "asset_id": "asset-5a7627ee239b648fceb8",
+      "prepared_sha256": "038590a10949f6d0392f67b6adf7c9a72502366f8a84debcf7d634c6b96afe34",
+      "boxes_xyxy": [
+        [
+          0.28,
+          0.45,
+          0.63,
+          0.71
+        ]
+      ],
+      "admission_flags": [
+        "photo_of_photo_use_review"
+      ]
+    },
+    {
+      "number": 8,
+      "asset_id": "asset-cf000e9efbd25480d68a",
+      "prepared_sha256": "9daaf7ff8c5e01dda9328d4e57350f02b3ab3cb9ef2f3e639958d1005fabfa66",
+      "boxes_xyxy": [
+        [
+          0.52,
+          0.51,
+          0.94,
+          0.73
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 9,
+      "asset_id": "asset-4ebf961799ee3ac48811",
+      "prepared_sha256": "6dafb8d8a3b92f478fc6292042fe87cf9a6f012df8534addf0d7df5000944806",
+      "boxes_xyxy": [
+        [
+          0.52,
+          0.35,
+          0.574,
+          0.425
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 26,
+      "asset_id": "asset-091ba40e0e6378df06b7",
+      "prepared_sha256": "593aca9fd161e48a469991367d288edc7a7cfa2afdcd1fe4e752fc742b930241",
+      "boxes_xyxy": [
+        [
+          0.15,
+          0.33,
+          0.91,
+          0.61
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 27,
+      "asset_id": "asset-bb09ee60e55bcb64030d",
+      "prepared_sha256": "d0f04018e1c168ab8584beea0df381b6e95f26467f7325d96dd8cf3d5e1981b2",
+      "boxes_xyxy": [
+        [
+          0,
+          0.22,
+          0.91,
+          0.68
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 30,
+      "asset_id": "asset-b2fcda4a522d1a627f43",
+      "prepared_sha256": "51afba8b6c1634fa5c98ad2f6ce17ef681c133710c50d21f14f581984032e2f6",
+      "boxes_xyxy": [
+        [
+          0.29,
+          0.47,
+          0.77,
+          0.71
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 32,
+      "asset_id": "asset-7eb45da3b8f7dea88812",
+      "prepared_sha256": "4bac8b9209f1d4a4e71659a36ce2412defb5e850cab2a58a054c5e61681dc89f",
+      "boxes_xyxy": [
+        [
+          0.07,
+          0.02,
+          1,
+          0.99
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 33,
+      "asset_id": "asset-ab542fb2b566483c58ea",
+      "prepared_sha256": "16849a5c8bab91e797347b190f0d1c948bfe90128561d2e9c8b0ac4eba90a872",
+      "boxes_xyxy": [
+        [
+          0.1,
+          0.43,
+          0.49,
+          0.84
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 35,
+      "asset_id": "asset-c4fe88c8eccd01a38590",
+      "prepared_sha256": "95ad2cbce66ba121c614723d6e3eeec3c5316bf8413e80bced21cf19f30e3b7b",
+      "boxes_xyxy": [
+        [
+          0.07161458333333333,
+          0.3369140625,
+          0.6145833333333334,
+          0.8056640625
+        ]
+      ],
+      "admission_flags": [
+        "shell_or_remains_use_review"
+      ]
+    },
+    {
+      "number": 37,
+      "asset_id": "asset-328ded6c59b92a6b7e11",
+      "prepared_sha256": "fd21fbd45cd7dba73587a1d292a96cf3143482fb0e1b054f2af131a5ebc3c519",
+      "boxes_xyxy": [
+        [
+          0.27,
+          0.11,
+          0.78,
+          0.95
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 38,
+      "asset_id": "asset-1b9390c992431e8cc9e9",
+      "prepared_sha256": "11ed745397bd7c45c732df325ee97b646fd79f8dcbf162244abd1ca48e8ec002",
+      "boxes_xyxy": [
+        [
+          0.417,
+          0.291,
+          0.996,
+          0.684
+        ]
+      ],
+      "admission_flags": [
+        "possible_edge_subject_review"
+      ]
+    },
+    {
+      "number": 39,
+      "asset_id": "asset-b65567c4a464dde51d47",
+      "prepared_sha256": "d35cfbaaad63ee83ef37b60895d2f10bef3be023798b43c90fb62540751562e5",
+      "boxes_xyxy": [
+        [
+          0.1,
+          0.28,
+          0.6,
+          0.79
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 40,
+      "asset_id": "asset-15925554dc85a5def910",
+      "prepared_sha256": "e2b942f427df95158b786ade03bbe5cb3f0383c5df2de7adea04211859bab859",
+      "boxes_xyxy": [
+        [
+          0.15,
+          0.12,
+          0.94,
+          0.47
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 64,
+      "asset_id": "asset-17c454bdbed0cc7b17a7",
+      "prepared_sha256": "d5d2052e09af0111bf6b40256dec60ea64f6bf8d4ce6cc2ac64e39f3d8bde38c",
+      "boxes_xyxy": [
+        [
+          0.26,
+          0.02,
+          0.82,
+          0.78
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 65,
+      "asset_id": "asset-9fccd8aff5c85bc5e4a0",
+      "prepared_sha256": "c4317c08ff9e87de112a84cbf3dd1b2a4addc579432df8ff54f54d43f46136ac",
+      "boxes_xyxy": [
+        [
+          0.37,
+          0.3,
+          0.73,
+          0.59
+        ]
+      ],
+      "admission_flags": [
+        "shell_or_remains_use_review"
+      ]
+    },
+    {
+      "number": 69,
+      "asset_id": "asset-79a0feaa3800d9f81274",
+      "prepared_sha256": "cf9ae6dc10f7e06aa89e2827461b9ac27b5c584ad273fc98c4038b51ab4372ec",
+      "boxes_xyxy": [
+        [
+          0.13,
+          0.12,
+          0.81,
+          0.77
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 70,
+      "asset_id": "asset-c32412978cefe035a54f",
+      "prepared_sha256": "1c7fd79bf5a7dcc57788b659a43be2d9e43c007b1fb18213bb21329e1118097c",
+      "boxes_xyxy": [
+        [
+          0.046,
+          0.34,
+          0.85,
+          0.78
+        ]
+      ],
+      "admission_flags": [
+        "shell_or_remains_use_review"
+      ]
+    },
+    {
+      "number": 74,
+      "asset_id": "asset-c51ca6e6516a8fbfbe60",
+      "prepared_sha256": "c8ffd28315f06e537441c779183a85c68486d28a6d4fb34b0b5d0b847e975522",
+      "boxes_xyxy": [
+        [
+          0.34232365145228216,
+          0.0,
+          0.9253112033195021,
+          0.2292225201072386
+        ],
+        [
+          0.0,
+          0.0938337801608579,
+          0.37344398340248963,
+          0.6729222520107239
+        ],
+        [
+          0.17219917012448133,
+          0.3096514745308311,
+          0.8921161825726142,
+          1.0
+        ],
+        [
+          0.7074688796680498,
+          0.20777479892761394,
+          1.0,
+          0.760053619302949
+        ],
+        [
+          0.0,
+          0.6300268096514745,
+          0.27385892116182575,
+          1.0
+        ]
+      ],
+      "admission_flags": [
+        "crowded_instance_review"
+      ]
+    },
+    {
+      "number": 78,
+      "asset_id": "asset-99ed58f849635b80b5b0",
+      "prepared_sha256": "b0f6a33aa5145dbbae59f06209216961dedb9b7b635786f7b41ecfee48b1b627",
+      "boxes_xyxy": [
+        [
+          0,
+          0.01,
+          1,
+          1
+        ]
+      ],
+      "admission_flags": []
+    },
+    {
+      "number": 90,
+      "asset_id": "asset-ad1982e7b6f1573dd2da",
+      "prepared_sha256": "b10f5f595477d5cc302210f2fc3eadf52c80102c97694f516719700894126f9a",
+      "boxes_xyxy": [
+        [
+          0.18472906403940886,
+          0.0,
+          0.6798029556650246,
+          0.30658783783783783
+        ],
+        [
+          0.5332512315270936,
+          0.010135135135135136,
+          1.0,
+          0.2998310810810811
+        ],
+        [
+          0.7056650246305419,
+          0.18074324324324326,
+          1.0,
+          0.40033783783783783
+        ],
+        [
+          0.0,
+          0.21621621621621623,
+          0.35960591133004927,
+          0.575168918918919
+        ],
+        [
+          0.18719211822660098,
+          0.2685810810810811,
+          0.5714285714285714,
+          0.6402027027027027
+        ],
+        [
+          0.4987684729064039,
+          0.2829391891891892,
+          0.8177339901477833,
+          0.5726351351351351
+        ],
+        [
+          0.7524630541871922,
+          0.35557432432432434,
+          1.0,
+          0.7035472972972973
+        ],
+        [
+          0.0,
+          0.5025337837837838,
+          0.25492610837438423,
+          0.7525337837837838
+        ],
+        [
+          0.21674876847290642,
+          0.581081081081081,
+          0.6908866995073891,
+          0.9214527027027027
+        ],
+        [
+          0.0,
+          0.6900337837837838,
+          0.2894088669950739,
+          0.9375
+        ],
+        [
+          0.0,
+          0.799831081081081,
+          0.479064039408867,
+          1.0
+        ],
+        [
+          0.5049261083743842,
+          0.7702702702702703,
+          0.8004926108374384,
+          1.0
+        ]
+      ],
+      "admission_flags": [
+        "crowded_instance_review"
+      ]
+    }
+  ]
+}

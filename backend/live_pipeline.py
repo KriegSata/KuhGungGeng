@@ -1,0 +1,196 @@
+"""Opt-in live v2: detect/associate each frame, classify scheduled verified crops."""
+import math
+import os
+import time
+from types import SimpleNamespace
+
+import numpy as np
+
+from .crab_guard import _boxes, MIN_VERIFICATION_CONFIDENCE
+from .images import photo_warnings
+from .live_decisions import Evidence, FrameOrderError, LivePolicy, StreamRegistry, TrackMemory
+
+
+SCHEMA_VERSION = 'shellfie.live.v2'
+BAD_QUALITY = {'underexposed', 'overexposed', 'possible_blur_or_low_detail'}
+
+
+class LiveModelAdapter:
+    def __init__(self, classifier, device='cpu', detector_device='cpu'):
+        if classifier.detector is None or not callable(getattr(classifier, 'classify_batch', None)):
+            raise ValueError('Live v2 requires a detector and batch-capable species classifier')
+        self.classifier, self.device = classifier, device
+        self.detector_device = detector_device
+        self.labels = tuple(classifier.labels)
+        self.independent_verifier = classifier.verifier is not None
+
+    def metadata(self):
+        return dict(version=self.classifier.info()['version'], labels=self.labels,
+                    classifier_device=self.device, detector_device=self.detector_device,
+                    precision='float32', classifier_input=224,
+                    preprocessing='exif-rgb/native-reviewed-crop/ultralytics-classify-224',
+                    independent_verifier=self.independent_verifier,
+                    detection_confidence=self.classifier.detection_confidence)
+
+    def detect(self, image, confidence, limit):
+        with self.classifier.lock:
+            return [dict(bounds=[l/image.width, t/image.height, r/image.width, b/image.height],
+                         pixel_bounds=(l, t, r, b), detection_confidence=score)
+                    for score, (l, t, r, b) in _boxes(self.classifier.detector, image, confidence,
+                                                   device=self.detector_device)[:limit]]
+
+    def verify(self, image, detection):
+        crop = image.crop(detection['pixel_bounds'])
+        confidence = max(self.classifier.detection_confidence, MIN_VERIFICATION_CONFIDENCE)
+        with self.classifier.lock:
+            if not _boxes(self.classifier.detector, crop, confidence, device=self.detector_device):
+                return None
+            if self.classifier.verifier is not None and not self.classifier.verifier(crop):
+                return None
+        return crop
+
+    def quality(self, crop):
+        return photo_warnings(crop)
+
+    def classify_batch(self, crops):
+        return self.classifier.classify_batch(crops, device=self.device)
+
+
+class ByteTrackAssociator:
+    def __init__(self, policy):
+        os.environ['YOLO_AUTOINSTALL'] = 'false'
+        from ultralytics.trackers.byte_tracker import BYTETracker
+        self.tracker = BYTETracker(SimpleNamespace(track_high_thresh=policy.track_high_thresh,
+            track_low_thresh=policy.track_low_thresh, new_track_thresh=policy.new_track_thresh,
+            track_buffer=policy.track_buffer, match_thresh=policy.match_thresh, fuse_score=False))
+
+    def update(self, detections):
+        from ultralytics.engine.results import Boxes
+        rows = [[*(np.asarray(d['bounds'])*1000), d['detection_confidence'], 0] for d in detections]
+        boxes = Boxes(np.asarray(rows, dtype=np.float32).reshape(-1, 6), (1000, 1000))
+        return [(int(t[4]), int(t[-1])) for t in self.tracker.update(boxes)]
+
+
+def overlap(a, b):
+    shared = max(0., min(a[2], b[2])-max(a[0], b[0]))*max(0., min(a[3], b[3])-max(a[1], b[1]))
+    union = (a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-shared
+    return shared/union if union > 0 else 0.
+
+
+class LivePipeline:
+    def __init__(self, policy=None, clock=time.monotonic, associator_factory=ByteTrackAssociator):
+        self.policy, self.clock = policy or LivePolicy(), clock
+        self.registry = StreamRegistry(self.policy, clock)
+        self.associator_factory = associator_factory
+
+    def process(self, owner, stream, sequence, capture_ms, image, adapter, names, decode_ms=0.):
+        if (type(sequence) is not int or not 0 <= sequence <= 2**53-1
+                or not math.isfinite(capture_ms) or capture_ms < 0):
+            raise ValueError('Invalid frame sequence/capture timestamp')
+        metadata = adapter.metadata()
+        labels = tuple(metadata['labels'])
+        if (len(labels) < 2 or len(labels) != len(set(labels))
+                or any(not isinstance(label, str) or not label for label in labels) or not metadata['version']):
+            raise ValueError('Invalid model identity/class order')
+        token = (metadata['version'], labels, self.policy.version, metadata['classifier_device'], metadata.get('detector_device', 'cpu'),
+                 metadata['independent_verifier'], metadata['detection_confidence'], metadata['preprocessing'])
+        with self.registry.session(owner, stream, token) as state:
+            if sequence <= state.sequence or capture_ms < state.capture_ms:
+                raise FrameOrderError('Duplicate or out-of-order camera frame')
+            state.sequence, state.capture_ms = sequence, capture_ms
+            try:
+                return self._process(state, image, adapter, names, metadata, decode_ms)
+            except Exception:
+                # Failed partial work must not leave labels reusable next time.
+                state.reset_tracking()
+                raise
+
+    def _process(self, state, image, adapter, names, metadata, decode_ms):
+        start = now = self.clock()
+        if state.last_frame_time is not None and now-state.last_frame_time >= self.policy.retention_seconds:
+            state.reset_tracking()
+        state.last_frame_time, state.frame = now, state.frame+1
+        timings = dict(decode=decode_ms, detector=0., verification=0., association=0., classification=0., decision=0.)
+        stage = self.clock()
+        detections = adapter.detect(image, self.policy.track_low_thresh, self.policy.max_detections)[:self.policy.max_detections]
+        for detection in detections:
+            bounds, score = detection['bounds'], detection['detection_confidence']
+            if (len(bounds) != 4 or not all(math.isfinite(v) for v in (*bounds, score))
+                    or not 0 <= bounds[0] < bounds[2] <= 1 or not 0 <= bounds[1] < bounds[3] <= 1 or not 0 <= score <= 1):
+                raise ValueError('Invalid detection')
+        timings['detector'] = (self.clock()-stage)*1000
+        stage = self.clock()
+        if state.associator is None:
+            state.associator = self.associator_factory(self.policy)
+        associations = state.associator.update(detections)[:self.policy.max_tracks]
+        if len({t for t, _ in associations}) != len(associations) or len({i for _, i in associations}) != len(associations):
+            raise ValueError('Ambiguous tracker output')
+        timings['association'] = (self.clock()-stage)*1000
+        active = []
+        for track_id, index in associations:
+            if type(track_id) is not int or track_id < 1 or type(index) is not int or not 0 <= index < len(detections):
+                raise ValueError('Invalid tracker association')
+            memory = state.tracks.get(track_id)
+            if memory is None or now-memory.seen >= self.policy.retention_seconds:
+                memory = TrackMemory(Evidence(tuple(metadata['labels']), self.policy), now, state.frame)
+                state.tracks[track_id] = memory
+            elif memory.frame != state.frame-1:
+                memory.evidence.clear('recovered_track_requires_fresh_evidence')
+            memory.seen, memory.frame = now, state.frame
+            active.append((track_id, memory, detections[index]))
+        state.tracks = {k: v for k, v in state.tracks.items() if now-v.seen < self.policy.retention_seconds}
+        while len(state.tracks) > self.policy.max_tracks:
+            del state.tracks[min(state.tracks, key=lambda k: state.tracks[k].seen)]
+        stage = self.clock()
+        eligible, poor_quality = [], False
+        for track_id, memory, detection in active[:self.policy.max_subjects]:
+            if any(other_id != track_id and overlap(detection['bounds'], other['bounds']) >= .25
+                   for other_id, _, other in active):
+                memory.evidence.clear('ambiguous_association')
+                continue
+            crop = adapter.verify(image, detection)
+            if crop is None:
+                memory.evidence.clear('verification_failed')
+                continue
+            if BAD_QUALITY.intersection(adapter.quality(crop)):
+                poor_quality = True
+                memory.evidence.clear('poor_image_quality')
+                continue
+            eligible.append((track_id, memory, detection, crop))
+        timings['verification'] = (self.clock()-stage)*1000
+        stage = self.clock()
+        due = [item for item in eligible if item[1].evidence.due(state.frame, self.clock())]
+        if due:
+            vectors = adapter.classify_batch([item[3] for item in due])
+            if len(vectors) != len(due):
+                raise ValueError('Classifier batch size changed')
+            observed_at = self.clock()
+            for (_, memory, _, _), vector in zip(due, vectors, strict=True):
+                memory.evidence.observe(vector, state.frame, observed_at)
+        timings['classification'] = (self.clock()-stage)*1000
+        stage = self.clock()
+        due_ids = {item[0] for item in due}
+        subjects = []
+        for track_id, memory, detection, _ in eligible:
+            decision = memory.evidence.decision(self.clock())
+            # Preserve the existing independent-verifier requirement for showing
+            # boxes whose species is inconclusive. Detector rechecks alone do not
+            # constitute a newly established non-crab rejection guarantee.
+            if not metadata['independent_verifier'] and decision['decision'] != 'identified':
+                continue
+            identity = decision['species_id']
+            subjects.append(dict(**decision, track_id=track_id, bounds=detection['bounds'],
+                                 name=names.get(identity) if identity else None,
+                                 classification_ran=track_id in due_ids, detection_confidence=detection['detection_confidence']))
+        timings['decision'] = (self.clock()-stage)*1000
+        processed_at = self.clock()*1000
+        timings['server_total'] = (self.clock()-start)*1000+decode_ms
+        return dict(schema_version=SCHEMA_VERSION, sequence=state.sequence, capture_ms=state.capture_ms,
+                    stream_generation=state.generation, model_version=metadata['version'], policy_version=self.policy.version,
+                    processed_monotonic_ms=processed_at, subjects=subjects,
+                    reason=None if subjects else 'species_checking' if eligible else 'poor_image_quality' if poor_quality else 'no_crab_detected',
+                    timings_ms=timings, counts=dict(detections=len(detections), tracked=len(active), verified=len(eligible),
+                                                   classifier_batch=len(due), classification_skipped=len(eligible)-len(due)),
+                    runtime={**{k: metadata[k] for k in ('classifier_device', 'precision', 'classifier_input', 'preprocessing')},
+                             'detector_device': metadata.get('detector_device', 'cpu'),
+                             'probability_calibrated': False, 'ood_evaluated': False})

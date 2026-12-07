@@ -1,0 +1,27 @@
+{
+  "event_id": "bulk-box-approval-EXP-00004-v1",
+  "date": "2026-12-07",
+  "reviewer": "user_in_chat",
+  "raw_reply": "Box is correct",
+  "review_id": "EXP-00004",
+  "scope": "Only the revised single crab box; no species or other-image approval",
+  "approved_pdf_sha256": "45257cca23db779fef36f65d3c6ffdfab7580d3e4519bc5f45924c13908d569b",
+  "source_native_annotations_sha256": "c88013d48a0984da3b5f8004479a0c4178a71459583f3fdc145f413572294fce",
+  "source_review_annotations_sha256": "00d21a51c8d6bcac04639a6fc49b654989acf662f28e367f243f33e6d670e812",
+  "source_record_sha256": "a002953f071216a86cfcc532cdf73622b7570ecbbd767762f7d5b09d86f58d07",
+  "box_approved": true,
+  "species_approved": false,
+  "training_ready": false,
+  "approved_artifacts": {
+    "event_id": "bulk-box-approval-EXP-00004-v1",
+    "approved_box_images": 1,
+    "approved_boxes": 1,
+    "approved_species": 0,
+    "training_ready": false,
+    "native_annotations_sha256": "ddee324afe9ff1ae0ef39c27331ec6c2ff9600a54e276b61cdfcf5e9c0d55848",
+    "review_annotations_sha256": "50c20db227885a262bc957f90bbbdd620316675d19e4fd5108a2aceae3fb531e",
+    "approval_event_sha256": "68481f1a7aa402702e5e5f82aec06dba64310fb10a1d81b4c39bfb4064b1d9b9",
+    "human_review_csv_sha256": "530cca6c36f0e9a78c4597e7123d95e9b98c2b92412d4e0a3f4a635fc71ba2dc",
+    "corrected_pdf_sha256": "45257cca23db779fef36f65d3c6ffdfab7580d3e4519bc5f45924c13908d569b"
+  }
+}

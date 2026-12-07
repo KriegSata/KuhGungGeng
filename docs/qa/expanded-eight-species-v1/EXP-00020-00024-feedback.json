@@ -1,0 +1,63 @@
+{
+  "event_id": "bulk-human-feedback-02",
+  "date": "2026-12-07",
+  "raw_reply": "24 not a crab discard it, 20 there is one i cant draw a bounding box for it but its in the middle and confirm that it isa a 1 cardisoma carnifex",
+  "review_packet_sha256": "c9d5c1ea1af5b24ec0e8847677409a1fe3fb2e721cb5aa66463aa0f6409e7520",
+  "source_native_annotations_sha256": "4e28a73f2975a889aa7c170937a931d0bc0e3485e6570cf03f142134ac36afcd",
+  "source_review_annotations_sha256": "6520d94d6e16683a35c86d7f0991dd01fed526d6adf09dbf279b584088ef9e06",
+  "decisions": {
+    "EXP-00020": {
+      "crab_presence": true,
+      "crab_count": 1,
+      "species_id": "cardisoma-carnifex",
+      "species_review_status": "user_reviewed",
+      "box_review_status": "pending",
+      "location": "middle of image; coordinates drafted by assistant"
+    },
+    "EXP-00024": {
+      "crab_presence": false,
+      "admission_status": "excluded",
+      "excluded_from_training": true,
+      "reason": "User says not a crab; discard",
+      "use_as_negative": false
+    }
+  },
+  "other_images_approved": false,
+  "training_ready": false,
+  "artifacts": {
+    "event_id": "bulk-human-feedback-02",
+    "total_inventory_images": 7614,
+    "candidate_images_excluding_discard": 7613,
+    "total_candidate_boxes": 7064,
+    "images_with_boxes": 6598,
+    "images_without_boxes": 1015,
+    "fully_box_species_reviewed_images": 12,
+    "approved_species_labels": 13,
+    "approved_box_images": 12,
+    "excluded_images": 1,
+    "excluded_review_ids": [
+      "EXP-00024"
+    ],
+    "EXP_00020_box_pending": true,
+    "other_second_batch_images_pending": [
+      "EXP-00013",
+      "EXP-00014",
+      "EXP-00015",
+      "EXP-00016",
+      "EXP-00017",
+      "EXP-00018",
+      "EXP-00019",
+      "EXP-00021",
+      "EXP-00022",
+      "EXP-00023"
+    ],
+    "native_annotations_sha256": "bed97cebc007284c9294440b71f00bd8749197aadb5f4fcf7be055efc35f6f99",
+    "review_annotations_sha256": "d89c06c98c1b8c8de5a270920aedc7655b4bb6fb69a06df54a449b31406eb79a",
+    "proposed_box_pdf_sha256": "448c826cb84141704261fef3434a442b09180fcb48eaa6f75cdcc56df40390cc",
+    "feedback_sha256": "ad80af9609cf5ba295eca03684ddee1963ff399af32d001c634e92565c9bc92c",
+    "human_review_csv_sha256": "08652bdbcc353420ca53f7451f9b8f80ac13e3a82ec314e1e41d125452cb1fc6",
+    "training_ready": false,
+    "original_files_preserved": true,
+    "excluded_not_used_as_negative": true
+  }
+}

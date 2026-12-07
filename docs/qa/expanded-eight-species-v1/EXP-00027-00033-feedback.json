@@ -1,0 +1,69 @@
+{
+  "event_id": "bulk-human-feedback-03",
+  "date": "2026-12-07",
+  "raw_reply": "27 there is one in the middle small one confirmed it is a cardisoma carnifex, 29 the whole picture consist of the crab and it is a cardisoma, 32 has 3 individuals of cardisoma cardifex, 33 there is one in the middle cardisoma cardifex,",
+  "source_review_pdf_sha256": "a911e1fd9c6fadadb1532aea2121face945d42e8bd7cd9e4570b9ca2e0937596",
+  "source_native_annotations_sha256": "d552e9fae6288fe43547fb0666e92697c81bd280844327555546c5b45477d228",
+  "source_review_annotations_sha256": "12cda294dcd0bf43cf3d86a0269508020bcff5f2e96e2b223cfb7fafab1e1100",
+  "canonical_species_id": "cardisoma-carnifex",
+  "species_confirmed_images": [
+    "EXP-00027",
+    "EXP-00029",
+    "EXP-00032",
+    "EXP-00033"
+  ],
+  "confirmed_instance_counts": {
+    "EXP-00027": 1,
+    "EXP-00029": 1,
+    "EXP-00032": 3,
+    "EXP-00033": 1
+  },
+  "box_approval": false,
+  "other_images_approved": false,
+  "assistant_drawn_images": [
+    "EXP-00027",
+    "EXP-00029",
+    "EXP-00032",
+    "EXP-00033",
+    "EXP-00043",
+    "EXP-00046",
+    "EXP-00054",
+    "EXP-00059",
+    "EXP-00061",
+    "EXP-00080",
+    "EXP-00082",
+    "EXP-00084"
+  ],
+  "user_preferences": [
+    "Review batches of 60 photos",
+    "Assistant draws boxes and marks them as assistant-drawn; user verifies without drawing"
+  ],
+  "unresolved_presence_review": [
+    "EXP-00070"
+  ],
+  "training_ready": false,
+  "artifacts": {
+    "event_id": "bulk-human-feedback-03",
+    "candidate_images": 7613,
+    "candidate_boxes": 7078,
+    "images_with_boxes": 6610,
+    "missing_box_cases": 1003,
+    "fully_reviewed_images": 23,
+    "species_confirmed_images": 27,
+    "approved_species_object_labels": 29,
+    "approved_box_images": 23,
+    "excluded_images": 1,
+    "assistant_drawn_images": 12,
+    "assistant_drawn_boxes": 14,
+    "all_new_box_extents_pending": true,
+    "native_annotations_sha256": "ddd11a4ec9ecce8ab150dbbac86bbd77d9cd6edcc90cc32517dae0820598c872",
+    "review_annotations_sha256": "4dbc48307e1e4524a7db997352dc8496cf4aa6fe49798f156ed3a5f06db5aab6",
+    "review_pdf_sha256": "b4a58c6afaae6e990d7a7e2ca2d3611de6ad47071bb5e50b7ac47a6876de47b3",
+    "review_pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-batches\\EXP-00025-00084-assistant-v1.pdf",
+    "review_batch_size": 60,
+    "unresolved_presence_review": [
+      "EXP-00070"
+    ],
+    "training_ready": false
+  }
+}

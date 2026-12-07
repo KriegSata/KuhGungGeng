@@ -9,6 +9,7 @@ import uuid
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
@@ -24,6 +25,8 @@ from .crab_guard import CONFIG as DETECTOR_CONFIG, POLICY_VERSION, CrabValidatio
 from .db import Audit, Base, DatasetItem, Feedback, Prediction, SessionRecord, Species, Upload, database
 from .images import sanitize, scan
 from .inference import Inference
+from .live_decisions import FrameOrderError, LiveBusy, LivePolicy
+from .live_pipeline import LiveModelAdapter, LivePipeline
 from .species_facts import enrich
 from .schemas import DatasetSubmission, FeedbackRequest, PredictRequest, ReviewRequest, SAFETY_WARNING
 
@@ -91,6 +94,11 @@ def create_app(settings: Settings | None = None):
     inference_lock = threading.BoundedSemaphore(2)
     from .live_tracking import LiveTrackers
     live_trackers = LiveTrackers()
+    live_pipeline = LivePipeline(LivePolicy(alpha=settings.live_temporal_alpha,
+        confidence=settings.live_species_confidence, margin=settings.live_species_margin,
+        minimum_updates=settings.live_minimum_updates, classify_interval=settings.live_classify_interval,
+        track_high_thresh=settings.live_track_high_thresh, track_low_thresh=settings.live_track_low_thresh,
+        new_track_thresh=settings.live_new_track_thresh, track_buffer=settings.live_track_buffer))
 
     @asynccontextmanager
     async def lifespan(app):
@@ -153,6 +161,8 @@ def create_app(settings: Settings | None = None):
 
     app = FastAPI(title="Shellfie API", version="0.1.0", lifespan=lifespan,
                   docs_url=None, redoc_url=None)
+    app.state.live_pipeline = live_pipeline
+    app.state.live_adapter_factory = LiveModelAdapter
     app.add_middleware(CORSMiddleware, allow_origins=settings.origins, allow_credentials=True,
                        allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-CSRF-Token", "X-Admin-Key"])
 
@@ -360,6 +370,53 @@ def create_app(settings: Settings | None = None):
             raise HTTPException(503, "Live crab verification is temporarily unavailable") from error
         except ImportError as error:
             raise HTTPException(503, "Live tracking dependencies are missing; install the ML or training extras") from error
+        finally:
+            inference_lock.release()
+
+    def inspect_live_frame_v2(content, user, stream_id, sequence, capture_ms):
+        start = time.monotonic()
+        adapter = app.state.live_adapter_factory(app.state.inference, settings.live_classifier_device, settings.live_detector_device)
+        with sessions() as db:
+            names = {}
+            for identity in adapter.metadata()['labels']:
+                record = db.get(Species, identity)
+                if record is None:
+                    raise ValueError('Live classifier species is not registered')
+                names[identity] = record.document.get('english_name') or record.document['scientific_name']
+        with BytesIO() as sanitized:
+            scan(content, settings)
+            sanitize(content, sanitized, settings)
+            sanitized.seek(0)
+            with Image.open(sanitized) as image:
+                image.load()
+                decode_ms = (time.monotonic()-start)*1000
+                return app.state.live_pipeline.process(user, stream_id, sequence, capture_ms,
+                                                       image, adapter, names, decode_ms)
+
+    @app.post("/api/live-identification-v2", dependencies=[Depends(live_rate)])
+    async def live_identification_v2(file: UploadFile = File(...), user: str = Depends(owner),
+            stream_id: uuid.UUID = Form(...), sequence: int = Form(..., ge=0, le=2**53-1),
+            capture_ms: float = Form(..., ge=0, allow_inf_nan=False),
+            schema_version: Literal['shellfie.live.v2'] = Form(...)):
+        if not settings.live_pipeline_v2 or settings.app_env != 'development':
+            raise HTTPException(503, 'Experimental live v2 is disabled')
+        if stream_id.int == 0:
+            raise HTTPException(422, 'A distinct camera stream UUID is required')
+        content = await read_photo(file, min(settings.max_upload_bytes, 1024*1024), 'Camera frame exceeds 1 MiB')
+        if not app.state.inference.info()['available']:
+            raise HTTPException(503, 'Live identification is unavailable')
+        if not inference_lock.acquire(blocking=False):
+            raise HTTPException(503, 'Inference is busy; retry shortly', headers={'Retry-After': '2'})
+        try:
+            return await run_in_threadpool(inspect_live_frame_v2, content, user, str(stream_id), sequence, capture_ms)
+        except FrameOrderError as error:
+            raise HTTPException(409, 'Duplicate or out-of-order camera frame') from error
+        except LiveBusy as error:
+            raise HTTPException(503, 'This camera already has a frame in progress', headers={'Retry-After': '1'}) from error
+        except ImportError as error:
+            raise HTTPException(503, 'Live tracking dependencies are unavailable') from error
+        except (RuntimeError, ValueError, TypeError) as error:
+            raise HTTPException(503, 'Live verification or classification is temporarily unavailable') from error
         finally:
             inference_lock.release()
 

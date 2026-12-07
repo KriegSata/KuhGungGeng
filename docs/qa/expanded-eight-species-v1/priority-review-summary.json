@@ -1,0 +1,44 @@
+{
+  "state": "awaiting_human_review",
+  "review_images": 96,
+  "reviewed_images": 0,
+  "packet_sha256": "31a2a1fec734e3aa3a706881af5f648cdef7452ce0c28ed135cf974c909a59c3",
+  "pdf_sha256": "3dca84b66e28f589c36dcc714f7f97ead0bf18f1b975b69fe7ee6b22636ff1cd",
+  "pdf_pages": 16,
+  "image_mapping_sha256": "b9d01bb8e3115bb3f03dde73edb19193723891c15dc31ec6ca82247ade884002",
+  "numbers_without_draft_boxes": [
+    1,
+    2,
+    6,
+    7,
+    8,
+    26,
+    27,
+    30,
+    32,
+    35,
+    37,
+    39,
+    40,
+    64,
+    65,
+    69,
+    70,
+    74,
+    78,
+    90
+  ],
+  "numbers_with_multiple_draft_boxes": [
+    4,
+    53,
+    59,
+    85,
+    88
+  ],
+  "notes": [
+    "Orange boxes and species hints are unreviewed drafts",
+    "Missing boxes do not imply non-crab negatives",
+    "Packet numbers 1-96 are separate from previous approved 1-59 photos; use EXP IDs/source mapping to disambiguate"
+  ],
+  "label_schema_sha256": "2840f30c68e7747326f2a87f023a9904e290a36c8bb313f26e1e02a4e8d5b925"
+}

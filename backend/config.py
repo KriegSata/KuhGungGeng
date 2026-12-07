@@ -18,6 +18,18 @@ class Settings(BaseSettings):
     crab_verifier_threshold: float = Field(default=0.5, gt=0, le=1)
     crab_detection_confidence: float = Field(default=0.35, gt=0, le=1)
     use_bundled_classifier: bool = True
+    live_pipeline_v2: bool = False
+    live_classifier_device: str = 'cpu'
+    live_detector_device: str = 'cpu'
+    live_classify_interval: int = Field(default=3, ge=1, le=120)
+    live_temporal_alpha: float = Field(default=.25, gt=0, le=1)
+    live_species_confidence: float = Field(default=.75, ge=0, le=1)
+    live_species_margin: float = Field(default=.15, ge=0, le=1)
+    live_minimum_updates: int = Field(default=3, ge=1, le=30)
+    live_track_high_thresh: float = Field(default=.6, gt=0, le=1)
+    live_track_low_thresh: float = Field(default=.1, gt=0, le=1)
+    live_new_track_thresh: float = Field(default=.7, gt=0, le=1)
+    live_track_buffer: int = Field(default=10, ge=1, le=120)
     clamav_host: str = ""
     clamav_port: int = 3310
     max_upload_bytes: int = 10 * 1024 * 1024

@@ -1,0 +1,1512 @@
+{
+  "feedback": {
+    "event_id": "bulk-human-feedback-09",
+    "date": "2026-12-07",
+    "raw_reply": "436 box b is not capturing anything, 437 doesnt capture the whole crab, 444 box c and b doesnt capture anything, 444 box b and c captures nothing, 446 captures the crab partially, reject 448, 449 box a captures nothing, 450 box b captures nothing, 461 box a and b captures the crab partially, 468 captures the background too, 471 captures the background too, 482 box b captures the hand not the whole crab, 489 captures the background too, 492 box b captures the hand not the crab, 493 captures partially of the crab, 496 captures the backrground too, 497 reject too dark, 499 reject, 501 reject, 508 captures the background too, 509 captures bit of the floor, 526 box c and b captures nothing, 532 box c and b captures nothing, 537 2 crabs in one box, 538 box b captures a stick, 539 box b captures nothing, reject 544 too many and too small, 551 captures the background too, 558 captures the background, 577 box b captures the crab and the background box a captures nothing, 579 missing 1 box to bound to 1 crab, 585 not sure which box the smaller captures the leaf, 586 box b captures the hand, 587 590 they both capture the background too much, 605 box b captures nothing, 606 captures the crab partially, 610 box b captures the rock, 611 captures the background, 616 captured nothing, 629 box a captures nothing, 639 box b captures nothing, 640 captures the crab partially, 659 box b captures nothing, 666 box b captures nothing, 683 box b captures nothing, 695 smal box capured the head, 697 captures nothing, 698 box a captures the crab and the background, 709 box c and b doesnt captures the crab, 711 box b captures nothing, 712 box b captures nothing, 717 box b captures the crab paritally, 720 box b captures the claw of the crab, 721 box b captures nothing, 723 box b captures nothing, 735 box A captures the background too, 742 Box b captures background, 750 Box A and B captures the crab partially, 755 Box B captures nothing, 761 Box B captures nothing, 762 Box A captures background, 764 box A captures background, reject 771, 777 box a and b captures crab partially, reject 809, reject 817, 829 box A partially captures crab, 834 Box A partially captures Crab, reject 854, reject 859, rejec 869, 917 Box a partially captures crab, 948 box A captures background, 954 captures background, reject 967, 978 remove box b, 980 box A captures background, 1003 multiple crabs found reject, 1013 reject",
+    "exclude": [
+      448,
+      497,
+      499,
+      501,
+      544,
+      771,
+      809,
+      817,
+      854,
+      859,
+      869,
+      967,
+      1003,
+      1013
+    ],
+    "exclude_reasons": {
+      "497": "too dark",
+      "499": "user rejected sign image",
+      "544": "too many and too small",
+      "1003": "multiple crabs; user rejection"
+    },
+    "remove_letters": {
+      "436": "B",
+      "444": "BC",
+      "449": "A",
+      "450": "B",
+      "482": "B",
+      "492": "B",
+      "526": "BC",
+      "532": "BC",
+      "538": "B",
+      "539": "B",
+      "585": "A",
+      "586": "B",
+      "605": "B",
+      "610": "B",
+      "629": "A",
+      "639": "B",
+      "659": "B",
+      "666": "B",
+      "683": "B",
+      "695": "B",
+      "709": "BC",
+      "711": "B",
+      "712": "B",
+      "721": "B",
+      "723": "B",
+      "742": "B",
+      "755": "B",
+      "761": "B",
+      "978": "B"
+    },
+    "replace_all": {
+      "437": [
+        [
+          0.13,
+          0.29,
+          1,
+          0.82
+        ]
+      ],
+      "446": [
+        [
+          0,
+          0.3,
+          0.99,
+          0.75
+        ]
+      ],
+      "461": [
+        [
+          0,
+          0.06,
+          0.98,
+          0.99
+        ]
+      ],
+      "468": [
+        [
+          0.39,
+          0.51,
+          0.68,
+          0.65
+        ]
+      ],
+      "471": [
+        [
+          0.4,
+          0.34,
+          0.64,
+          0.74
+        ]
+      ],
+      "489": [
+        [
+          0.13,
+          0.26,
+          0.71,
+          0.64
+        ]
+      ],
+      "493": [
+        [
+          0.33,
+          0.21,
+          0.81,
+          0.66
+        ]
+      ],
+      "496": [
+        [
+          0.06,
+          0.26,
+          0.89,
+          0.73
+        ]
+      ],
+      "508": [
+        [
+          0.33,
+          0.43,
+          0.75,
+          0.88
+        ]
+      ],
+      "509": [
+        [
+          0.13,
+          0.3,
+          0.65,
+          0.66
+        ]
+      ],
+      "537": [
+        [
+          0.25,
+          0.15,
+          0.62,
+          0.57
+        ],
+        [
+          0.13,
+          0.45,
+          0.48,
+          0.79
+        ]
+      ],
+      "551": [
+        [
+          0.08,
+          0.37,
+          0.72,
+          0.79
+        ]
+      ],
+      "558": [
+        [
+          0.39,
+          0.32,
+          0.59,
+          0.62
+        ]
+      ],
+      "577": [
+        [
+          0.14,
+          0.48,
+          0.47,
+          0.72
+        ]
+      ],
+      "587": [
+        [
+          0.26,
+          0.31,
+          0.86,
+          0.88
+        ]
+      ],
+      "590": [
+        [
+          0.25,
+          0.44,
+          0.87,
+          0.91
+        ]
+      ],
+      "606": [
+        [
+          0.2,
+          0.14,
+          0.86,
+          0.87
+        ]
+      ],
+      "611": [
+        [
+          0.38,
+          0.28,
+          0.87,
+          0.59
+        ]
+      ],
+      "616": [
+        [
+          0.4,
+          0.07,
+          0.97,
+          0.48
+        ]
+      ],
+      "640": [
+        [
+          0,
+          0,
+          0.99,
+          0.75
+        ]
+      ],
+      "697": [
+        [
+          0.41,
+          0.4,
+          0.57,
+          0.54
+        ]
+      ],
+      "698": [
+        [
+          0.35,
+          0.38,
+          0.62,
+          0.68
+        ]
+      ],
+      "720": [
+        [
+          0.035,
+          0.22,
+          0.99,
+          0.87
+        ]
+      ],
+      "735": [
+        [
+          0.35,
+          0.37,
+          0.6,
+          0.87
+        ]
+      ],
+      "750": [
+        [
+          0,
+          0.13,
+          0.88,
+          1
+        ]
+      ],
+      "762": [
+        [
+          0.31,
+          0.26,
+          0.58,
+          0.37
+        ]
+      ],
+      "764": [
+        [
+          0.46,
+          0.21,
+          0.86,
+          0.67
+        ]
+      ],
+      "777": [
+        [
+          0.13,
+          0.22,
+          0.96,
+          0.57
+        ]
+      ],
+      "829": [
+        [
+          0.44,
+          0.46,
+          0.82,
+          0.65
+        ]
+      ],
+      "834": [
+        [
+          0,
+          0.35,
+          0.93,
+          0.82
+        ]
+      ],
+      "917": [
+        [
+          0.12,
+          0.66,
+          0.69,
+          1
+        ]
+      ],
+      "948": [
+        [
+          0.09,
+          0.34,
+          0.78,
+          0.68
+        ]
+      ],
+      "954": [
+        [
+          0,
+          0.06,
+          0.79,
+          0.83
+        ]
+      ],
+      "980": [
+        [
+          0.35,
+          0.37,
+          0.64,
+          0.7
+        ]
+      ]
+    },
+    "replace_letters": {
+      "717": {
+        "B": [
+          [
+            0.26,
+            0.35,
+            0.64,
+            0.63
+          ]
+        ]
+      }
+    },
+    "add_boxes": {
+      "579": [
+        [
+          0.39,
+          0.61,
+          0.67,
+          0.99
+        ]
+      ]
+    },
+    "assistant_refinements": {
+      "720": "Replace duplicate claw B and full-crab A with one whole-visible-crab draft including right claw tip"
+    },
+    "selection_notes": {
+      "585": "A is the smaller leaf box; remove A and retain original B",
+      "695": "B is the smaller head-only duplicate; remove B and retain original A",
+      "537": "User confirms two individuals; propose two separate boxes",
+      "579": "Keep both original boxes, add the missing third visible crab"
+    },
+    "source_native_sha256": "764a3d804f3559d2d03d81cad28ef6b6cf9446d076158a1cf8dae7695c58089f",
+    "source_review_sha256": "b47be3ffad150f163f4d8c820bd13c00d769afbaee45debbf8770663c854cb0f",
+    "source_packets": [
+      {
+        "pdf": "data\\review\\crab-review-300-v3.pdf",
+        "session": "data\\review\\crab-review-300-v3.session.json",
+        "pdf_sha256": "db1dd0932a647d078a57932a755fb69e6419beecc001b466565ddce1baad9c2d"
+      },
+      {
+        "pdf": "data\\review\\crab-review-00729-01028.pdf",
+        "session": "data\\review\\crab-review-00729-01028.session.json",
+        "pdf_sha256": "c05d28d54a9b3b96851d986eb4b738fac4da385c52d53090bfc011efd7403fa3"
+      }
+    ],
+    "unmentioned_approval_policy_event": "bulk-unmentioned-policy-approval-01",
+    "approved_unmentioned_ids": [
+      "EXP-00374",
+      "EXP-00403",
+      "EXP-00427",
+      "EXP-00429",
+      "EXP-00430",
+      "EXP-00434",
+      "EXP-00435",
+      "EXP-00438",
+      "EXP-00439",
+      "EXP-00440",
+      "EXP-00441",
+      "EXP-00442",
+      "EXP-00443",
+      "EXP-00445",
+      "EXP-00447",
+      "EXP-00451",
+      "EXP-00452",
+      "EXP-00453",
+      "EXP-00454",
+      "EXP-00455",
+      "EXP-00456",
+      "EXP-00457",
+      "EXP-00458",
+      "EXP-00459",
+      "EXP-00460",
+      "EXP-00462",
+      "EXP-00463",
+      "EXP-00464",
+      "EXP-00465",
+      "EXP-00466",
+      "EXP-00467",
+      "EXP-00469",
+      "EXP-00470",
+      "EXP-00472",
+      "EXP-00473",
+      "EXP-00474",
+      "EXP-00475",
+      "EXP-00476",
+      "EXP-00477",
+      "EXP-00478",
+      "EXP-00479",
+      "EXP-00480",
+      "EXP-00481",
+      "EXP-00483",
+      "EXP-00484",
+      "EXP-00485",
+      "EXP-00486",
+      "EXP-00487",
+      "EXP-00488",
+      "EXP-00490",
+      "EXP-00491",
+      "EXP-00494",
+      "EXP-00495",
+      "EXP-00498",
+      "EXP-00500",
+      "EXP-00502",
+      "EXP-00503",
+      "EXP-00504",
+      "EXP-00505",
+      "EXP-00506",
+      "EXP-00507",
+      "EXP-00510",
+      "EXP-00511",
+      "EXP-00512",
+      "EXP-00513",
+      "EXP-00514",
+      "EXP-00515",
+      "EXP-00516",
+      "EXP-00517",
+      "EXP-00518",
+      "EXP-00519",
+      "EXP-00520",
+      "EXP-00521",
+      "EXP-00522",
+      "EXP-00523",
+      "EXP-00524",
+      "EXP-00525",
+      "EXP-00527",
+      "EXP-00528",
+      "EXP-00529",
+      "EXP-00530",
+      "EXP-00531",
+      "EXP-00533",
+      "EXP-00534",
+      "EXP-00535",
+      "EXP-00536",
+      "EXP-00540",
+      "EXP-00541",
+      "EXP-00542",
+      "EXP-00543",
+      "EXP-00545",
+      "EXP-00546",
+      "EXP-00547",
+      "EXP-00548",
+      "EXP-00549",
+      "EXP-00550",
+      "EXP-00552",
+      "EXP-00553",
+      "EXP-00554",
+      "EXP-00555",
+      "EXP-00556",
+      "EXP-00557",
+      "EXP-00559",
+      "EXP-00560",
+      "EXP-00561",
+      "EXP-00562",
+      "EXP-00563",
+      "EXP-00564",
+      "EXP-00565",
+      "EXP-00566",
+      "EXP-00567",
+      "EXP-00568",
+      "EXP-00569",
+      "EXP-00570",
+      "EXP-00571",
+      "EXP-00572",
+      "EXP-00573",
+      "EXP-00574",
+      "EXP-00575",
+      "EXP-00576",
+      "EXP-00578",
+      "EXP-00580",
+      "EXP-00581",
+      "EXP-00582",
+      "EXP-00583",
+      "EXP-00584",
+      "EXP-00588",
+      "EXP-00589",
+      "EXP-00591",
+      "EXP-00592",
+      "EXP-00593",
+      "EXP-00594",
+      "EXP-00595",
+      "EXP-00596",
+      "EXP-00597",
+      "EXP-00598",
+      "EXP-00599",
+      "EXP-00600",
+      "EXP-00601",
+      "EXP-00602",
+      "EXP-00603",
+      "EXP-00604",
+      "EXP-00607",
+      "EXP-00608",
+      "EXP-00609",
+      "EXP-00612",
+      "EXP-00613",
+      "EXP-00614",
+      "EXP-00615",
+      "EXP-00617",
+      "EXP-00618",
+      "EXP-00619",
+      "EXP-00620",
+      "EXP-00621",
+      "EXP-00622",
+      "EXP-00623",
+      "EXP-00624",
+      "EXP-00625",
+      "EXP-00626",
+      "EXP-00627",
+      "EXP-00628",
+      "EXP-00630",
+      "EXP-00631",
+      "EXP-00632",
+      "EXP-00633",
+      "EXP-00634",
+      "EXP-00635",
+      "EXP-00636",
+      "EXP-00637",
+      "EXP-00638",
+      "EXP-00641",
+      "EXP-00642",
+      "EXP-00643",
+      "EXP-00644",
+      "EXP-00645",
+      "EXP-00646",
+      "EXP-00647",
+      "EXP-00648",
+      "EXP-00649",
+      "EXP-00650",
+      "EXP-00651",
+      "EXP-00652",
+      "EXP-00653",
+      "EXP-00654",
+      "EXP-00655",
+      "EXP-00656",
+      "EXP-00657",
+      "EXP-00658",
+      "EXP-00660",
+      "EXP-00661",
+      "EXP-00662",
+      "EXP-00663",
+      "EXP-00664",
+      "EXP-00665",
+      "EXP-00667",
+      "EXP-00668",
+      "EXP-00669",
+      "EXP-00670",
+      "EXP-00671",
+      "EXP-00672",
+      "EXP-00673",
+      "EXP-00674",
+      "EXP-00675",
+      "EXP-00676",
+      "EXP-00677",
+      "EXP-00678",
+      "EXP-00679",
+      "EXP-00680",
+      "EXP-00681",
+      "EXP-00682",
+      "EXP-00684",
+      "EXP-00685",
+      "EXP-00686",
+      "EXP-00687",
+      "EXP-00688",
+      "EXP-00689",
+      "EXP-00690",
+      "EXP-00691",
+      "EXP-00692",
+      "EXP-00693",
+      "EXP-00694",
+      "EXP-00696",
+      "EXP-00699",
+      "EXP-00700",
+      "EXP-00701",
+      "EXP-00702",
+      "EXP-00703",
+      "EXP-00704",
+      "EXP-00705",
+      "EXP-00706",
+      "EXP-00707",
+      "EXP-00708",
+      "EXP-00710",
+      "EXP-00713",
+      "EXP-00714",
+      "EXP-00715",
+      "EXP-00716",
+      "EXP-00718",
+      "EXP-00719",
+      "EXP-00722",
+      "EXP-00724",
+      "EXP-00725",
+      "EXP-00726",
+      "EXP-00727",
+      "EXP-00728",
+      "EXP-00729",
+      "EXP-00730",
+      "EXP-00731",
+      "EXP-00732",
+      "EXP-00733",
+      "EXP-00734",
+      "EXP-00736",
+      "EXP-00737",
+      "EXP-00738",
+      "EXP-00739",
+      "EXP-00740",
+      "EXP-00741",
+      "EXP-00743",
+      "EXP-00744",
+      "EXP-00745",
+      "EXP-00746",
+      "EXP-00747",
+      "EXP-00748",
+      "EXP-00749",
+      "EXP-00751",
+      "EXP-00752",
+      "EXP-00753",
+      "EXP-00754",
+      "EXP-00756",
+      "EXP-00757",
+      "EXP-00758",
+      "EXP-00759",
+      "EXP-00760",
+      "EXP-00763",
+      "EXP-00765",
+      "EXP-00766",
+      "EXP-00767",
+      "EXP-00768",
+      "EXP-00769",
+      "EXP-00770",
+      "EXP-00772",
+      "EXP-00773",
+      "EXP-00774",
+      "EXP-00775",
+      "EXP-00776",
+      "EXP-00778",
+      "EXP-00779",
+      "EXP-00780",
+      "EXP-00781",
+      "EXP-00782",
+      "EXP-00783",
+      "EXP-00784",
+      "EXP-00785",
+      "EXP-00786",
+      "EXP-00787",
+      "EXP-00788",
+      "EXP-00789",
+      "EXP-00790",
+      "EXP-00791",
+      "EXP-00792",
+      "EXP-00793",
+      "EXP-00794",
+      "EXP-00795",
+      "EXP-00796",
+      "EXP-00797",
+      "EXP-00798",
+      "EXP-00799",
+      "EXP-00800",
+      "EXP-00801",
+      "EXP-00802",
+      "EXP-00803",
+      "EXP-00804",
+      "EXP-00805",
+      "EXP-00806",
+      "EXP-00807",
+      "EXP-00808",
+      "EXP-00810",
+      "EXP-00811",
+      "EXP-00812",
+      "EXP-00813",
+      "EXP-00814",
+      "EXP-00815",
+      "EXP-00816",
+      "EXP-00818",
+      "EXP-00819",
+      "EXP-00820",
+      "EXP-00821",
+      "EXP-00822",
+      "EXP-00823",
+      "EXP-00824",
+      "EXP-00825",
+      "EXP-00826",
+      "EXP-00827",
+      "EXP-00828",
+      "EXP-00830",
+      "EXP-00831",
+      "EXP-00832",
+      "EXP-00833",
+      "EXP-00835",
+      "EXP-00836",
+      "EXP-00837",
+      "EXP-00838",
+      "EXP-00839",
+      "EXP-00840",
+      "EXP-00841",
+      "EXP-00842",
+      "EXP-00843",
+      "EXP-00844",
+      "EXP-00845",
+      "EXP-00846",
+      "EXP-00847",
+      "EXP-00848",
+      "EXP-00849",
+      "EXP-00850",
+      "EXP-00851",
+      "EXP-00852",
+      "EXP-00853",
+      "EXP-00855",
+      "EXP-00856",
+      "EXP-00857",
+      "EXP-00858",
+      "EXP-00860",
+      "EXP-00861",
+      "EXP-00862",
+      "EXP-00863",
+      "EXP-00864",
+      "EXP-00865",
+      "EXP-00866",
+      "EXP-00867",
+      "EXP-00868",
+      "EXP-00870",
+      "EXP-00871",
+      "EXP-00872",
+      "EXP-00873",
+      "EXP-00874",
+      "EXP-00875",
+      "EXP-00876",
+      "EXP-00877",
+      "EXP-00878",
+      "EXP-00879",
+      "EXP-00880",
+      "EXP-00881",
+      "EXP-00882",
+      "EXP-00883",
+      "EXP-00884",
+      "EXP-00885",
+      "EXP-00886",
+      "EXP-00887",
+      "EXP-00888",
+      "EXP-00889",
+      "EXP-00890",
+      "EXP-00891",
+      "EXP-00892",
+      "EXP-00893",
+      "EXP-00894",
+      "EXP-00895",
+      "EXP-00897",
+      "EXP-00898",
+      "EXP-00899",
+      "EXP-00900",
+      "EXP-00901",
+      "EXP-00902",
+      "EXP-00903",
+      "EXP-00904",
+      "EXP-00905",
+      "EXP-00906",
+      "EXP-00907",
+      "EXP-00908",
+      "EXP-00909",
+      "EXP-00910",
+      "EXP-00911",
+      "EXP-00912",
+      "EXP-00913",
+      "EXP-00914",
+      "EXP-00915",
+      "EXP-00916",
+      "EXP-00918",
+      "EXP-00919",
+      "EXP-00920",
+      "EXP-00921",
+      "EXP-00922",
+      "EXP-00923",
+      "EXP-00924",
+      "EXP-00925",
+      "EXP-00926",
+      "EXP-00927",
+      "EXP-00928",
+      "EXP-00929",
+      "EXP-00930",
+      "EXP-00931",
+      "EXP-00932",
+      "EXP-00933",
+      "EXP-00934",
+      "EXP-00935",
+      "EXP-00936",
+      "EXP-00937",
+      "EXP-00938",
+      "EXP-00939",
+      "EXP-00940",
+      "EXP-00941",
+      "EXP-00942",
+      "EXP-00943",
+      "EXP-00944",
+      "EXP-00945",
+      "EXP-00946",
+      "EXP-00947",
+      "EXP-00949",
+      "EXP-00950",
+      "EXP-00951",
+      "EXP-00952",
+      "EXP-00953",
+      "EXP-00955",
+      "EXP-00956",
+      "EXP-00957",
+      "EXP-00958",
+      "EXP-00959",
+      "EXP-00960",
+      "EXP-00961",
+      "EXP-00962",
+      "EXP-00963",
+      "EXP-00964",
+      "EXP-00965",
+      "EXP-00966",
+      "EXP-00968",
+      "EXP-00969",
+      "EXP-00970",
+      "EXP-00971",
+      "EXP-00972",
+      "EXP-00973",
+      "EXP-00974",
+      "EXP-00975",
+      "EXP-00976",
+      "EXP-00977",
+      "EXP-00979",
+      "EXP-00981",
+      "EXP-00982",
+      "EXP-00983",
+      "EXP-00984",
+      "EXP-00985",
+      "EXP-00986",
+      "EXP-00987",
+      "EXP-00988",
+      "EXP-00989",
+      "EXP-00990",
+      "EXP-00991",
+      "EXP-00992",
+      "EXP-00993",
+      "EXP-00994",
+      "EXP-00995",
+      "EXP-00996",
+      "EXP-00997",
+      "EXP-00998",
+      "EXP-00999",
+      "EXP-01000",
+      "EXP-01001",
+      "EXP-01002",
+      "EXP-01004",
+      "EXP-01005",
+      "EXP-01006",
+      "EXP-01007",
+      "EXP-01008",
+      "EXP-01009",
+      "EXP-01010",
+      "EXP-01011",
+      "EXP-01012",
+      "EXP-01014",
+      "EXP-01015",
+      "EXP-01016",
+      "EXP-01017",
+      "EXP-01018",
+      "EXP-01019",
+      "EXP-01020",
+      "EXP-01021",
+      "EXP-01022",
+      "EXP-01023",
+      "EXP-01024",
+      "EXP-01025",
+      "EXP-01026",
+      "EXP-01027",
+      "EXP-01028"
+    ],
+    "unboxed_not_approved": [
+      "EXP-00896"
+    ],
+    "removed_detail": {
+      "436": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          402
+        ]
+      },
+      "444": {
+        "original_letters": "BC",
+        "removed_annotation_ids": [
+          411,
+          412
+        ]
+      },
+      "449": {
+        "original_letters": "A",
+        "removed_annotation_ids": [
+          417
+        ]
+      },
+      "450": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          420
+        ]
+      },
+      "482": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          449
+        ]
+      },
+      "492": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          460
+        ]
+      },
+      "526": {
+        "original_letters": "BC",
+        "removed_annotation_ids": [
+          489,
+          490
+        ]
+      },
+      "532": {
+        "original_letters": "BC",
+        "removed_annotation_ids": [
+          496,
+          497
+        ]
+      },
+      "538": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          505
+        ]
+      },
+      "539": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          507
+        ]
+      },
+      "585": {
+        "original_letters": "A",
+        "removed_annotation_ids": [
+          551
+        ]
+      },
+      "586": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          554
+        ]
+      },
+      "605": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          572
+        ]
+      },
+      "610": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          577
+        ]
+      },
+      "629": {
+        "original_letters": "A",
+        "removed_annotation_ids": [
+          590
+        ]
+      },
+      "639": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          600
+        ]
+      },
+      "659": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          620
+        ]
+      },
+      "666": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          7227
+        ]
+      },
+      "683": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          639
+        ]
+      },
+      "695": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          651
+        ]
+      },
+      "709": {
+        "original_letters": "BC",
+        "removed_annotation_ids": [
+          665,
+          666
+        ]
+      },
+      "711": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          669
+        ]
+      },
+      "712": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          7239
+        ]
+      },
+      "721": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          678
+        ]
+      },
+      "723": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          681
+        ]
+      },
+      "742": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          699
+        ]
+      },
+      "755": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          713
+        ]
+      },
+      "761": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          720
+        ]
+      },
+      "978": {
+        "original_letters": "B",
+        "removed_annotation_ids": [
+          912
+        ]
+      }
+    },
+    "excluded_policy": "Preserve originals and aliases; no automatic negative label"
+  },
+  "summary": {
+    "event_id": "bulk-human-feedback-09",
+    "candidate_images": 7588,
+    "candidate_boxes": 7171,
+    "fully_reviewed_images": 936,
+    "species_confirmed_images": 936,
+    "approved_box_objects": 990,
+    "approved_species_object_labels": 990,
+    "excluded_images": 26,
+    "excluded_review_ids": [
+      "EXP-00024",
+      "EXP-00070",
+      "EXP-00178",
+      "EXP-00183",
+      "EXP-00208",
+      "EXP-00229",
+      "EXP-00238",
+      "EXP-00244",
+      "EXP-00259",
+      "EXP-00302",
+      "EXP-00308",
+      "EXP-00399",
+      "EXP-00448",
+      "EXP-00497",
+      "EXP-00499",
+      "EXP-00501",
+      "EXP-00544",
+      "EXP-00771",
+      "EXP-00809",
+      "EXP-00817",
+      "EXP-00854",
+      "EXP-00859",
+      "EXP-00869",
+      "EXP-00967",
+      "EXP-01003",
+      "EXP-01013"
+    ],
+    "images_with_boxes": 6742,
+    "missing_box_cases": 846,
+    "pending_corrected_review_ids": [
+      "EXP-00437",
+      "EXP-00446",
+      "EXP-00461",
+      "EXP-00468",
+      "EXP-00471",
+      "EXP-00489",
+      "EXP-00493",
+      "EXP-00496",
+      "EXP-00508",
+      "EXP-00509",
+      "EXP-00537",
+      "EXP-00551",
+      "EXP-00558",
+      "EXP-00577",
+      "EXP-00579",
+      "EXP-00587",
+      "EXP-00590",
+      "EXP-00606",
+      "EXP-00611",
+      "EXP-00616",
+      "EXP-00640",
+      "EXP-00697",
+      "EXP-00698",
+      "EXP-00717",
+      "EXP-00720",
+      "EXP-00735",
+      "EXP-00750",
+      "EXP-00762",
+      "EXP-00764",
+      "EXP-00777",
+      "EXP-00829",
+      "EXP-00834",
+      "EXP-00917",
+      "EXP-00948",
+      "EXP-00954",
+      "EXP-00980"
+    ],
+    "retained_review_pending": [
+      "EXP-00436",
+      "EXP-00444",
+      "EXP-00449",
+      "EXP-00450",
+      "EXP-00482",
+      "EXP-00492",
+      "EXP-00526",
+      "EXP-00532",
+      "EXP-00538",
+      "EXP-00539",
+      "EXP-00585",
+      "EXP-00586",
+      "EXP-00605",
+      "EXP-00610",
+      "EXP-00629",
+      "EXP-00639",
+      "EXP-00659",
+      "EXP-00666",
+      "EXP-00683",
+      "EXP-00695",
+      "EXP-00709",
+      "EXP-00711",
+      "EXP-00712",
+      "EXP-00721",
+      "EXP-00723",
+      "EXP-00742",
+      "EXP-00755",
+      "EXP-00761",
+      "EXP-00978"
+    ],
+    "unboxed_review_ids": [
+      "EXP-00896"
+    ],
+    "next_packet_images": 300,
+    "next_packet_review_ids": [
+      "EXP-00436",
+      "EXP-00437",
+      "EXP-00444",
+      "EXP-00446",
+      "EXP-00449",
+      "EXP-00450",
+      "EXP-00461",
+      "EXP-00468",
+      "EXP-00471",
+      "EXP-00482",
+      "EXP-00489",
+      "EXP-00492",
+      "EXP-00493",
+      "EXP-00496",
+      "EXP-00508",
+      "EXP-00509",
+      "EXP-00526",
+      "EXP-00532",
+      "EXP-00537",
+      "EXP-00538",
+      "EXP-00539",
+      "EXP-00551",
+      "EXP-00558",
+      "EXP-00577",
+      "EXP-00579",
+      "EXP-00585",
+      "EXP-00586",
+      "EXP-00587",
+      "EXP-00590",
+      "EXP-00605",
+      "EXP-00606",
+      "EXP-00610",
+      "EXP-00611",
+      "EXP-00616",
+      "EXP-00629",
+      "EXP-00639",
+      "EXP-00640",
+      "EXP-00659",
+      "EXP-00666",
+      "EXP-00683",
+      "EXP-00695",
+      "EXP-00697",
+      "EXP-00698",
+      "EXP-00709",
+      "EXP-00711",
+      "EXP-00712",
+      "EXP-00717",
+      "EXP-00720",
+      "EXP-00721",
+      "EXP-00723",
+      "EXP-00735",
+      "EXP-00742",
+      "EXP-00750",
+      "EXP-00755",
+      "EXP-00761",
+      "EXP-00762",
+      "EXP-00764",
+      "EXP-00777",
+      "EXP-00829",
+      "EXP-00834",
+      "EXP-00896",
+      "EXP-00917",
+      "EXP-00948",
+      "EXP-00954",
+      "EXP-00978",
+      "EXP-00980",
+      "EXP-01029",
+      "EXP-01030",
+      "EXP-01031",
+      "EXP-01032",
+      "EXP-01033",
+      "EXP-01034",
+      "EXP-01035",
+      "EXP-01036",
+      "EXP-01037",
+      "EXP-01038",
+      "EXP-01039",
+      "EXP-01040",
+      "EXP-01041",
+      "EXP-01042",
+      "EXP-01043",
+      "EXP-01044",
+      "EXP-01045",
+      "EXP-01046",
+      "EXP-01047",
+      "EXP-01048",
+      "EXP-01049",
+      "EXP-01050",
+      "EXP-01051",
+      "EXP-01052",
+      "EXP-01053",
+      "EXP-01054",
+      "EXP-01055",
+      "EXP-01056",
+      "EXP-01057",
+      "EXP-01058",
+      "EXP-01059",
+      "EXP-01060",
+      "EXP-01061",
+      "EXP-01062",
+      "EXP-01063",
+      "EXP-01064",
+      "EXP-01065",
+      "EXP-01066",
+      "EXP-01067",
+      "EXP-01068",
+      "EXP-01069",
+      "EXP-01070",
+      "EXP-01071",
+      "EXP-01072",
+      "EXP-01073",
+      "EXP-01074",
+      "EXP-01075",
+      "EXP-01076",
+      "EXP-01077",
+      "EXP-01078",
+      "EXP-01079",
+      "EXP-01080",
+      "EXP-01081",
+      "EXP-01082",
+      "EXP-01083",
+      "EXP-01084",
+      "EXP-01085",
+      "EXP-01086",
+      "EXP-01087",
+      "EXP-01088",
+      "EXP-01089",
+      "EXP-01090",
+      "EXP-01091",
+      "EXP-01092",
+      "EXP-01093",
+      "EXP-01094",
+      "EXP-01095",
+      "EXP-01096",
+      "EXP-01097",
+      "EXP-01098",
+      "EXP-01099",
+      "EXP-01100",
+      "EXP-01101",
+      "EXP-01102",
+      "EXP-01103",
+      "EXP-01104",
+      "EXP-01105",
+      "EXP-01106",
+      "EXP-01107",
+      "EXP-01108",
+      "EXP-01109",
+      "EXP-01110",
+      "EXP-01111",
+      "EXP-01112",
+      "EXP-01113",
+      "EXP-01114",
+      "EXP-01115",
+      "EXP-01116",
+      "EXP-01117",
+      "EXP-01118",
+      "EXP-01119",
+      "EXP-01120",
+      "EXP-01121",
+      "EXP-01122",
+      "EXP-01123",
+      "EXP-01124",
+      "EXP-01125",
+      "EXP-01126",
+      "EXP-01127",
+      "EXP-01128",
+      "EXP-01129",
+      "EXP-01130",
+      "EXP-01131",
+      "EXP-01132",
+      "EXP-01133",
+      "EXP-01134",
+      "EXP-01135",
+      "EXP-01136",
+      "EXP-01137",
+      "EXP-01138",
+      "EXP-01139",
+      "EXP-01140",
+      "EXP-01141",
+      "EXP-01142",
+      "EXP-01143",
+      "EXP-01144",
+      "EXP-01145",
+      "EXP-01146",
+      "EXP-01147",
+      "EXP-01148",
+      "EXP-01149",
+      "EXP-01150",
+      "EXP-01151",
+      "EXP-01152",
+      "EXP-01153",
+      "EXP-01154",
+      "EXP-01155",
+      "EXP-01156",
+      "EXP-01157",
+      "EXP-01158",
+      "EXP-01159",
+      "EXP-01160",
+      "EXP-01161",
+      "EXP-01162",
+      "EXP-01163",
+      "EXP-01164",
+      "EXP-01165",
+      "EXP-01166",
+      "EXP-01167",
+      "EXP-01168",
+      "EXP-01169",
+      "EXP-01170",
+      "EXP-01171",
+      "EXP-01172",
+      "EXP-01173",
+      "EXP-01174",
+      "EXP-01175",
+      "EXP-01176",
+      "EXP-01177",
+      "EXP-01178",
+      "EXP-01179",
+      "EXP-01180",
+      "EXP-01181",
+      "EXP-01182",
+      "EXP-01183",
+      "EXP-01184",
+      "EXP-01185",
+      "EXP-01186",
+      "EXP-01187",
+      "EXP-01188",
+      "EXP-01189",
+      "EXP-01190",
+      "EXP-01191",
+      "EXP-01192",
+      "EXP-01193",
+      "EXP-01194",
+      "EXP-01195",
+      "EXP-01196",
+      "EXP-01197",
+      "EXP-01198",
+      "EXP-01199",
+      "EXP-01200",
+      "EXP-01201",
+      "EXP-01202",
+      "EXP-01203",
+      "EXP-01204",
+      "EXP-01205",
+      "EXP-01206",
+      "EXP-01207",
+      "EXP-01208",
+      "EXP-01209",
+      "EXP-01210",
+      "EXP-01211",
+      "EXP-01212",
+      "EXP-01213",
+      "EXP-01214",
+      "EXP-01215",
+      "EXP-01216",
+      "EXP-01217",
+      "EXP-01218",
+      "EXP-01219",
+      "EXP-01220",
+      "EXP-01221",
+      "EXP-01222",
+      "EXP-01223",
+      "EXP-01224",
+      "EXP-01225",
+      "EXP-01226",
+      "EXP-01227",
+      "EXP-01228",
+      "EXP-01229",
+      "EXP-01230",
+      "EXP-01231",
+      "EXP-01232",
+      "EXP-01233",
+      "EXP-01234",
+      "EXP-01235",
+      "EXP-01236",
+      "EXP-01237",
+      "EXP-01238",
+      "EXP-01239",
+      "EXP-01240",
+      "EXP-01241",
+      "EXP-01242",
+      "EXP-01243",
+      "EXP-01244",
+      "EXP-01245",
+      "EXP-01246",
+      "EXP-01247",
+      "EXP-01248",
+      "EXP-01249",
+      "EXP-01250",
+      "EXP-01251",
+      "EXP-01252",
+      "EXP-01253",
+      "EXP-01254",
+      "EXP-01255",
+      "EXP-01256",
+      "EXP-01257",
+      "EXP-01258",
+      "EXP-01259",
+      "EXP-01260",
+      "EXP-01261",
+      "EXP-01262"
+    ],
+    "review_pdf": "data\\review\\crab-review-corrections-and-01029-01262-v1.pdf",
+    "review_pdf_sha256": "abd65128d0440ed236c6e133dc4378099c236eacd86bb85d03b47e240ee5bcda",
+    "native_annotations_sha256": "f34769316db38771b9f405c9d98cc6325607cd75aa54f135febbc7e363b01fd6",
+    "review_annotations_sha256": "1e5c9cfb5c63140882e3b24c14671d0be80a57f0f83723aa94f7beb3117524e8",
+    "training_ready": false
+  }
+}

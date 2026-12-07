@@ -1,0 +1,39 @@
+{
+  "species": "Hemigrapsus sanguineus",
+  "taxon_id": 48904,
+  "output": "C:\\Users\\User\\Documents\\new crab picture",
+  "requested_total": 100,
+  "saved_total": 100,
+  "target_reached": true,
+  "available_observations": 708,
+  "unique_observations": 100,
+  "unique_observers": 63,
+  "licenses": {
+    "cc-by": 82,
+    "cc-by-sa": 4,
+    "cc0": 14
+  },
+  "min_side": 256,
+  "media_size_this_run": "large",
+  "workers": 8,
+  "max_per_observer": 5,
+  "skipped_this_run": {
+    "ValueError": 2,
+    "observer_cap": 39
+  },
+  "training_ready": false,
+  "approved_for_release": false,
+  "verification": {
+    "decoded_and_checksums_verified": 100,
+    "unique_byte_hashes": 100,
+    "unique_decoded_hashes": 100,
+    "total_image_bytes": 64546289,
+    "source_manifest_sha256": "7c818d8fd263b4cca84a3c5c85be4fa241595cc269a53050ba24ebb35765a357",
+    "preview": "data/curation/asian-shore-online-v1/preview-first12.jpg",
+    "focused_tests_passed": 4,
+    "image_size_variants": {
+      "original": 2,
+      "large": 98
+    }
+  }
+}

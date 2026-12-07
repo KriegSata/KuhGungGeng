@@ -1,0 +1,248 @@
+{
+  "frozen_manifest_sha256": "1df5b81bf86724f12399e563fdb516197dede54900e7aff056eb9168f1c9ec54",
+  "counts": {
+    "cardisoma-carnifex": {
+      "train": {
+        "images": 970,
+        "objects": 1028,
+        "groups": 1
+      },
+      "validation": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "calibration": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "test": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      }
+    },
+    "charybdis-feriata": {
+      "train": {
+        "images": 999,
+        "objects": 1024,
+        "groups": 1
+      },
+      "validation": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "calibration": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "test": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      }
+    },
+    "hemigrapsus-sanguineus": {
+      "train": {
+        "images": 479,
+        "objects": 495,
+        "groups": 122
+      },
+      "validation": {
+        "images": 87,
+        "objects": 89,
+        "groups": 31
+      },
+      "calibration": {
+        "images": 116,
+        "objects": 124,
+        "groups": 28
+      },
+      "test": {
+        "images": 112,
+        "objects": 114,
+        "groups": 32
+      }
+    },
+    "ocypode-ceratophthalma": {
+      "train": {
+        "images": 914,
+        "objects": 938,
+        "groups": 1
+      },
+      "validation": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "calibration": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "test": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      }
+    },
+    "portunus-pelagicus": {
+      "train": {
+        "images": 696,
+        "objects": 809,
+        "groups": 1
+      },
+      "validation": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "calibration": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "test": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      }
+    },
+    "portunus-sanguinolentus": {
+      "train": {
+        "images": 409,
+        "objects": 441,
+        "groups": 89
+      },
+      "validation": {
+        "images": 31,
+        "objects": 35,
+        "groups": 25
+      },
+      "calibration": {
+        "images": 22,
+        "objects": 29,
+        "groups": 13
+      },
+      "test": {
+        "images": 34,
+        "objects": 44,
+        "groups": 29
+      }
+    },
+    "ranina-ranina": {
+      "train": {
+        "images": 240,
+        "objects": 320,
+        "groups": 1
+      },
+      "validation": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "calibration": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "test": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      }
+    },
+    "scylla-serrata": {
+      "train": {
+        "images": 232,
+        "objects": 257,
+        "groups": 1
+      },
+      "validation": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "calibration": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      },
+      "test": {
+        "images": 0,
+        "objects": 0,
+        "groups": 0
+      }
+    }
+  },
+  "missing_independent_validation_species": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "full_eight_species_accuracy": null,
+  "sealed_test_evaluated": false,
+  "split_membership_changed": false,
+  "historical_all_species_regression": {
+    "cardisoma-carnifex": {
+      "photos": 6,
+      "named": 5,
+      "only_correct_name": 3
+    },
+    "charybdis-feriata": {
+      "photos": 9,
+      "named": 3,
+      "only_correct_name": 2
+    },
+    "hemigrapsus-sanguineus": {
+      "photos": 6,
+      "named": 5,
+      "only_correct_name": 5
+    },
+    "ocypode-ceratophthalma": {
+      "photos": 6,
+      "named": 3,
+      "only_correct_name": 3
+    },
+    "portunus-pelagicus": {
+      "photos": 5,
+      "named": 3,
+      "only_correct_name": 0
+    },
+    "portunus-sanguinolentus": {
+      "photos": 6,
+      "named": 5,
+      "only_correct_name": 5
+    },
+    "ranina-ranina": {
+      "photos": 4,
+      "named": 2,
+      "only_correct_name": 2
+    },
+    "scylla-serrata": {
+      "photos": 4,
+      "named": 1,
+      "only_correct_name": 1
+    }
+  },
+  "blocker": "Six species have only training/exposure-uncertain pools. User previously confirmed no additional session/source records or fresh media available. Existing images cannot be resplit into honest independent holdouts.",
+  "required_intake_fields": [
+    "local_photo",
+    "sha256",
+    "species_id",
+    "capture_session_or_observation_id",
+    "creator_or_observer_id",
+    "capture_date",
+    "source_url_if_any",
+    "training_or_evaluation_rights",
+    "human_species_review",
+    "known_training_exposure"
+  ],
+  "next_requirement": "Acquire independently sourced and human-verified examples for the six listed species; people and hands also lack reviewed rejection cases. Do not reuse training photos as independent tests."
+}

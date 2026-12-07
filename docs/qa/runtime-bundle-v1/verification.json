@@ -1,0 +1,24 @@
+{
+  "fresh_copy": true,
+  "original_workspace_weights_unavailable_in_copy": true,
+  "env_file_copied": false,
+  "training_data_copied": false,
+  "external_python_connections_blocked": true,
+  "profiles": [
+    "current",
+    "reviewed"
+  ],
+  "optional_verifier_checked": true,
+  "synthetic_forwards_passed": true,
+  "assets": 8,
+  "bytes": 89407506,
+  "accuracy_evaluated": false,
+  "dependencies_from_existing_environment": true,
+  "git_index_weights_verified": true,
+  "relevant_tests_passed": 15,
+  "powershell_syntax_and_profile_paths": "passed",
+  "profiles_default_unchanged": true,
+  "agent_committed": false,
+  "agent_pushed": false,
+  "public_field_guide_jpgs_staged_for_removal": 12
+}

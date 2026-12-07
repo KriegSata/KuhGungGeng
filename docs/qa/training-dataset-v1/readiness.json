@@ -1,0 +1,135 @@
+{
+  "schema_version": "shellfie.dataset-readiness.v2",
+  "images": 5341,
+  "objects": 5747,
+  "expanded_admitted_images": 5282,
+  "existing_frozen_training_images": 59,
+  "admission_decisions": {
+    "admitted": 5282,
+    "held_for_training_suitability": 119,
+    "excluded_by_user": 1067,
+    "deferred_copy_unreviewed": 1146
+  },
+  "hold_reason_counts": {
+    "object_flag:photo_of_photo_use_review": 1,
+    "object_flag:instance_count_or_isolated_part_review": 1,
+    "object_flag:possible_artificial_crab_presence_review": 1,
+    "object_flag:isolated_part_training_use_review": 1,
+    "object_flag:extreme_closeup_training_use_review": 1,
+    "object_flag:shell_or_remains_use_review": 3,
+    "object_flag:part_or_molt_training_use_review": 36,
+    "part_or_molt_training_use_pending": 86,
+    "annotation_admission_hold": 9,
+    "crowd_completeness_review": 9,
+    "special_training_use_pending": 7
+  },
+  "images_per_split": {
+    "train": 4939,
+    "validation": 118,
+    "calibration": 138,
+    "test": 146
+  },
+  "species_per_split": {
+    "train": {
+      "ranina-ranina": 320,
+      "ocypode-ceratophthalma": 938,
+      "charybdis-feriata": 1024,
+      "portunus-sanguinolentus": 441,
+      "hemigrapsus-sanguineus": 495,
+      "portunus-pelagicus": 809,
+      "cardisoma-carnifex": 1028,
+      "scylla-serrata": 257
+    },
+    "validation": {
+      "portunus-sanguinolentus": 35,
+      "hemigrapsus-sanguineus": 89
+    },
+    "calibration": {
+      "portunus-sanguinolentus": 29,
+      "hemigrapsus-sanguineus": 124
+    },
+    "test": {
+      "hemigrapsus-sanguineus": 114,
+      "portunus-sanguinolentus": 44
+    }
+  },
+  "groups_per_split": {
+    "train": 210,
+    "validation": 56,
+    "calibration": 41,
+    "test": 61
+  },
+  "missing_species_by_split": {
+    "train": [],
+    "validation": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "calibration": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "test": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ]
+  },
+  "expected_species_ids": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "hemigrapsus-sanguineus",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "portunus-sanguinolentus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "source_manifests_sha256": {
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\current-review-state.json": "740e17a3072e532dc37ff397a5c7183ae3edc72798c06910398271d30c123338",
+    "data\\curation\\expanded-eight-species-v1\\curation.jsonl": "f068b421c7e5caa85f0b98c0a5e4b04091b59a1cece4afd4e1b927e4354caae4",
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-feedback-v28\\draft-coco-native.json": "997de6c01115982174d507767d37141b121152950bc0314d16e4b87479fae1f7",
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-feedback-v28\\summary.json": "d7e42fd268736d4d7c74fa204c4c75b23cac44014300c2b8f2315b45d71dd4c6",
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-feedback-v28\\excluded-records.jsonl": "37c0a7858a40fb787fb1e5922da8d019dbf2c486678942e9bb6d4b3cf8d8d07b",
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-assisted-v2\\duplicate-groups.json": "002970ef7df068300ade8f6170ee3c381b8fbb9dd54cfbf7d7bfdd744e2a765b",
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\06407-07614-assisted-plan-v1\\duplicate-groups.json": "ec7e442e4f2cac1d18240ad224dc1da82f73f2cb0d5f03e99a58172b5fc6f7cc",
+    "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\older-held-65-assisted-v1\\duplicate-groups.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "docs\\qa\\eight-species-v1\\inventory.jsonl": "f760988084e261a0cc8b2e535fb2965607bff8d897fcea49083e0e2261171b97",
+    "docs\\qa\\manifests\\heldout.jsonl": "97a188bd6fc1abb0bfd0de6ae147ccc9e7c62f71476c27561ebf100cb5baa25b",
+    "docs\\qa\\manifests\\fish-heldout.jsonl": "0e025640cfa0f5fa4f9b9cafa5dd35b56528ec754878c16df5a98447fab9a21f",
+    "docs\\qa\\manifests\\qa100.jsonl": "2f1801d5c75c1f80019e9766e19a536c9d65087bb5daa93918dc1721b616e295",
+    "docs\\qa\\manifests\\verifier-train-sources.jsonl": "6211d01b769f4cdc9e1c28d736fb886784aca592f96539778414396154ebce78",
+    "docs\\qa\\manifests\\verifier-validation-sources.jsonl": "c6500c0b22b857a94d553347a6f9576122931c8246900345f7b39768c1f86088",
+    "data\\curation\\new-photos-frozen-v1\\frozen.jsonl": "52b3cdd52704e06eee636b1c10c4d48014c9ead8bfa972d25b1ac00db2e078c2",
+    "C:\\Users\\User\\Documents\\KuhGungGeng\\ml\\prepare_reviewed_training.py": "5ffc747d7e2231f4ba0bbeea58a1ef4fabe3acb7a6e64bf6487380fd9d7a49a5"
+  },
+  "frozen_manifest_sha256": "1df5b81bf86724f12399e563fdb516197dede54900e7aff056eb9168f1c9ec54",
+  "grouping_sha256": "c62b0d97d6f5035f0d80e0454db8931d8233d47a2a113410a05da878c29f35b8",
+  "source_checksums_verified": true,
+  "evaluation_ready": false,
+  "full_training_and_evaluation_ready": false,
+  "training_started": false,
+  "approved_for_release": false,
+  "reviewed_non_crab_images": 0,
+  "unknown_crab_objects": 0,
+  "annotated_tracking_videos": 0,
+  "limitations": [
+    "Unknown capture groups restricted to training; no invented capture sessions",
+    "Source/observer and conservative near-hash links define groups, not perfect duplicate detection",
+    "Potential historical exposure is training-only; original model per-image membership remains unavailable",
+    "Partial source-group holdouts do not establish full eight-species coverage",
+    "No sealed-test inference, training, calibration or model promotion"
+  ],
+  "verification_report": "data\\curation\\crab-training-frozen-v2\\verification.json"
+}

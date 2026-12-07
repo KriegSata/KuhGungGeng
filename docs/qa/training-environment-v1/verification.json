@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "setup_check_only_exit_code": 0,
+  "pip_check": "passed",
+  "locked_packages_checked": 72,
+  "focused_tests_passed": 7,
+  "offline_locked_install_dry_run": "passed; all requirements already installed",
+  "dependency_lock_sha256": "bccd73f4f24d7acf9f079bf3066e1b33fcde597025a97726ef7b539fa4459f3f",
+  "lock_preserved": true,
+  "packages_reinstalled": false,
+  "driver_updated": false,
+  "synthetic_checks_only": true,
+  "dataset_training_started": false,
+  "active_weights_written": false,
+  "review_state_written": false,
+  "review_state_sha256": "7fbee73dbaea8df0cbaa1a19627991ab723fb64d4f97c44674af2af5b1c2c93e",
+  "pending_packet_counts": [
+    65,
+    698,
+    364
+  ],
+  "species_only_pending": [
+    "EXP-05217",
+    "EXP-05230",
+    "EXP-05279"
+  ],
+  "clean_reinstall_tested": false,
+  "report": "report.json"
+}

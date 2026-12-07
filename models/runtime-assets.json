@@ -1,0 +1,85 @@
+{
+  "schema_version": "shellfie.runtime-assets.v1",
+  "default_profile": "current",
+  "assets": {
+    "current_classifier": {
+      "path": "runs/classify/crabs-yolov8n-2/weights/best.pt",
+      "bytes": 2980808,
+      "sha256": "6b99fea4533fd83425ab64780da30f149fbe69c46730b12578a822edbf3a7143",
+      "role": "Existing default species classifier"
+    },
+    "current_detector": {
+      "path": "crab-annotator/models/yoloe-26m-seg.pt",
+      "bytes": 70443185,
+      "sha256": "585f5ec9028fd358035da8d860c27c56be285a795cba2076fba536a4391c2c83",
+      "role": "Default YOLOE detector"
+    },
+    "visual_prompts": {
+      "path": "crab-annotator/crab-prompts.npz",
+      "bytes": 17824,
+      "sha256": "c88b42148df77c8609758bbaae48f54bb06525d1c13aaa525289476beeee77bf",
+      "role": "Precomputed crab embeddings; no CLIP download needed at inference"
+    },
+    "detector_settings": {
+      "path": "crab-annotator/config.json",
+      "bytes": 410,
+      "sha256": "4df9304dcff4b90f7d8b3adb9b4356742264e05277e29000e9eed190317edcdb",
+      "role": "Portable default detector settings",
+      "hash_mode": "json-canonical"
+    },
+    "reviewed_classifier": {
+      "path": "runs/reviewed-retrain-v1/artifacts/classifier/weights/best.pt",
+      "bytes": 2980104,
+      "sha256": "b5a6ff0cf165f685bebef90699199e0daec209cc54c39896de7864591b45a0f1",
+      "role": "Experimental reviewed-data classifier"
+    },
+    "reviewed_detector": {
+      "path": "runs/reviewed-retrain-v1/artifacts/detector/weights/best.pt",
+      "bytes": 6494506,
+      "sha256": "33eb76f93d3baa74ff2d414f450fd9143a2316b628679950484737cab8d28a26",
+      "role": "Experimental single-class crab detector"
+    },
+    "binary_verifier": {
+      "path": "models/crab-verifier/verifier.ts",
+      "bytes": 6490447,
+      "sha256": "c3b5a8fa031236e60f30a9f7e9cc35d239cdc63143e53411b5e4faec05938912",
+      "role": "Optional historical binary crab verifier; not enabled automatically"
+    },
+    "verifier_calibration": {
+      "path": "models/crab-verifier/calibration.json",
+      "bytes": 222,
+      "sha256": "c558759147b0550a49a6d2c3a1149bedd8c353f03ae5813af15fb196c94dd39c",
+      "role": "Optional verifier historical threshold metadata",
+      "hash_mode": "json-canonical"
+    }
+  },
+  "profiles": {
+    "current": {
+      "classifier": "current_classifier",
+      "detector": null,
+      "live_v2": false,
+      "assets": [
+        "current_classifier",
+        "current_detector",
+        "visual_prompts",
+        "detector_settings"
+      ]
+    },
+    "reviewed": {
+      "classifier": "reviewed_classifier",
+      "detector": "reviewed_detector",
+      "live_v2": true,
+      "assets": [
+        "reviewed_classifier",
+        "reviewed_detector"
+      ]
+    }
+  },
+  "approved_for_release": false,
+  "calibration_candidate_activated": false,
+  "limitations": [
+    "Reviewed pair remains experimental; known non-crab/unknown rejection failures are documented.",
+    "No training dataset, intermediate epochs, optimizer resume, CLIP encoder or incomplete .part downloads required for app inference.",
+    "Dependencies must be installed before disconnected operation; GPU requires compatible CUDA PyTorch/driver, CPU fallback supported."
+  ]
+}

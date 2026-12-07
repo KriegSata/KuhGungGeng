@@ -1,0 +1,22 @@
+{
+  "task": "single_class_crab_detection",
+  "detector_classes": {
+    "0": "crab"
+  },
+  "images": 59,
+  "objects": 59,
+  "images_per_split": {
+    "train": 59
+  },
+  "source_frozen_manifest_sha256": "52b3cdd52704e06eee636b1c10c4d48014c9ead8bfa972d25b1ac00db2e078c2",
+  "training_config_available": false,
+  "training_started": false,
+  "approved_for_release": false,
+  "blockers": [
+    "Independent reviewed validation partition is absent; data.yaml deliberately omitted"
+  ],
+  "note": "Species do not change detector class. Reviewed unknown crabs are positive; reviewed non-crab images have empty labels.",
+  "positive_images_per_split": {
+    "train": 59
+  }
+}

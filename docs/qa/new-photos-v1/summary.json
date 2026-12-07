@@ -1,0 +1,63 @@
+{
+  "schema_version": "shellfie.inventory.v1",
+  "source_root": "C:\\Users\\User\\Documents\\KuhGungGeng\\crab photos",
+  "images": 60,
+  "valid_images": 60,
+  "invalid_images": 0,
+  "unique_file_hashes": 59,
+  "unique_decoded_images": 59,
+  "exact_duplicate_groups": [
+    [
+      "asset-c366407d753747216015",
+      "asset-a891cc2e9059efca8aae"
+    ]
+  ],
+  "canonical_duplicate_groups": [
+    [
+      "asset-c366407d753747216015",
+      "asset-a891cc2e9059efca8aae"
+    ]
+  ],
+  "near_duplicate_candidate_groups": [
+    [
+      "asset-c366407d753747216015",
+      "asset-a891cc2e9059efca8aae"
+    ]
+  ],
+  "historical_matched_images": 0,
+  "historical_manifests": [
+    {
+      "path": "docs/qa/manifests/fish-heldout.jsonl",
+      "rows_with_source_sha256": 19,
+      "sha256": "0e025640cfa0f5fa4f9b9cafa5dd35b56528ec754878c16df5a98447fab9a21f"
+    },
+    {
+      "path": "docs/qa/manifests/heldout.jsonl",
+      "rows_with_source_sha256": 75,
+      "sha256": "97a188bd6fc1abb0bfd0de6ae147ccc9e7c62f71476c27561ebf100cb5baa25b"
+    },
+    {
+      "path": "docs/qa/manifests/qa100.jsonl",
+      "rows_with_source_sha256": 100,
+      "sha256": "2f1801d5c75c1f80019e9766e19a536c9d65087bb5daa93918dc1721b616e295"
+    },
+    {
+      "path": "docs/qa/manifests/verifier-train-sources.jsonl",
+      "rows_with_source_sha256": 351,
+      "sha256": "6211d01b769f4cdc9e1c28d736fb886784aca592f96539778414396154ebce78"
+    },
+    {
+      "path": "docs/qa/manifests/verifier-validation-sources.jsonl",
+      "rows_with_source_sha256": 103,
+      "sha256": "c6500c0b22b857a94d553347a6f9576122931c8246900345f7b39768c1f86088"
+    }
+  ],
+  "ignored_files": [],
+  "limitations": [
+    "Near-duplicate groups are review candidates, not approved leakage groups",
+    "Historical comparison covers only source-byte hashes in listed manifests",
+    "Unavailable original/prepared datasets cannot be compared exhaustively",
+    "No labels, provenance or rights were inferred; no splits assigned"
+  ],
+  "manifest_sha256": "a6c7e65a6b2bf18ed3b5858bb06c8f77088d0c291aec19978a166a8b393a960b"
+}

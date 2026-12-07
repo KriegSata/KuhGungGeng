@@ -1,0 +1,101 @@
+{
+  "event": {
+    "event_id": "next-review-packet-05407-06406-v1",
+    "preference_event_id": "human-review-batch-size-1000-v1",
+    "date": "2026-12-07",
+    "raw_request": "another 1k",
+    "photos": 1000,
+    "pages": 167,
+    "images_with_boxes": 854,
+    "missing_box_cases": 146,
+    "species_hint_counts": {
+      "portunus-sanguinolentus": 487,
+      "ranina-ranina": 513
+    },
+    "pdf_sha256": "3151544f8f99f9c6cee8c1aab5018ada9ad7d842ef47a1fc6e6de5d927692fe7",
+    "bytes": 47858197,
+    "source_hashes": {
+      "native": "e73b4f85dca599538c9a04d57bd4b4c9b4b566e023f5c55df830a7b5f6da3e24",
+      "preview": "b1a91cc3da628d72e572d2d97d6a287203d409d37edaaa67dd69c8ac180deef3",
+      "human_review_csv": "92f041ae72826b56777fe7aed8a8793e985e0011a02b12f868763a5638b05995",
+      "exclusions": "8685dc7bfe465e4a8ad91b554053e57cf51d9aba984460935193468b98117c2d"
+    },
+    "approval_changes": 0,
+    "annotation_changes": 0,
+    "training_or_inference_rerun": false,
+    "previous_pending_packets_preserved": [
+      "data\\review\\crab-review-02407-03406-remaining-v13.session.json",
+      "data\\review\\crab-review-04407-05406-1000.session.json"
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      "1000 unique consecutive IDs; no overlap with pending packet",
+      "all source preview hashes match",
+      "167 independently rendered pages pixel-identical to source chunks",
+      "unchanged full annotations, human-review CSV and exclusion ledger",
+      "missing proposals explicitly flagged; no implicit negatives or approvals",
+      "3922 approvals / 419 exclusions preserved",
+      "all previous pending sessions retained"
+    ],
+    "chunks": [
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-01.pdf",
+        "sha256": "17d9c184560840cc1aaba57d78322e2ffb3a6ac4c7ad0b5087931586aed24d64",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-02.pdf",
+        "sha256": "2bcf30f8dc711366f602e0c5a566a1870c769052ccfbb0fb583286a7aea1ddd0",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-03.pdf",
+        "sha256": "3914c4ea6fc7c72bfd8850c38543a18411a77c31ccd23b34f12455b59fab1e74",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-04.pdf",
+        "sha256": "7b5ae0a61f0c5e2e4bcedec28682046ac96ebb1c250518a76be498db50618f28",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-05.pdf",
+        "sha256": "ee54bf4076a8f6e2c5d7ede3c860146ee2b266f8cf35c7b75661a345106c57b7",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-06.pdf",
+        "sha256": "e5207789690c95fac11a838cb81ef027480e62dc44447d713ce3fe09eb97b959",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-07.pdf",
+        "sha256": "5ce3a9431c0eb9b78d254e25ec2a1a27a2dd8060da5edbd84271b640c0fc246f",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-08.pdf",
+        "sha256": "83ef3c8269a4389628158bcff90e6c183f5302a63fcdca9a1b3ac08914746ca3",
+        "photos": 120,
+        "pages": 20
+      },
+      {
+        "pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\05407-06406-v1\\chunk-09.pdf",
+        "sha256": "82c3f5223c20d7260bf53b59dbde855e19782dae0129d89c74f72d3e7ab1f9e3",
+        "photos": 40,
+        "pages": 7
+      }
+    ],
+    "previous_pending_session_hashes_preserved": true,
+    "first_page_visually_inspected": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "metadata_compatible",
+  "classifier_sha256": "b5a6ff0cf165f685bebef90699199e0daec209cc54c39896de7864591b45a0f1",
+  "detector_sha256": "33eb76f93d3baa74ff2d414f450fd9143a2316b628679950484737cab8d28a26",
+  "metadata": {
+    "version": "experimental-yolov8-cls-b5a6ff0cf165-det-33eb76f93d3b-conf-0.35",
+    "labels": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "hemigrapsus-sanguineus",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "portunus-sanguinolentus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "classifier_device": "cpu",
+    "precision": "float32",
+    "classifier_input": 224,
+    "preprocessing": "exif-rgb/native-reviewed-crop/ultralytics-classify-224",
+    "independent_verifier": false,
+    "detection_confidence": 0.35
+  },
+  "detector_names": {
+    "0": "crab"
+  },
+  "protected_inputs_preserved": true,
+  "model_forward_run": false,
+  "activated": false,
+  "approved_for_release": false,
+  "detector_completed_epochs": 40,
+  "classifier_completed_epochs": 18,
+  "limitation": "CPU checkpoint/task/class-order check only; no end-to-end motion, latency, negatives or eight-species accuracy evaluation."
+}

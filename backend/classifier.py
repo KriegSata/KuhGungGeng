@@ -54,6 +54,16 @@ class ExperimentalClassifier:
                                         quality, top_k, self._classify, self.verifier)
             return self._classify(image, quality, top_k)
 
+    def classify_batch(self, crops, *, device='cpu'):
+        """Return full vectors in self.labels order; live scheduling owns decisions."""
+        if not crops:
+            return []
+        with self.lock:
+            results = self.model.predict(source=crops, imgsz=224, device=device, half=False, verbose=False)
+            if len(results) != len(crops):
+                raise ValueError('Classifier batch size changed')
+            return [result.probs.data.cpu().numpy().tolist() for result in results]
+
     def _classify(self, image, quality, top_k):
         bad_quality = any(q in quality for q in ['underexposed', 'overexposed', 'possible_blur_or_low_detail'])
         source = image if isinstance(image, Image.Image) else str(image)

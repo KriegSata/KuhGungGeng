@@ -1,0 +1,32 @@
+{
+  "approved_unmentioned": 173,
+  "fully_reviewed_images": 3921,
+  "excluded_images": 419,
+  "followup_images": 1,
+  "pdf_pages": 1,
+  "all_native_boxes_in_bounds": true,
+  "other_pending_sessions_preserved": true,
+  "all_annotations_outside_reviewed_scope_preserved": true,
+  "pdf_all_pages_rendered_and_compared": true,
+  "native_sha256": "bc48bf29df89437328b887b86588d4d42ce7bed74f01a2ebac4887e0ffa835f4",
+  "preview_sha256": "1240c642cf4bcde31a0d167f696e97ca30cae1b192e4ad4f2bfb3425e4ea1c40",
+  "human_review_sha256": "8fb22abe7adadf4374cb67c3f032842e191b8e39e520049b7041c762a04dc0f4",
+  "pdf_sha256": "3d6b11fe1898cb51e32dca688d08b98facdc350ce40c30e7c01954e12822a45c",
+  "native_preview_parity_verified_boxes": 7280,
+  "final_pdf_visually_inspected": true,
+  "v14_removal_audit": {
+    "event_id": "v14-removal-audit-v17",
+    "original_requested_removal_photos": 35,
+    "original_requested_boxes": 37,
+    "actually_removed_in_v14": 36,
+    "missed_photo": "EXP-03566",
+    "missed_annotation_id": 3200,
+    "cause": "Letter parser inspected only text after remove; original phrase box b remove has the letter before the verb",
+    "resolved_in_event": "bulk-human-feedback-17",
+    "current_3566_annotation_ids": [
+      3199
+    ],
+    "other_34_removals_verified": true,
+    "original_a_unchanged": true
+  }
+}

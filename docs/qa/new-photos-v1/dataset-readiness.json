@@ -1,0 +1,101 @@
+{
+  "images": 59,
+  "objects": 59,
+  "species_counts": {
+    "portunus-sanguinolentus": 39,
+    "portunus-pelagicus": 20
+  },
+  "species_review_status_counts": {
+    "user_reviewed": 59
+  },
+  "independent_capture_sessions": 1,
+  "connected_leakage_groups": 1,
+  "images_per_split": {
+    "train": 59
+  },
+  "groups_per_split": {
+    "calibration": 0,
+    "test": 0,
+    "train": 1,
+    "unassigned": 0,
+    "validation": 0
+  },
+  "species_per_split": {
+    "calibration": {},
+    "test": {},
+    "train": {
+      "portunus-sanguinolentus": 39,
+      "portunus-pelagicus": 20
+    },
+    "unassigned": {},
+    "validation": {}
+  },
+  "expected_species_ids": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "hemigrapsus-sanguineus",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "portunus-sanguinolentus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "missing_species_by_split": {
+    "train": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "hemigrapsus-sanguineus",
+      "ocypode-ceratophthalma",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "validation": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "hemigrapsus-sanguineus",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "portunus-sanguinolentus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "calibration": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "hemigrapsus-sanguineus",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "portunus-sanguinolentus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "test": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "hemigrapsus-sanguineus",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "portunus-sanguinolentus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ]
+  },
+  "reviewed_non_crab_images": 0,
+  "unknown_crab_objects": 0,
+  "collection_integrity_passed": true,
+  "evaluation_ready": false,
+  "full_training_and_evaluation_ready": false,
+  "approved_for_release": false,
+  "limitations": [
+    "User-reviewed labels remain user-reviewed; no expert promotion",
+    "No model training or accuracy/tracking evaluation performed",
+    "Connected groups include same creator/source; future cross-session data must respect this grouping",
+    "Perceptual hashes are recorded; unresolved cross-source near-duplicate candidates still need review"
+  ],
+  "source_manifest_sha256": "cd4fc7993bebe834199afd53d5160d81d2bb545dfca1c527743ea3de1912cfbc",
+  "source_root": "C:\\Users\\User\\Documents\\KuhGungGeng\\crab photos",
+  "session_plan": {
+    "new-photos-v1-session-01": "train"
+  },
+  "frozen_manifest_sha256": "52b3cdd52704e06eee636b1c10c4d48014c9ead8bfa972d25b1ac00db2e078c2"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "shellfie.visual-triage.v1",
+  "date": "2026-12-07",
+  "reviewer": "codex_visual_triage",
+  "inventory_sha256": "f760988084e261a0cc8b2e535fb2965607bff8d897fcea49083e0e2261171b97",
+  "contact_sheet_index": "data/curation/eight-species-v1/priority-review/index.json",
+  "species_review_approval": false,
+  "findings": [
+    {
+      "review_ids": ["OLD-01", "OLD-02"],
+      "asset_ids": ["asset-cfe96152f350ef23d10c", "asset-dd9687cb12c573d35c6b"],
+      "finding": "Figure screenshots with letters, circles or arrows over crab imagery; review source rights and suitability before admission."
+    },
+    {
+      "review_ids": ["OLD-03"],
+      "asset_ids": ["asset-27817a03e16f2d901837"],
+      "finding": "Text-only figure-caption screenshot; exclude from classifier training admission. It is not an approved detector negative."
+    },
+    {
+      "review_ids": ["OLD-04"],
+      "asset_ids": ["asset-bc7a8692b23622a8d165"],
+      "finding": "IDE screenshot; exclude from classifier training admission. It is not an approved detector negative."
+    },
+    {
+      "review_ids": ["OLD-08", "OLD-09", "OLD-10"],
+      "asset_ids": ["asset-60122ee1705a7808c8ce", "asset-72ca6481ee7ced59eb89", "asset-804c0e27d040cca61d65"],
+      "finding": "Visually distinct scenes in this dHash candidate group; do not relabel or merge identities on hash distance alone. Species identities remain unreviewed."
+    }
+  ],
+  "limitations": [
+    "Only ten priority examples were visually inspected, not the entire dataset",
+    "No human species approval, rights approval, source edits or split assignments made"
+  ]
+}

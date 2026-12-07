@@ -1,0 +1,28 @@
+{
+  "event_id": "bulk-human-approval-18",
+  "date": "2026-12-07",
+  "raw_reply": "approve",
+  "source_question": "Confirm EXP03566 remaining boxA and horn-eyed ghost crab / Ocypode ceratophthalma species after removal of B",
+  "approved_review_ids": [
+    "EXP-03566"
+  ],
+  "approved_images": 1,
+  "approved_objects": 1,
+  "fully_reviewed_images": 3922,
+  "approved_box_objects": 4158,
+  "excluded_images": 419,
+  "geometry_unchanged_in_native_and_preview": true,
+  "annotations_outside_scope_unchanged": true,
+  "csv_only_one_row_changed": true,
+  "other_two_pending_sessions_unchanged": true,
+  "source_hashes": {
+    "native": "bc48bf29df89437328b887b86588d4d42ce7bed74f01a2ebac4887e0ffa835f4",
+    "preview": "1240c642cf4bcde31a0d167f696e97ca30cae1b192e4ad4f2bfb3425e4ea1c40",
+    "human_csv": "8fb22abe7adadf4374cb67c3f032842e191b8e39e520049b7041c762a04dc0f4",
+    "exclusions": "8685dc7bfe465e4a8ad91b554053e57cf51d9aba984460935193468b98117c2d"
+  },
+  "native_sha256": "e73b4f85dca599538c9a04d57bd4b4c9b4b566e023f5c55df830a7b5f6da3e24",
+  "preview_sha256": "b1a91cc3da628d72e572d2d97d6a287203d409d37edaaa67dd69c8ac180deef3",
+  "human_review_csv_sha256": "92f041ae72826b56777fe7aed8a8793e985e0011a02b12f868763a5638b05995",
+  "training_ready": false
+}

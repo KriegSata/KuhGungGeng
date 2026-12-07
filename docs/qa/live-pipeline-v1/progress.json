@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "milestones": {
+    "8": "implemented_opt_in_acceptance_pending",
+    "9": "implemented_opt_in_acceptance_pending",
+    "10": "pending"
+  },
+  "focused_python_passed": 36,
+  "live_frontend_helpers_passed": 8,
+  "live_v2_hook_passed": 1,
+  "frontend_build": "passed",
+  "full_python": {
+    "passed": 172,
+    "failed": 1,
+    "failure": "photo_inventory invalid JPEG hits missing optional pi_heif via global Ultralytics Pillow patch"
+  },
+  "full_frontend_before_added_hook": {
+    "passed": 53,
+    "failed": 4,
+    "failure": "Previously recorded App UI expectations"
+  },
+  "active_models_changed": false,
+  "activated": false,
+  "calibration_test_used": false,
+  "training": {
+    "status": "completed",
+    "classifier_epochs": 18,
+    "detector_epochs": 40
+  },
+  "next_action": "Human camera verification; tune only with reviewed rejection/tracking evidence",
+  "offline_required": true,
+  "offline_gpu_smoke": "completed_with_detection_limitations",
+  "trial_url": "http://127.0.0.1:5174",
+  "smoke_report": "offline-gpu-smoke.json",
+  "isolated_trial_activated": true
+}

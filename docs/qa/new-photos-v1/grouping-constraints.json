@@ -1,0 +1,313 @@
+{
+  "schema_version": "shellfie.grouping.v1",
+  "capture_session_id": "new-photos-v1-session-01",
+  "observation_group": "new-photos-v1-session-01",
+  "leakage_group": "c092eabf31af7537356c0bfa8a153aa7eb7970974c940af9f670501966e5dc13",
+  "group_source": "user_chat",
+  "event_id": "session-group-confirmation-01",
+  "same_split_required": true,
+  "split": "unassigned",
+  "individual_crab_ids_confirmed": false,
+  "assets": [
+    {
+      "asset_id": "asset-48716e8b9b9cb8d7af5d",
+      "source": "941169685_1492365056369429_8164190125912934371_n.jpg",
+      "sha256": "154ddc1a36ca1f2e126e9557bb51d4ecf4bea48c7816f65f68f8385f3b47325d"
+    },
+    {
+      "asset_id": "asset-e30a34c448902808a97b",
+      "source": "941527580_2397729614319972_6565435988250119326_n.jpg",
+      "sha256": "8d0df1708dddd1d90f451e68b7d3848c8b970cc83684edf76a0f92f464879d4b"
+    },
+    {
+      "asset_id": "asset-655fba23462ced641bbb",
+      "source": "941761048_1205717435307301_763125064244897577_n.jpg",
+      "sha256": "08fd2ca832c7fa7c8e16ad91e2c3cc2d4e17dd64f12965bc18f5c0d1a61c7c96"
+    },
+    {
+      "asset_id": "asset-1414a8032c5cf754369d",
+      "source": "941761048_1691028569484442_3695476135498325026_n.jpg",
+      "sha256": "23d114cb61b111f5937f743cb665115e51f4f96e5274aabd30eeb3dab772b8ee"
+    },
+    {
+      "asset_id": "asset-6343c6b924ed7ef163a7",
+      "source": "941761057_900883839764780_6377166580564506819_n.jpg",
+      "sha256": "bb5fa7332c1f2b5ccf7f58beda6f6bcd3ba52aac579cbb40734ca80d3fac64f7"
+    },
+    {
+      "asset_id": "asset-79aaf7a3014606346281",
+      "source": "942073889_1954893122337682_8806655909850345723_n.jpg",
+      "sha256": "72b5b015888f96f74111644f581ed7c277cda7aab3b830c11d63f8fdea560cbf"
+    },
+    {
+      "asset_id": "asset-a0a89f7ae17a57f1db14",
+      "source": "942095751_3354389211615577_6226080523249641993_n.jpg",
+      "sha256": "280a2d372d48fefa14cf03bf73204bf957e3e57978b2a32de85606fdf6fabde6"
+    },
+    {
+      "asset_id": "asset-78decebdae4aedec7b05",
+      "source": "942095751_4722022294743618_1349615229040331672_n.jpg",
+      "sha256": "ab6bc21876d7914bab0bb5fd494dd2ee4b01f045b3a80f67a066d3c418341694"
+    },
+    {
+      "asset_id": "asset-d6889f4d7e49deb09beb",
+      "source": "942446519_1783090439456389_640514185607621316_n.jpg",
+      "sha256": "d5c86c85059c848efeca27e2ff64a46cf7f8d369d41f8684ff2377bc15283798"
+    },
+    {
+      "asset_id": "asset-7406d95344e24b55dfd7",
+      "source": "943617141_1868417667622240_7254007071473160858_n.jpg",
+      "sha256": "e630212903285adf9d0bf8adc29dd2ed72817472a432dc17fa53c635f8127c85"
+    },
+    {
+      "asset_id": "asset-825ba524926f7941e494",
+      "source": "943904535_1566089978661096_1232071533653151760_n.jpg",
+      "sha256": "947c8b0b7ab06e24ccb98068231a2524bf14f4f1360501973d036635a37cf774"
+    },
+    {
+      "asset_id": "asset-097787147fd743c032ca",
+      "source": "944103361_1636490114359425_920925736075156376_n.jpg",
+      "sha256": "db1b8cef2dcab31dceb93fafdf692320b0d25a2b21f7eb101e56656d364a5f30"
+    },
+    {
+      "asset_id": "asset-d3ce44ad2f65fb030fe7",
+      "source": "944331982_1718189246478719_6917001362434242758_n.jpg",
+      "sha256": "8d52c53ede1616acee1db14d342f4f33527c53d03680f7f4016c18a315a70454"
+    },
+    {
+      "asset_id": "asset-5ccec977872519b58deb",
+      "source": "944332002_3408456872671870_7916918620770986878_n.jpg",
+      "sha256": "094a6b3a388943996a224052493c4d0a589699654f46fa8d5559976d733395ad"
+    },
+    {
+      "asset_id": "asset-aa83f27f190a8c2b0c1d",
+      "source": "944508904_1574148824468510_1617319360223341409_n.jpg",
+      "sha256": "8b7525119f7850d27ab5b60b603efa4d79d47f7c825f249459945897451842d8"
+    },
+    {
+      "asset_id": "asset-341dbc8162673fd65b30",
+      "source": "944508929_1735134054618882_5338235165747735104_n.jpg",
+      "sha256": "9c8e9f765d8080e0c7ae71ac04269c9bc2bf0c9b7ce837c47240e645c8fcb906"
+    },
+    {
+      "asset_id": "asset-67a58ddf81c3d89cb9be",
+      "source": "944644345_2056098528430655_3972563719352074104_n.jpg",
+      "sha256": "8e7b78952b82228fefbb8a71c1800611f290da6c6e2e4ff4291495803ccac642"
+    },
+    {
+      "asset_id": "asset-d6de5cdf38c4336f3cc5",
+      "source": "944707701_1729065525360503_5986439347292252240_n.jpg",
+      "sha256": "6437aaea59a449f1b716cb75ddb8f0f3e7f6cb4ec27dd369dc0e2b884936b928"
+    },
+    {
+      "asset_id": "asset-f438b012b32b1b7b757f",
+      "source": "944735821_1472698101677073_3025134353903399818_n.jpg",
+      "sha256": "074e834c5a46d2ba3a54832834ec49e357c5292fa8495b657cb30f11c05ca6ff"
+    },
+    {
+      "asset_id": "asset-435ae20dc0db1bb0ddf7",
+      "source": "944839552_3332639960252560_3337944276870328483_n.jpg",
+      "sha256": "88eee7379a200a32053a1850f70286cdc0ba416ad29719f31b68d5794726ed44"
+    },
+    {
+      "asset_id": "asset-dd0c8a53ff8603d1dfa3",
+      "source": "944986791_1047445777644663_3815666771229617965_n.jpg",
+      "sha256": "a11ecfe551fe74fb7cc7f898d576a929c625cf36110abe6af1614583d53eb3b7"
+    },
+    {
+      "asset_id": "asset-e1cc473239de5002637e",
+      "source": "945368862_1546794587331924_7139797352004687622_n.jpg",
+      "sha256": "d905d45203650e44ee5332d4039dbc9f0730f7f25b56ef00bb9773ab8a4c611f"
+    },
+    {
+      "asset_id": "asset-4f86653d598979b63c53",
+      "source": "945412912_1529300435719045_5272149163836603800_n.jpg",
+      "sha256": "9f22c7c6b24cb25fceebd824793864a15a034323a7823f238ce2b2fe3daa1e26"
+    },
+    {
+      "asset_id": "asset-7ed01bedfe261ab0fa8f",
+      "source": "945502194_4553684201511377_4470413512983487001_n.jpg",
+      "sha256": "6911ad7b49080fed0ee80e90db97c167035f1076a8e9cf6a8d36ec5d4d163a9c"
+    },
+    {
+      "asset_id": "asset-bf90963f1a9f8d9f8c26",
+      "source": "945522870_2788480718336869_5241873129909274805_n.jpg",
+      "sha256": "48ac11c641584f013f04ac3f1dc2cc8c2c56a96ea73007f086d0198d4e9d5cf1"
+    },
+    {
+      "asset_id": "asset-65206cf4e491ddfa417c",
+      "source": "945552937_3042873409382241_5455093337412508936_n.jpg",
+      "sha256": "e2fcb0a29761b14ea15c4508ab4bc28527ba9d29e23c5998a788d556f90f3318"
+    },
+    {
+      "asset_id": "asset-666c6099a4dfa938ea2f",
+      "source": "945552947_1503784941625950_6343633984298904153_n.jpg",
+      "sha256": "73ff686492c295370870e8b8b570c4c41bbd6bd2ee19af08f8b819528b20592b"
+    },
+    {
+      "asset_id": "asset-baefe3c55093e635dcb3",
+      "source": "945579116_1483931740591699_3907903775017976136_n.jpg",
+      "sha256": "1fee273ba615e4b59091360e6df6c5d3e7bc41b6ee6dd9e519dfe015265b1b61"
+    },
+    {
+      "asset_id": "asset-2e3a754b8495647b844e",
+      "source": "945579176_3818777398286156_460484042688579145_n.jpg",
+      "sha256": "6999cef31b13480f95fccc9c1261f58189c988e326797bd2c167ec8ff6dbb94d"
+    },
+    {
+      "asset_id": "asset-fb54ae8927cbd3b9a25c",
+      "source": "945579226_1201219792858282_2060350031989989003_n.jpg",
+      "sha256": "e8c63afc31dc59f9fcbb7d5caa6cbdefb2931f1a66e8852db31a61b1cfade751"
+    },
+    {
+      "asset_id": "asset-9282e6412a266185dbb9",
+      "source": "945605215_1480088310119543_1360071787580673092_n.jpg",
+      "sha256": "9a5b616c41dc40304ff378d698e0f320fa0f7b8aa9a0a4f5db7de35f14847fba"
+    },
+    {
+      "asset_id": "asset-3a0b3b5ad9d98a89f466",
+      "source": "945636704_1484468577154812_8764283342712000021_n.jpg",
+      "sha256": "1cde21a73f26dbdbcf3fdb52954b4c032b6cfbc5440c90b9f6c7c908bbe19d5f"
+    },
+    {
+      "asset_id": "asset-8c9310fefb65b24af142",
+      "source": "945636706_2411312952967218_123120221462363630_n.jpg",
+      "sha256": "d6abdcb3767410692099e6ccf77978a0b284c0f0eabbb83cd3af1d71f85f14bc"
+    },
+    {
+      "asset_id": "asset-00b12bea1de54df68fe9",
+      "source": "945636752_1162603932817471_3850602195975805704_n.jpg",
+      "sha256": "506e4b018c926f2a2714e567ea08425c728918fa0fac7a0f7e1a7561fde36d81"
+    },
+    {
+      "asset_id": "asset-4e068aaa1a9a0318842f",
+      "source": "945636768_1687209099478574_1414834371658916745_n.jpg",
+      "sha256": "4c7534e1eefbd263154c27598d3d9ad992c7af1118796439dc6391d4fcdc0207"
+    },
+    {
+      "asset_id": "asset-2dde1da320939705da91",
+      "source": "945636778_1561339607053107_8067005947557374877_n.jpg",
+      "sha256": "2b80bdf66d02ae00aa206af45a276817813efdfde6797b1e78c87b947a751837"
+    },
+    {
+      "asset_id": "asset-d3250704f14079b502ec",
+      "source": "945636824_1679153476934762_5147272471361277550_n.jpg",
+      "sha256": "1570958501bdabb23d8e584415864dadd6fe57f52a811c0b1a0f229f2f0dcf39"
+    },
+    {
+      "asset_id": "asset-9d042b2661a36c2f7d47",
+      "source": "945636834_1412216997441566_8096149472647023268_n.jpg",
+      "sha256": "b93b463e82ec9eb35eff5e30bac564ace884baf39c6b2f93544992295c5e1f6d"
+    },
+    {
+      "asset_id": "asset-ea5255abc9d5c576ea47",
+      "source": "945684650_1511239054197841_5727861265047847706_n.jpg",
+      "sha256": "c84ca187cc05cd2b2c4b70e846ced6f3843980507a858e633e9353d7ca137556"
+    },
+    {
+      "asset_id": "asset-67c9b8d9da37a2d0e496",
+      "source": "945684772_1456343062801866_3171484530414398034_n.jpg",
+      "sha256": "a80da785b0e550a908d3892eeafd318ecbcdf442e9c03ee7e3b5b8f928ce2540"
+    },
+    {
+      "asset_id": "asset-a993453f5bbea2fbe796",
+      "source": "945712552_1122866920619886_9113980405475523583_n.jpg",
+      "sha256": "6ed74aedb61e3b3ab8b92ac6fd9340670c08cf34a68d468ccbf6626ea084086e"
+    },
+    {
+      "asset_id": "asset-bed499fef561c85dcad9",
+      "source": "945712556_1494772086052005_6903692821584816097_n.jpg",
+      "sha256": "0ea26051829519d53623cf730c28b4fa7a2af9057c5a4f4137c3edf1b713f364"
+    },
+    {
+      "asset_id": "asset-f38648943de7e3333220",
+      "source": "945809439_1665365718421585_1083716963438170938_n.jpg",
+      "sha256": "655717b4d243b80dfc7546cfa4045fcc607d2a00465a50eb95d57209b264cb4c"
+    },
+    {
+      "asset_id": "asset-d587dadd657d8480ae01",
+      "source": "945871810_1737408731277097_2159062554665556804_n.jpg",
+      "sha256": "56a336f65af1d1427bb4ebf4e2c96c00e38a05e127a3d87ce8c69d3aca4b9418"
+    },
+    {
+      "asset_id": "asset-d2fc3e79b4e424833be6",
+      "source": "946328463_2251089452205262_2181850854263333360_n.jpg",
+      "sha256": "0f8eace656775a5f6b3160e593567c69b456c7d1770eaa25c81584d0a244f1c8"
+    },
+    {
+      "asset_id": "asset-832f2e7b761c32c2daa2",
+      "source": "946381506_1186078203784976_611961575937249622_n.jpg",
+      "sha256": "a8aad1b41ac47d0e2936322300be5a4b471bd3c1eb222b9e5037157c3aafed79"
+    },
+    {
+      "asset_id": "asset-5de39ba7f24673fd041d",
+      "source": "946531351_2911878885902721_3086845346776692100_n.jpg",
+      "sha256": "c639650fb0c86b79c831f87a551ab405399b18c8c80f83382757da6f3e2c6983"
+    },
+    {
+      "asset_id": "asset-0374528513b4bdb2df88",
+      "source": "946614203_2319135695609007_1842832130383897431_n.jpg",
+      "sha256": "d59eff73e64f2d5222ddf1be7f32c42f57bd7e43e791f3298eb7046ef3a4c27a"
+    },
+    {
+      "asset_id": "asset-7070213f30a8b28dabd7",
+      "source": "946614226_1890038852347750_7675427314821666547_n.jpg",
+      "sha256": "33008f05c2af855037ec491e01d07e62e22a033418a2eb1dba2a643e5da42f49"
+    },
+    {
+      "asset_id": "asset-caf50b77fda411eabc7d",
+      "source": "946658122_1480978706775284_1142041484023180591_n.jpg",
+      "sha256": "ccd980da86005067966987d0afa01fb9927d85f367b19cae102df9d6a048109c"
+    },
+    {
+      "asset_id": "asset-13d38842f5650ccf52e3",
+      "source": "946691222_1785908272502220_8690429834666690932_n.jpg",
+      "sha256": "ed9bf6cb83e441d75f97dbc669ae3b2b9a49695bc96ff8eba5a932ae0157ea20"
+    },
+    {
+      "asset_id": "asset-5ec5717b1040e9dd0635",
+      "source": "946691397_1865300007906251_908454080705250478_n.jpg",
+      "sha256": "ed1957e58bea29bc943f6150c8e070abc77eb3f84c6f8933127d9e3eb57c383e"
+    },
+    {
+      "asset_id": "asset-5c93c77e103533660e5d",
+      "source": "946718604_2639778346519305_2824430789620398203_n.jpg",
+      "sha256": "66f3c92ee797a9978c2fec656a506b1ddc321d6116ceac4466f5667a972ef621"
+    },
+    {
+      "asset_id": "asset-5f531553c1e73c772ba5",
+      "source": "946718610_1147844444706954_2211618168926854613_n.jpg",
+      "sha256": "b7f9c25f2a6093b56490bb06f0c4106f0ea9548dc645341cb05b2a43d9dc024b"
+    },
+    {
+      "asset_id": "asset-fc8736ab401c4374635d",
+      "source": "946718613_1140249225079461_874959492283875972_n.jpg",
+      "sha256": "a79afcfe7779027843c0601784ad84d01c556aaba93e8008b1463a292197cbfe"
+    },
+    {
+      "asset_id": "asset-f488ebe2c14c776d206b",
+      "source": "946816204_1162228112965126_7947451643689531956_n.jpg",
+      "sha256": "59b974b855346f0dc6d63b1e65561d897491d41fc655fb7d323b7e230093ec04"
+    },
+    {
+      "asset_id": "asset-3889d806362d7109d4df",
+      "source": "946848033_3765505506923847_9209216632874078736_n.jpg",
+      "sha256": "187de0dc84f5fa693fca59c99dc0cb3746670941765898db19c8942aeeed4a11"
+    },
+    {
+      "asset_id": "asset-477bf1bdc03b6fa0737d",
+      "source": "946848170_1558407306097617_9216960075256470567_n.jpg",
+      "sha256": "b4b237fd07acd01997544e8eb4dca27526af2a3fdead88ec16cb1efdd02bee5d"
+    },
+    {
+      "asset_id": "asset-c366407d753747216015",
+      "source": "948649272_3596758097159302_1026057143296739032_n (1).jpg",
+      "sha256": "e9d25a9eeb949ddcfeeabf828039c0c726a6c62172c0f254a7149557686fd3b0"
+    },
+    {
+      "asset_id": "asset-a891cc2e9059efca8aae",
+      "source": "948649272_3596758097159302_1026057143296739032_n.jpg",
+      "sha256": "e9d25a9eeb949ddcfeeabf828039c0c726a6c62172c0f254a7149557686fd3b0"
+    }
+  ]
+}

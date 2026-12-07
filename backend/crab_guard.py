@@ -46,9 +46,9 @@ MIN_VERIFICATION_CONFIDENCE = 0.60
 MAX_SUBJECTS = 5
 
 
-def _boxes(detector, image, confidence):
+def _boxes(detector, image, confidence, *, device='cpu'):
     try:
-        result = detector.predict(source=image, imgsz=640, device="cpu",
+        result = detector.predict(source=image, imgsz=640, device=device,
                                   conf=confidence, verbose=False)[0]
         boxes = result.boxes
         if boxes is None or not len(boxes):

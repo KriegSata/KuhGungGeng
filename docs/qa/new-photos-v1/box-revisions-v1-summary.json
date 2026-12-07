@@ -1,0 +1,17 @@
+{
+  "revision": "box-corrections-v1",
+  "images": 59,
+  "previous_boxes": 54,
+  "proposed_boxes": 59,
+  "actions": {
+    "adjust_extent": 52,
+    "replace_duplicate": 1,
+    "add_missing": 6
+  },
+  "source_annotations_sha256": "d10e465373cbee849b949c6389dd37c81184dd5d4cfd2cbcd54223ac8d83a326",
+  "corrections_sha256": "3e3ad982e9443c172936dc5e25a84a06859a356ca60681c90b9f0d121f88a01d",
+  "annotations_sha256": "a83cd8e82b88bd44ae33140f0b51c1f0403610da9ad9690283d27e4c57dac4f8",
+  "human_box_reviews": 0,
+  "training_ready": false,
+  "note": "Visual drafts based on contact sheets, not pixel-perfect ground truth; human approval required"
+}

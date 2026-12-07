@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "scope": "offline local HTTP photo replay; not real-camera/motion acceptance",
+  "warmup_requests": 5,
+  "timed_requests": 100,
+  "unique_development_photos": 4,
+  "photo_repetitions_are_not_independent": true,
+  "calibration_test_used": false,
+  "model": {
+    "available": true,
+    "version": "experimental-yolov8-cls-b5a6ff0cf165-det-33eb76f93d3b-conf-0.35",
+    "species_ids": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "hemigrapsus-sanguineus",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "portunus-sanguinolentus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "dataset_version": "crabs-folder-split-seed42",
+    "experimental": true,
+    "approved_for_release": false,
+    "crab_guard": {
+      "configured": true,
+      "required": true,
+      "policy": "local_crab_presence"
+    }
+  },
+  "devices": {
+    "classifier": "cuda:0",
+    "detector": "cuda:0"
+  },
+  "request_roundtrip": {
+    "median_ms": 44.60795001068618,
+    "p95_ms": 72.59857499084312
+  },
+  "sequential_replay_fps": 13.738908853673989,
+  "stages": {
+    "decode": {
+      "median_ms": 15.499999994062819,
+      "p95_ms": 16.00000000325963
+    },
+    "detector": {
+      "median_ms": 14.999999999417923,
+      "p95_ms": 16.750000003230483
+    },
+    "verification": {
+      "median_ms": 0.0,
+      "p95_ms": 16.00000000325963
+    },
+    "association": {
+      "median_ms": 0.0,
+      "p95_ms": 0.0
+    },
+    "classification": {
+      "median_ms": 0.0,
+      "p95_ms": 14.999999999417923
+    },
+    "decision": {
+      "median_ms": 0.0,
+      "p95_ms": 0.0
+    },
+    "server_total": {
+      "median_ms": 31.000000002677552,
+      "p95_ms": 47.00000000593718
+    }
+  },
+  "classification_batches": 19,
+  "skipped_classifications": 31,
+  "visible_subjects": 47,
+  "reasons": {
+    "species_checking": 3,
+    "None": 47,
+    "no_crab_detected": 50
+  },
+  "decisions": {
+    "identified": 47
+  },
+  "offline_socket_guard": true,
+  "frontend_v2_verified": true,
+  "approved_for_release": false,
+  "protected_inputs_preserved": true,
+  "per_photo": [
+    {
+      "asset_id": "asset-005807fc9ba284373465",
+      "expected_species": "portunus-sanguinolentus",
+      "requests": 25,
+      "reasons": {
+        "species_checking": 1,
+        "None": 24
+      },
+      "displayed_names": {
+        "portunus-sanguinolentus": 24
+      }
+    },
+    {
+      "asset_id": "asset-0249d38ab0d9b818c46f",
+      "expected_species": "hemigrapsus-sanguineus",
+      "requests": 25,
+      "reasons": {
+        "no_crab_detected": 25
+      },
+      "displayed_names": {}
+    },
+    {
+      "asset_id": "asset-032218fd4edf86e20b8e",
+      "expected_species": "portunus-sanguinolentus",
+      "requests": 25,
+      "reasons": {
+        "no_crab_detected": 25
+      },
+      "displayed_names": {}
+    },
+    {
+      "asset_id": "asset-04c1b58365b395f9e33f",
+      "expected_species": "hemigrapsus-sanguineus",
+      "requests": 25,
+      "reasons": {
+        "species_checking": 2,
+        "None": 23
+      },
+      "displayed_names": {
+        "hemigrapsus-sanguineus": 23
+      }
+    }
+  ],
+  "track_initialization_diagnostic": [
+    {
+      "asset_id": "asset-005807fc9ba284373465",
+      "expected_species": "portunus-sanguinolentus",
+      "proposal_scores": [
+        0.8977048397064209
+      ],
+      "new_track_threshold": 0.7
+    },
+    {
+      "asset_id": "asset-0249d38ab0d9b818c46f",
+      "expected_species": "hemigrapsus-sanguineus",
+      "proposal_scores": [
+        0.5897303223609924
+      ],
+      "new_track_threshold": 0.7
+    },
+    {
+      "asset_id": "asset-032218fd4edf86e20b8e",
+      "expected_species": "portunus-sanguinolentus",
+      "proposal_scores": [
+        0.5979658961296082
+      ],
+      "new_track_threshold": 0.7
+    },
+    {
+      "asset_id": "asset-04c1b58365b395f9e33f",
+      "expected_species": "hemigrapsus-sanguineus",
+      "proposal_scores": [
+        0.8429718613624573
+      ],
+      "new_track_threshold": 0.7
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "frozen_manifest_sha256": "1df5b81bf86724f12399e563fdb516197dede54900e7aff056eb9168f1c9ec54",
+  "limitations": [
+    "Four repeated validation photos, not independent motion video or accuracy evaluation.",
+    "Two of four photos have proposals near0.59, below high0.6/new0.7; no tracks or labels.",
+    "Camera capture/render latency and fast-motion identity retention not measured.",
+    "Browser samples at most about4 requests/second; replay throughput is not browser camera FPS.",
+    "Server monotonic timings have coarse Windows clock resolution; roundtrip uses high-resolution perf_counter.",
+    "API dataset_version is a legacy classifier field; checkpoint hashes and frozen manifest identify this experiment.",
+    "Python outbound sockets/DNS denied for trial; physical network disconnection and fresh-machine packaging not tested."
+  ]
+}

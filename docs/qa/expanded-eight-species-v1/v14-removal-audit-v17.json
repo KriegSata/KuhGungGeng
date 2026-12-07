@@ -1,0 +1,15 @@
+{
+  "event_id": "v14-removal-audit-v17",
+  "original_requested_removal_photos": 35,
+  "original_requested_boxes": 37,
+  "actually_removed_in_v14": 36,
+  "missed_photo": "EXP-03566",
+  "missed_annotation_id": 3200,
+  "cause": "Letter parser inspected only text after remove; original phrase box b remove has the letter before the verb",
+  "resolved_in_event": "bulk-human-feedback-17",
+  "current_3566_annotation_ids": [
+    3199
+  ],
+  "other_34_removals_verified": true,
+  "original_a_unchanged": true
+}

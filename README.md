@@ -2,6 +2,10 @@
 
 A Philippine crab identification assistant with local photo processing. **The repo includes the YOLOE-26m crab detector, its visual prompts, and the existing YOLOv8 species classifier.** Identification works offline after dependency setup and needs neither training photos nor retraining. The bundled classifier is experimental.
 
+Current reviewed dataset preparation and training gates: [dataset resume](docs/qa/training-dataset-v1/README.md).
+
+For transferring the app to another machine, see [runtime weights and fresh-pull checks](docs/runtime-models.md). Run `python scripts/check_runtime_assets.py` after pulling. Both the original profile and the retrained experimental pair are included; no dataset download or retraining is required.
+
 ## Run locally
 
 Requires Python 3.11+ (3.12 recommended) and Node 24+.
@@ -13,6 +17,8 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 ```
 
 The launcher starts both servers from the installed dependencies and verifies that the bundled models loaded. It works with the internet disconnected. Stop any previously running app first. Open http://127.0.0.1:5173 after the script confirms the models loaded.
+
+To explicitly try the retrained detector/classifier with live v2, use `powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -Profile reviewed -Device auto`. The default remains `current`; both profiles are experimental. Auto uses CUDA when available and otherwise CPU. Dependencies must already be installed for disconnected use.
 
 For one-time dependency setup and manual startup:
 
@@ -160,26 +166,37 @@ when enabling this checkpoint path.
 
 #### Windows RTX 5060 training setup
 
-Run `powershell -ExecutionPolicy Bypass -File scripts/setup-training.ps1` from the repository root.
-This uses `uv` to install project-local Python 3.12.10 and an isolated `.venv-training`,
-installs PyTorch 2.7.1 / torchvision 0.22.1 with CUDA 12.8 for RTX 50-series GPUs,
-installs the training extras, checks GPU NMS and a YOLOv8 forward/backward pass,
-and saves the installed versions in `requirements-training.lock`.
-The initial download includes approximately 3 GB for PyTorch. No separate CUDA toolkit is required.
-Select `.venv-training\Scripts\python.exe` as the interpreter in VS Code.
+The existing `.venv-training` is verified on the RTX5060: Python3.12.10,
+PyTorch2.7.1+cu128, torchvision0.22.1+cu128 and Ultralytics8.4.227.
+CUDA NMS, detector FP32/AMP and classifier AMP optimizer smoke checks pass.
+All72 installed dependency pins match `requirements-training.lock`.
+[Environment guide and post-review steps](docs/training-environment.md),
+[measured report](docs/qa/training-environment-v1/report.json).
 
-After preparing a reviewed split manifest with bounding boxes, run:
+Recheck without reinstalling packages or starting training:
 
 ```powershell
-.venv-training\Scripts\python -m ml.train_yolov8 split.jsonl Crabs models/yolov8-candidate --model yolov8n.pt --epochs 50 --device 0 --batch 8 --workers 0
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-training.ps1 -CheckOnly
 ```
 
-Start with batch 8 at 640 pixels for the 8 GB GPU; reduce to 4 if GPU memory is exhausted.
-The command downloads pretrained weights on first use and exports a candidate ONNX bundle.
-Recheck the environment with `.venv-training\Scripts\python scripts/check_training.py`.
-The `Crabs` class folders alone are insufficient for detection: supply real bounding-box annotations,
-image checksums, rights/review metadata, and frozen split assignments first. See `ml/train_yolov8.py`
-for the manifest fields. The setup check uses random tensors and does not train on these photos.
+To recreate or repair the isolated environment, run the same script without
+`-CheckOnly`. It installs the locked dependencies and project training/test extras,
+then verifies them; the lock file is preserved. `uv` is needed only if the training
+environment is missing. VSCode selects `.venv-training/Scripts/python.exe`.
+The report defaults to `.cache/training-check.json`; pass `-Report PATH` for a
+separate snapshot. The smoke checks use synthetic tensors and save no weights.
+
+The machine environment is ready; expanded-collection training still depends on
+completed human review, admitted samples and frozen independent grouped splits.
+Keep reviewed species crops separate from the intended single-class crab detector
+export. The legacy folder-classifier/species-detector examples elsewhere are not
+the final exports for this reviewed pipeline. Existing `best.pt` is unchanged.
+
+Initial settings to benchmark after review: detector640px/batch8 (reduce to4 on
+OOM), classifier224px/batch16, device0 and workers0 on Windows. Real-data memory
+fit and throughput remain unmeasured. Approximately16.2GiB disk space was free at
+verification; allow space for dataset exports and checkpoints. ONNX Runtime here
+uses CPU; CUDA PyTorch training does not require GPU ONNX Runtime or TensorRT.
 
 Before a detector can be approved:
 

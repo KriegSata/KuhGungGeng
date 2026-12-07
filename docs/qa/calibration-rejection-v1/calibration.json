@@ -1,0 +1,868 @@
+{
+  "schema_version": "shellfie.partial-calibration.v1",
+  "status": "candidate_only",
+  "model_sha256": "b5a6ff0cf165f685bebef90699199e0daec209cc54c39896de7864591b45a0f1",
+  "frozen_manifest_sha256": "1df5b81bf86724f12399e563fdb516197dede54900e7aff056eb9168f1c9ec54",
+  "ordered_species_ids": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "hemigrapsus-sanguineus",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "portunus-sanguinolentus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "calibration_crops": 153,
+  "temperature": 1.1454338263838866,
+  "probability_transform": "softmax(log(max(p,1e-12))/T)",
+  "calibration_groups": 41,
+  "supported_species": [
+    "hemigrapsus-sanguineus",
+    "portunus-sanguinolentus"
+  ],
+  "unsupported_species": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "raw_diagnostics": {
+    "group_weighted_nll": 0.2018281512853082,
+    "group_weighted_ece15": 0.0623101267477505
+  },
+  "scaled_diagnostics": {
+    "group_weighted_nll": 0.1995585781505869,
+    "group_weighted_ece15": 0.07830804358769594
+  },
+  "selected_thresholds": {
+    "confidence": 0.75,
+    "margin": 0.25,
+    "accepted": 135,
+    "accepted_groups": 40,
+    "group_weighted_coverage": 0.8671177870315289,
+    "apparent_group_weighted_error": 0.03515993482548666
+  },
+  "threshold_candidates": [
+    {
+      "confidence": 0.7,
+      "margin": 0.1,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.15,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.2,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.7,
+      "margin": 0.25,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.1,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.15,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.2,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.75,
+      "margin": 0.25,
+      "accepted": 135,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8671177870315289,
+      "apparent_group_weighted_error": 0.03515993482548666
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.1,
+      "accepted": 134,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8644077599312578,
+      "apparent_group_weighted_error": 0.0352701656455205
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.15,
+      "accepted": 134,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8644077599312578,
+      "apparent_group_weighted_error": 0.0352701656455205
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.2,
+      "accepted": 134,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8644077599312578,
+      "apparent_group_weighted_error": 0.0352701656455205
+    },
+    {
+      "confidence": 0.8,
+      "margin": 0.25,
+      "accepted": 134,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8644077599312578,
+      "apparent_group_weighted_error": 0.0352701656455205
+    },
+    {
+      "confidence": 0.85,
+      "margin": 0.1,
+      "accepted": 132,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8570906867605261,
+      "apparent_group_weighted_error": 0.03557127075231792
+    },
+    {
+      "confidence": 0.85,
+      "margin": 0.15,
+      "accepted": 132,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8570906867605261,
+      "apparent_group_weighted_error": 0.03557127075231792
+    },
+    {
+      "confidence": 0.85,
+      "margin": 0.2,
+      "accepted": 132,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8570906867605261,
+      "apparent_group_weighted_error": 0.03557127075231792
+    },
+    {
+      "confidence": 0.85,
+      "margin": 0.25,
+      "accepted": 132,
+      "accepted_groups": 40,
+      "group_weighted_coverage": 0.8570906867605261,
+      "apparent_group_weighted_error": 0.03557127075231792
+    },
+    {
+      "confidence": 0.9,
+      "margin": 0.1,
+      "accepted": 127,
+      "accepted_groups": 39,
+      "group_weighted_coverage": 0.8150175160288189,
+      "apparent_group_weighted_error": 0.02992603646272627
+    },
+    {
+      "confidence": 0.9,
+      "margin": 0.15,
+      "accepted": 127,
+      "accepted_groups": 39,
+      "group_weighted_coverage": 0.8150175160288189,
+      "apparent_group_weighted_error": 0.02992603646272627
+    },
+    {
+      "confidence": 0.9,
+      "margin": 0.2,
+      "accepted": 127,
+      "accepted_groups": 39,
+      "group_weighted_coverage": 0.8150175160288189,
+      "apparent_group_weighted_error": 0.02992603646272627
+    },
+    {
+      "confidence": 0.9,
+      "margin": 0.25,
+      "accepted": 127,
+      "accepted_groups": 39,
+      "group_weighted_coverage": 0.8150175160288189,
+      "apparent_group_weighted_error": 0.02992603646272627
+    },
+    {
+      "confidence": 0.95,
+      "margin": 0.1,
+      "accepted": 120,
+      "accepted_groups": 37,
+      "group_weighted_coverage": 0.755479542600304,
+      "apparent_group_weighted_error": 0.0
+    },
+    {
+      "confidence": 0.95,
+      "margin": 0.15,
+      "accepted": 120,
+      "accepted_groups": 37,
+      "group_weighted_coverage": 0.755479542600304,
+      "apparent_group_weighted_error": 0.0
+    },
+    {
+      "confidence": 0.95,
+      "margin": 0.2,
+      "accepted": 120,
+      "accepted_groups": 37,
+      "group_weighted_coverage": 0.755479542600304,
+      "apparent_group_weighted_error": 0.0
+    },
+    {
+      "confidence": 0.95,
+      "margin": 0.25,
+      "accepted": 120,
+      "accepted_groups": 37,
+      "group_weighted_coverage": 0.755479542600304,
+      "apparent_group_weighted_error": 0.0
+    }
+  ],
+  "threshold_selection_rule": "Max group-weighted coverage with apparent error<=.05, >=10 accepted crops and >=3 accepted groups; stricter thresholds break ties",
+  "apparent_fit_only": true,
+  "guarantees_false_acceptance": false,
+  "raw_metrics": {
+    "crops": 153,
+    "top1_correct": 144,
+    "top1_accuracy": 0.9411764705882353,
+    "accepted": 140,
+    "abstained": 13,
+    "wrong_named": 4,
+    "coverage": 0.9150326797385621,
+    "accepted_correct": 136,
+    "selective_accuracy": 0.9714285714285714,
+    "per_species": {
+      "cardisoma-carnifex": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "charybdis-feriata": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hemigrapsus-sanguineus": {
+        "support": 124,
+        "precision": 1.0,
+        "recall": 0.9274193548387096,
+        "f1": 0.9623430962343096
+      },
+      "ocypode-ceratophthalma": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-pelagicus": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-sanguinolentus": {
+        "support": 29,
+        "precision": 0.9354838709677419,
+        "recall": 1.0,
+        "f1": 0.9666666666666667
+      },
+      "ranina-ranina": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "scylla-serrata": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "confusion_matrix": {
+      "cardisoma-carnifex": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "charybdis-feriata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "hemigrapsus-sanguineus": {
+        "cardisoma-carnifex": 2,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 115,
+        "ocypode-ceratophthalma": 2,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 2,
+        "ranina-ranina": 2,
+        "scylla-serrata": 1
+      },
+      "ocypode-ceratophthalma": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-pelagicus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-sanguinolentus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 29,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "ranina-ranina": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "scylla-serrata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      }
+    },
+    "supported_species_macro_f1": 0.9645048814504882,
+    "unsupported_species": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "macro_f1_all_eight_species": null
+  },
+  "calibration_apparent_metrics": {
+    "crops": 153,
+    "top1_correct": 144,
+    "top1_accuracy": 0.9411764705882353,
+    "accepted": 135,
+    "abstained": 18,
+    "wrong_named": 2,
+    "coverage": 0.8823529411764706,
+    "accepted_correct": 133,
+    "selective_accuracy": 0.9851851851851852,
+    "per_species": {
+      "cardisoma-carnifex": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "charybdis-feriata": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hemigrapsus-sanguineus": {
+        "support": 124,
+        "precision": 1.0,
+        "recall": 0.9274193548387096,
+        "f1": 0.9623430962343096
+      },
+      "ocypode-ceratophthalma": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-pelagicus": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-sanguinolentus": {
+        "support": 29,
+        "precision": 0.9354838709677419,
+        "recall": 1.0,
+        "f1": 0.9666666666666667
+      },
+      "ranina-ranina": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "scylla-serrata": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "confusion_matrix": {
+      "cardisoma-carnifex": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "charybdis-feriata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "hemigrapsus-sanguineus": {
+        "cardisoma-carnifex": 2,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 115,
+        "ocypode-ceratophthalma": 2,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 2,
+        "ranina-ranina": 2,
+        "scylla-serrata": 1
+      },
+      "ocypode-ceratophthalma": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-pelagicus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-sanguinolentus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 29,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "ranina-ranina": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "scylla-serrata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      }
+    },
+    "supported_species_macro_f1": 0.9645048814504882,
+    "unsupported_species": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "macro_f1_all_eight_species": null
+  },
+  "cached_validation_metrics": {
+    "crops": 124,
+    "top1_correct": 117,
+    "top1_accuracy": 0.9435483870967742,
+    "accepted": 117,
+    "abstained": 7,
+    "wrong_named": 5,
+    "coverage": 0.9435483870967742,
+    "accepted_correct": 112,
+    "selective_accuracy": 0.9572649572649573,
+    "per_species": {
+      "cardisoma-carnifex": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "charybdis-feriata": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hemigrapsus-sanguineus": {
+        "support": 89,
+        "precision": 0.9880952380952381,
+        "recall": 0.9325842696629213,
+        "f1": 0.9595375722543352
+      },
+      "ocypode-ceratophthalma": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-pelagicus": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-sanguinolentus": {
+        "support": 35,
+        "precision": 0.9714285714285714,
+        "recall": 0.9714285714285714,
+        "f1": 0.9714285714285714
+      },
+      "ranina-ranina": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "scylla-serrata": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "confusion_matrix": {
+      "cardisoma-carnifex": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "charybdis-feriata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "hemigrapsus-sanguineus": {
+        "cardisoma-carnifex": 2,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 83,
+        "ocypode-ceratophthalma": 1,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 1,
+        "ranina-ranina": 2,
+        "scylla-serrata": 0
+      },
+      "ocypode-ceratophthalma": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-pelagicus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-sanguinolentus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 1,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 34,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "ranina-ranina": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "scylla-serrata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      }
+    },
+    "supported_species_macro_f1": 0.9654830718414533,
+    "unsupported_species": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "macro_f1_all_eight_species": null
+  },
+  "cached_validation_before": {
+    "crops": 124,
+    "top1_correct": 117,
+    "top1_accuracy": 0.9435483870967742,
+    "accepted": 119,
+    "abstained": 5,
+    "wrong_named": 6,
+    "coverage": 0.9596774193548387,
+    "accepted_correct": 113,
+    "selective_accuracy": 0.9495798319327731,
+    "per_species": {
+      "cardisoma-carnifex": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "charybdis-feriata": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hemigrapsus-sanguineus": {
+        "support": 89,
+        "precision": 0.9880952380952381,
+        "recall": 0.9325842696629213,
+        "f1": 0.9595375722543352
+      },
+      "ocypode-ceratophthalma": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-pelagicus": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "portunus-sanguinolentus": {
+        "support": 35,
+        "precision": 0.9714285714285714,
+        "recall": 0.9714285714285714,
+        "f1": 0.9714285714285714
+      },
+      "ranina-ranina": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "scylla-serrata": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "confusion_matrix": {
+      "cardisoma-carnifex": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "charybdis-feriata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "hemigrapsus-sanguineus": {
+        "cardisoma-carnifex": 2,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 83,
+        "ocypode-ceratophthalma": 1,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 1,
+        "ranina-ranina": 2,
+        "scylla-serrata": 0
+      },
+      "ocypode-ceratophthalma": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-pelagicus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "portunus-sanguinolentus": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 1,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 34,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "ranina-ranina": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      },
+      "scylla-serrata": {
+        "cardisoma-carnifex": 0,
+        "charybdis-feriata": 0,
+        "hemigrapsus-sanguineus": 0,
+        "ocypode-ceratophthalma": 0,
+        "portunus-pelagicus": 0,
+        "portunus-sanguinolentus": 0,
+        "ranina-ranina": 0,
+        "scylla-serrata": 0
+      }
+    },
+    "supported_species_macro_f1": 0.9654830718414533,
+    "unsupported_species": [
+      "cardisoma-carnifex",
+      "charybdis-feriata",
+      "ocypode-ceratophthalma",
+      "portunus-pelagicus",
+      "ranina-ranina",
+      "scylla-serrata"
+    ],
+    "macro_f1_all_eight_species": null
+  },
+  "activated": false,
+  "sealed_test_evaluated": false,
+  "approved_for_release": false,
+  "limitations": [
+    "Calibration support covers two species only; six species remain uncalibrated/unvalidated.",
+    "Threshold fit error is apparent, not an independent error bound or unknown/non-crab rejection evidence.",
+    "Native reviewed classifier crops bypass detector/crop verification and live EMA; no temporal calibration claim.",
+    "Development validation was used in model selection; this is not sealed final evaluation.",
+    "No per-class thresholds, energy-based OOD claim, runtime configuration change or model promotion."
+  ],
+  "protected_inputs_preserved": true
+}

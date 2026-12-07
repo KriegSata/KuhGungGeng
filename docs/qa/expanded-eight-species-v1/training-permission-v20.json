@@ -1,0 +1,381 @@
+{
+  "event_id": "training-permission-v20",
+  "date": "2026-12-07",
+  "status": "user_permission_confirmed",
+  "raw_user_statement": "source license use review we can review this, and we have the permission to train them just acknowledge",
+  "review_packet": "data\\review\\crab-review-corrections-v19-61-v2.pdf",
+  "review_packet_sha256": "5fc2b8cecc0bf25daef35aa4e51158be9894510387116803624adccb37cebf0e",
+  "review_ids": [
+    "EXP-04424",
+    "EXP-04426",
+    "EXP-04446",
+    "EXP-04451",
+    "EXP-04464",
+    "EXP-04569",
+    "EXP-04810",
+    "EXP-05052",
+    "EXP-05104",
+    "EXP-05118",
+    "EXP-05139",
+    "EXP-05167",
+    "EXP-05168",
+    "EXP-05170",
+    "EXP-05178",
+    "EXP-05183",
+    "EXP-05184",
+    "EXP-05185",
+    "EXP-05195",
+    "EXP-05207",
+    "EXP-05208",
+    "EXP-05212",
+    "EXP-05214",
+    "EXP-05217",
+    "EXP-05227",
+    "EXP-05229",
+    "EXP-05230",
+    "EXP-05234",
+    "EXP-05235",
+    "EXP-05241",
+    "EXP-05252",
+    "EXP-05254",
+    "EXP-05262",
+    "EXP-05274",
+    "EXP-05279",
+    "EXP-05285",
+    "EXP-05288",
+    "EXP-05291",
+    "EXP-05292",
+    "EXP-05299",
+    "EXP-05323",
+    "EXP-05324",
+    "EXP-05328",
+    "EXP-05332",
+    "EXP-05334",
+    "EXP-05339",
+    "EXP-05341",
+    "EXP-05342",
+    "EXP-05346",
+    "EXP-05349",
+    "EXP-05360",
+    "EXP-05362",
+    "EXP-05367",
+    "EXP-05379",
+    "EXP-05383",
+    "EXP-05384",
+    "EXP-05388",
+    "EXP-05390",
+    "EXP-05396",
+    "EXP-05399",
+    "EXP-05406"
+  ],
+  "covered_assets": [
+    {
+      "review_id": "EXP-04424",
+      "asset_id": "asset-4eab37bd2cf5983e2539",
+      "source_sha256": "53db85819d3e10bc1c061155f983c7d7b3ac7e88f368bd66bb4dd17a385e289e"
+    },
+    {
+      "review_id": "EXP-04426",
+      "asset_id": "asset-8c079eb326a49ba6d18f",
+      "source_sha256": "5423a679d610b2e5a3bccde69c0e8d91a3332be6116a67db5f0550fb22bee860"
+    },
+    {
+      "review_id": "EXP-04446",
+      "asset_id": "asset-1d4bb12e32035906d8fb",
+      "source_sha256": "58ff6ff0bb45efc751278b0362bdbc6dfa485a570b95e73c884bfcbda41a5f5c"
+    },
+    {
+      "review_id": "EXP-04451",
+      "asset_id": "asset-881825fc5f6126d25369",
+      "source_sha256": "5a937dbc17a71497a1f6969527f5b7a3140b346869b6b6490fc8b9e50c15c303"
+    },
+    {
+      "review_id": "EXP-04464",
+      "asset_id": "asset-716bcf9285a91215aa79",
+      "source_sha256": "5db1606d58b15f84013d6f81708cff99e77e89c0205856a253226dcc2dbbeed3"
+    },
+    {
+      "review_id": "EXP-04569",
+      "asset_id": "asset-7686b235e02fad46577d",
+      "source_sha256": "773ec9faafec7681fb50af4b38f6aa0ae48ce14ac029f878fcf5e1464522ba08"
+    },
+    {
+      "review_id": "EXP-04810",
+      "asset_id": "asset-62b0f338fd0b4447acad",
+      "source_sha256": "b35e9c3ee7b8d8bc6daa9e5cbb91ff661d15244419ab1e38f5b8ebfb3a3cda7e"
+    },
+    {
+      "review_id": "EXP-05052",
+      "asset_id": "asset-6c17f4ba92fbce66b255",
+      "source_sha256": "e9f70b93a786b94e21207ce542a2d5f65b812ec8d397686823d22268319a4859"
+    },
+    {
+      "review_id": "EXP-05104",
+      "asset_id": "asset-a6130f7e91546a261951",
+      "source_sha256": "f5cbad8fb37b45bd405fd3663ef457e853a86f474143d727b957cbec56ebded0"
+    },
+    {
+      "review_id": "EXP-05118",
+      "asset_id": "asset-440b8ff66ecad7bb18e2",
+      "source_sha256": "f9117e37f4b396bd0b6f3ae77ed0ba51844635b26bebad5eaa52164453523c8e"
+    },
+    {
+      "review_id": "EXP-05139",
+      "asset_id": "asset-32d3cf10323e6527d6d4",
+      "source_sha256": "fd87de4a08e142ff6e2ecfe29b3910c743e46ff139da34f5904d4ab0ffb275c9"
+    },
+    {
+      "review_id": "EXP-05167",
+      "asset_id": "asset-f007378258abd5754e72",
+      "source_sha256": "04dee34755cc845cf637bb09a33adc1fa5e7ff0672267e81a01d658027d42c29"
+    },
+    {
+      "review_id": "EXP-05168",
+      "asset_id": "asset-b9bf80da7e7ae038dc66",
+      "source_sha256": "04fc1fde52c979e28793eb3dc59945c3f0b17d2b44629befbb1f35742561fd66"
+    },
+    {
+      "review_id": "EXP-05170",
+      "asset_id": "asset-c4cb2809fd20c61704f1",
+      "source_sha256": "058575c6ccc57e6e476430307a8b2b3123c3e04eb225daaddc9aa7f33451ca27"
+    },
+    {
+      "review_id": "EXP-05178",
+      "asset_id": "asset-942ca5a9aaeb8e76d6e7",
+      "source_sha256": "0899da1229b56af5dc8d8101972e4b77646a713d5bc7ead1c29237c5ac02c979"
+    },
+    {
+      "review_id": "EXP-05183",
+      "asset_id": "asset-51fd28136c46f84dbf1c",
+      "source_sha256": "099b121137d49deeb09614363b5857e9bb012f05eeaf70eb57f70d1a784bb7c1"
+    },
+    {
+      "review_id": "EXP-05184",
+      "asset_id": "asset-428b00b0abc1a692491f",
+      "source_sha256": "099d6d8d113f09a6f54dd72d8fb018896ab42ab807695e36a3d2118bda47ca4c"
+    },
+    {
+      "review_id": "EXP-05185",
+      "asset_id": "asset-2622eb0937008425e84b",
+      "source_sha256": "09b204d5e22ca4512ca2c95d0a73f7ee1e4dcbee616ca370159a77f6840890dc"
+    },
+    {
+      "review_id": "EXP-05195",
+      "asset_id": "asset-876e3b187a3c024bdda8",
+      "source_sha256": "0cfbc6f27229ade4f0462020c17f3975d18324ed53aa34e602c91e8e16023420"
+    },
+    {
+      "review_id": "EXP-05207",
+      "asset_id": "asset-2b11f35f3ab9eb508d56",
+      "source_sha256": "12f2c0936472791dfb0cff4f7445079d34799d42de2f69e3d4f26a7349543cc1"
+    },
+    {
+      "review_id": "EXP-05208",
+      "asset_id": "asset-fe78c639ad395c84b5a6",
+      "source_sha256": "130301a12b9b3050b7ada33b59bf1f06cc4e0d9bc41d10ed1bd344bbe7259a9e"
+    },
+    {
+      "review_id": "EXP-05212",
+      "asset_id": "asset-161e71c5a1a2c35f56b7",
+      "source_sha256": "13f813cd16729c35c64b7b51d24b7dfae953804199cde02e833cf3bc94a53f0b"
+    },
+    {
+      "review_id": "EXP-05214",
+      "asset_id": "asset-0666a9b598057e6f1d16",
+      "source_sha256": "14ddc55fd66f5b4f4465977cddfdf5b67f6bbbdcbcb3626e320d1e84826b2afb"
+    },
+    {
+      "review_id": "EXP-05217",
+      "asset_id": "asset-531b692a9cc1de91adb8",
+      "source_sha256": "15a416e9835083db18bbb61bff1ffc1935dd1d2f94c72578d3af736af4ecc52f"
+    },
+    {
+      "review_id": "EXP-05227",
+      "asset_id": "asset-a17972498048170768c2",
+      "source_sha256": "1a63b62bef1d4b6ed8d0cc6ded3871f04dd5647ccd02019e0f6746fc58485ac6"
+    },
+    {
+      "review_id": "EXP-05229",
+      "asset_id": "asset-106ee2bc2e18c602c4e0",
+      "source_sha256": "1cb796450bb3f8119ee04f456059c811b62d98f1871ba6aa460102e90e87ce8e"
+    },
+    {
+      "review_id": "EXP-05230",
+      "asset_id": "asset-2f11e28461eb27bbcb2c",
+      "source_sha256": "1cbbf97ccafa144d7216c3a08ecee8bd7fb6e30167c2238d6edebdc3aeb90c94"
+    },
+    {
+      "review_id": "EXP-05234",
+      "asset_id": "asset-fba78e1e989e738a8857",
+      "source_sha256": "1d89e9b99d9f030e696d0374d8b6a2315384478e52a5e736d950ea50853b049f"
+    },
+    {
+      "review_id": "EXP-05235",
+      "asset_id": "asset-55f75c09be14d72e9e1a",
+      "source_sha256": "1e306796efc3fec51b8a6adfec74ca1344f9b99bec66da047a08ca939c45c30d"
+    },
+    {
+      "review_id": "EXP-05241",
+      "asset_id": "asset-ab78af516ce46b580fd6",
+      "source_sha256": "2027ddcc9b4fdbf10c3ecdac4a893cb96a197526dff39dfcc4443dcf1e46ca7a"
+    },
+    {
+      "review_id": "EXP-05252",
+      "asset_id": "asset-3dd10d9679446bd48d31",
+      "source_sha256": "246baa6ac3cd454e2fde1ed0d2f8e04a889d6adb21c3cd33e158b0e8dc87c282"
+    },
+    {
+      "review_id": "EXP-05254",
+      "asset_id": "asset-2961db1f0a93b008700e",
+      "source_sha256": "24bf28ecd9fcd889c8652fedf8d268477bb727a8d55494e89f5eff7c93be7279"
+    },
+    {
+      "review_id": "EXP-05262",
+      "asset_id": "asset-1d459188845c46dba9e3",
+      "source_sha256": "29991c0be8872c26dc976215b4cd2188c7dc4fb13708ad512b6729277be88705"
+    },
+    {
+      "review_id": "EXP-05274",
+      "asset_id": "asset-64475300e924271a5e9f",
+      "source_sha256": "2c76b3d0aca0c0752edc752d479fd7f31ad5ae6670641e8f85529ddf874d9523"
+    },
+    {
+      "review_id": "EXP-05279",
+      "asset_id": "asset-73d4154785e3d1096e38",
+      "source_sha256": "2fd5503629490c7be8d10a270d81442be95866f686c44c8a90695a64508510f3"
+    },
+    {
+      "review_id": "EXP-05285",
+      "asset_id": "asset-81a45d28a54346d7a4ad",
+      "source_sha256": "33c13615c27499074ab3c2045fb7b43c3bd9d0583a3d616f176c97ccb25c22ae"
+    },
+    {
+      "review_id": "EXP-05288",
+      "asset_id": "asset-de5f0f891dabcab288b3",
+      "source_sha256": "34c274058f232d99ad446f4751d15d9d8debd79ff4816db310f2e0da63fae33f"
+    },
+    {
+      "review_id": "EXP-05291",
+      "asset_id": "asset-16787e70378237760551",
+      "source_sha256": "36662e73a9d6d5662d062f5bbc569078170481cb2d93c119a80deac1605bfaa0"
+    },
+    {
+      "review_id": "EXP-05292",
+      "asset_id": "asset-9629364aaf03126754c9",
+      "source_sha256": "368520cffc6f7df2485ca04a067c9696d0c61f9b4d48f7a7112d6088a07801a4"
+    },
+    {
+      "review_id": "EXP-05299",
+      "asset_id": "asset-ead4712d6864d156b175",
+      "source_sha256": "3bee75c1c8dee9cac267e9817b340cf1fce891bbb5f88494836322061894c4bd"
+    },
+    {
+      "review_id": "EXP-05323",
+      "asset_id": "asset-365839b98ab824b855a5",
+      "source_sha256": "42c64bf2124c2075191390233376af315b3bcb8df32f56982472372fc9707a40"
+    },
+    {
+      "review_id": "EXP-05324",
+      "asset_id": "asset-8fe629e7419d0662e73f",
+      "source_sha256": "437e0f8284587e3bd4efd8bdbf9597e1d3fa3daf45cfcece9f186798293b64fd"
+    },
+    {
+      "review_id": "EXP-05328",
+      "asset_id": "asset-c07ce1d0805e15696a16",
+      "source_sha256": "447bec9347d974168be96645322a2873587b30ee25c8f03e15db167b599ff49c"
+    },
+    {
+      "review_id": "EXP-05332",
+      "asset_id": "asset-e018ead3171624ddb2c7",
+      "source_sha256": "45414972a8b2716d497bbdb89a8c7ab848d89597723d0708a631c30ee3c2ee64"
+    },
+    {
+      "review_id": "EXP-05334",
+      "asset_id": "asset-f72b3b6f1c0c831a7f53",
+      "source_sha256": "45898e7c6269de5538932812a0f46765f27eb71e830c0e10a9f2534f650ae64a"
+    },
+    {
+      "review_id": "EXP-05339",
+      "asset_id": "asset-54c154c74b710da6ec8d",
+      "source_sha256": "47208593cc184e09caf1d186fabc43874eebff629ba072397a4558250be2a2a8"
+    },
+    {
+      "review_id": "EXP-05341",
+      "asset_id": "asset-636e2f8fda504ffa7663",
+      "source_sha256": "48731f10a8cb9a4dae8e0b2f5aaaf8d5d25f775116fad72969395a0f78ec8959"
+    },
+    {
+      "review_id": "EXP-05342",
+      "asset_id": "asset-71bc18f4a32b92e2377b",
+      "source_sha256": "48739dc7b1e79a8c2c4fe13f11f9b0df991476e3e736df38639f24ddab80fd4f"
+    },
+    {
+      "review_id": "EXP-05346",
+      "asset_id": "asset-8f26b47bfb75e92cdddd",
+      "source_sha256": "491b30ca23c9d844b3cad358beca8935ae9c1bd31a5c2c61830ae1c3a42b678d"
+    },
+    {
+      "review_id": "EXP-05349",
+      "asset_id": "asset-57d583212cfda3e96315",
+      "source_sha256": "4989c0a4833fdb4b8af4bd0d66bb901fb47832c6993e6ea7fb8057cf0e30b640"
+    },
+    {
+      "review_id": "EXP-05360",
+      "asset_id": "asset-2723b8d4a2c5d3353a01",
+      "source_sha256": "4c514e6d8624caf836cd8e91ac65b1b4363d4008ca052e9df7295b6aefd092a5"
+    },
+    {
+      "review_id": "EXP-05362",
+      "asset_id": "asset-5b757c757823e3bd94cd",
+      "source_sha256": "4c83c1abc569e33430b7c84ca8cf57e2cc1c2827992d689b7156b496af073635"
+    },
+    {
+      "review_id": "EXP-05367",
+      "asset_id": "asset-7e79af04644e1d59f977",
+      "source_sha256": "4def8c3b2f6f9f5395ab4224cf7bbb0c43db05fca5c53c957c76d08337fe2aeb"
+    },
+    {
+      "review_id": "EXP-05379",
+      "asset_id": "asset-b34913c20b3ed34b0ac4",
+      "source_sha256": "50ba9e7dba8ccf728c5edc5123ec9ed080154c7552774cd5531736a64bf62060"
+    },
+    {
+      "review_id": "EXP-05383",
+      "asset_id": "asset-d3d5016135e9ff0d3c31",
+      "source_sha256": "52065fdf9255d7d0880e70b2b5ebfa1965ded47c2741fb9bd5ba692f11708d74"
+    },
+    {
+      "review_id": "EXP-05384",
+      "asset_id": "asset-eb6d5f74e8beea3e5f68",
+      "source_sha256": "522962d2750f09a7bee7efffdd62010f98b09f66a7c9bb9785d3fddd76030fee"
+    },
+    {
+      "review_id": "EXP-05388",
+      "asset_id": "asset-0faed8f7f19438431d4b",
+      "source_sha256": "52d422c503cef8242f09b6d4889abe3c69d0a617dcef75abea0a88fe6493eedc"
+    },
+    {
+      "review_id": "EXP-05390",
+      "asset_id": "asset-8adeb9cd76e15dd79db6",
+      "source_sha256": "5357fa6027523a1fefa47f881b00e4b2dbd9f9bbb1faf9381d1d2a81166bba61"
+    },
+    {
+      "review_id": "EXP-05396",
+      "asset_id": "asset-f822daadb5ea62af36ce",
+      "source_sha256": "5581c2ba2e01249ae8fc7e973671520a15f05cabab900d2638c547793ee18718"
+    },
+    {
+      "review_id": "EXP-05399",
+      "asset_id": "asset-ba5f0514d6884b2461b9",
+      "source_sha256": "55d2c8754436104d0a0661825a5eb8e4b26540ab24ee58578d606151ec75e013"
+    },
+    {
+      "review_id": "EXP-05406",
+      "asset_id": "asset-2727f9b1865238aba5c5",
+      "source_sha256": "57486f5a763cb16e403d4d1ba739445fc12f16d60bf6bf020111bf4e545abb88"
+    }
+  ],
+  "effect": "Source training-use permission confirmed for these photos; preserve existing attribution and license records",
+  "source_review_flag_resolved": "source_license_use_review",
+  "training_started": false
+}

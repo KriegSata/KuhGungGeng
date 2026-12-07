@@ -1,0 +1,11 @@
+{
+  "event_id": "expanded-box-feedback-02",
+  "date": "2026-12-07",
+  "raw_user_reply": "number 64 was also wrong i forgot to mention",
+  "packet_number": 64,
+  "source_annotations_sha256": "31a2a1fec734e3aa3a706881af5f648cdef7452ce0c28ed135cf974c909a59c3",
+  "source_pdf_sha256": "3dca84b66e28f589c36dcc714f7f97ead0bf18f1b975b69fe7ee6b22636ff1cd",
+  "interpretation": "User flags #64 too. Already included among the 23 proposed image corrections; no additional label or box approval inferred. Current v2 draft encloses crab in hand; original source had no box.",
+  "species_approval": false,
+  "box_approval": false
+}

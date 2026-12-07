@@ -1,0 +1,84 @@
+{
+  "schema_version": "shellfie.folder-audit.v1",
+  "source_root": "C:\\Users\\User\\Documents\\new crab picture",
+  "inventory_sha256": "c1ef68d326573abffb13a6cb886c0e6a969cc3b6b08d7d7ec6ad726cf7c6818e",
+  "images": 8096,
+  "valid_images": 8096,
+  "unique_file_hashes": 8076,
+  "unique_decoded_images": 7614,
+  "duplicate_group_counts": {
+    "exact_duplicate_groups": 20,
+    "canonical_duplicate_groups": 478,
+    "near_duplicate_candidate_groups": 523
+  },
+  "provisional_species_counts": {
+    "ocypode-ceratophthalma": 999,
+    "cardisoma-carnifex": 1000,
+    "portunus-sanguinolentus": 742,
+    "portunus-pelagicus": 1096,
+    "charybdis-feriata": 1096,
+    "scylla-serrata": 1076,
+    "hemigrapsus-sanguineus": 1000,
+    "ranina-ranina": 1087
+  },
+  "issue_counts": {},
+  "cross_species_duplicate_groups": {
+    "exact_duplicate_groups": [],
+    "canonical_duplicate_groups": [],
+    "near_duplicate_candidate_groups": []
+  },
+  "reference_matched_images": {
+    "sha256": 1725,
+    "canonical_rgb_sha256": 1906
+  },
+  "near_reference_candidate_images": 2037,
+  "reference_manifests": [
+    {
+      "path": "docs/qa/eight-species-v1/inventory.jsonl",
+      "rows": 1907,
+      "sha256": "f760988084e261a0cc8b2e535fb2965607bff8d897fcea49083e0e2261171b97"
+    },
+    {
+      "path": "data/curation/new-photos-frozen-v1/frozen.jsonl",
+      "rows": 59,
+      "sha256": "52b3cdd52704e06eee636b1c10c4d48014c9ead8bfa972d25b1ac00db2e078c2"
+    },
+    {
+      "path": "docs/qa/manifests/heldout.jsonl",
+      "rows": 75,
+      "sha256": "97a188bd6fc1abb0bfd0de6ae147ccc9e7c62f71476c27561ebf100cb5baa25b"
+    },
+    {
+      "path": "docs/qa/manifests/fish-heldout.jsonl",
+      "rows": 19,
+      "sha256": "0e025640cfa0f5fa4f9b9cafa5dd35b56528ec754878c16df5a98447fab9a21f"
+    },
+    {
+      "path": "docs/qa/manifests/qa100.jsonl",
+      "rows": 100,
+      "sha256": "2f1801d5c75c1f80019e9766e19a536c9d65087bb5daa93918dc1721b616e295"
+    },
+    {
+      "path": "docs/qa/manifests/verifier-train-sources.jsonl",
+      "rows": 351,
+      "sha256": "6211d01b769f4cdc9e1c28d736fb886784aca592f96539778414396154ebce78"
+    },
+    {
+      "path": "docs/qa/manifests/verifier-validation-sources.jsonl",
+      "rows": 103,
+      "sha256": "c6500c0b22b857a94d553347a6f9576122931c8246900345f7b39768c1f86088"
+    }
+  ],
+  "splits_assigned": false,
+  "training_ready": false,
+  "approved_for_release": false,
+  "limitations": [
+    "Folder and filename labels are hints, not reviewed species identities",
+    "Near matches require review; no split assignment is inferred from them",
+    "Exact/canonical matches to frozen data must preserve its connected split",
+    "No source/creator/capture groups, rights or original splits inferred",
+    "Old model training exposure is unknown without its original split manifest"
+  ],
+  "folder_map_sha256": "d81e5749bde1af8085d411064d5f0122a06076ab88862413d48b3ea0ea2a8083",
+  "audit_manifest_sha256": "f15106b2505b5e7bcc64b66638b833087214721db102aab7c151ec7b0c563089"
+}

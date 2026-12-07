@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "focused_tests_passed": 22,
+  "images": 5341,
+  "objects": 5747,
+  "source_checksums_verified": 5341,
+  "exported_images": 5057,
+  "exported_crops": 5436,
+  "dataset_inputs_and_frozen_hashes_match": true,
+  "source_provenance_groups_do_not_cross_splits": true,
+  "held_excluded_and_deferred_not_admitted": true,
+  "no_negative_labels_inferred": true,
+  "original_59_session_and_train_assignment_preserved": true,
+  "original_frozen_manifest_unchanged": true,
+  "human_review_csv_and_annotations_unchanged": true,
+  "active_classifier_and_experiment_hashes_preserved": true,
+  "training_lock_unchanged": true,
+  "calibration_and_test_pixels_not_exported_or_evaluated": true,
+  "partial_baseline_recomputed_from_vectors": true,
+  "training_started": false,
+  "disk_free_bytes": 15530422272
+}

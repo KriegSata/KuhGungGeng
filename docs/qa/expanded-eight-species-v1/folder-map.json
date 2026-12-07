@@ -1,0 +1,34 @@
+{
+  "1k Horn-Eyed Ghost Crab (Ocypode ceratophthalma)": {
+    "species_id": "ocypode-ceratophthalma",
+    "expected_filename_prefix": "Ocypode_ceratophthalma"
+  },
+  "1k Mangrove Land Crab (Cardisoma carnifex)": {
+    "species_id": "cardisoma-carnifex",
+    "expected_filename_prefix": "Cardisoma_carnifex"
+  },
+  "1k Three-Spot Swimming Crab (Portunus sanguinolentus)": {
+    "species_id": "portunus-sanguinolentus",
+    "expected_filename_prefix": "Portunus_sanguinolentus"
+  },
+  "Blue Swimming Crab (Portunus pelagicus)": {
+    "species_id": "portunus-pelagicus",
+    "expected_filename_prefix": "Portunus_pelagicus"
+  },
+  "Crucifix Crab (Charybdis feriata": {
+    "species_id": "charybdis-feriata",
+    "expected_filename_prefix": "Charybdis_feriata"
+  },
+  "Giant Mud Crab (Scylla serrata)": {
+    "species_id": "scylla-serrata",
+    "expected_filename_prefix": "Scylla_serrata"
+  },
+  "Red Frog Crab _ Spanner Crab (Ranina ranina)": {
+    "species_id": "ranina-ranina",
+    "expected_filename_prefix": "Ranina_ranina"
+  },
+  ".": {
+    "species_id": "hemigrapsus-sanguineus",
+    "expected_filename_prefix": "Hemigrapsus_sanguineus"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "unique_images": 59,
+  "species_labels_received": 59,
+  "species_counts": {
+    "portunus-sanguinolentus": 39,
+    "portunus-pelagicus": 20
+  },
+  "missing_box_photos": [
+    18,
+    19,
+    29,
+    34,
+    39,
+    49
+  ],
+  "duplicate_boxes_same_crab": {
+    "photo": 5,
+    "boxes": [
+      "A",
+      "B"
+    ]
+  },
+  "box_extents_reviewed": 59,
+  "observation_groups_confirmed": 1,
+  "training_ready": false,
+  "pending": [
+    "Audit/freeze reviewed single-session collection",
+    "Obtain independent sessions/negatives/unknown species and annotated videos for evaluation"
+  ],
+  "capture_sessions_confirmed": 1,
+  "independent_session_groups": 1,
+  "individual_crab_identities_confirmed": false,
+  "same_split_required": true,
+  "limitations": [
+    "All 59 unique images share one confirmed session; they cannot provide independent train/validation/test groups alone.",
+    "User did not confirm the number or identities of individual crabs."
+  ],
+  "provenance": {
+    "creator": "user_in_chat",
+    "license": "permission-on-file",
+    "training_rights": true,
+    "redistribution_rights": null,
+    "evidence_event_id": "provenance-training-permission-01"
+  },
+  "proposed_box_revision": "box-revisions-v1",
+  "proposed_boxes": 59,
+  "proposed_missing_boxes_added": 6,
+  "proposed_duplicate_box_replacements": 1,
+  "human_box_reviews": 59,
+  "photo_review_complete": true,
+  "approved_box_revision": "box-revisions-v1/approved-v1"
+}

@@ -3,13 +3,42 @@ import type {RefObject} from 'react';
 import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
-type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null};
+type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null;
+  decision?: 'identified' | 'checking' | 'unsure'};
 type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
 type LiveResult = {subjects: Subject[]; reason: string | null};
+type LiveV2Result = LiveResult & {schema_version: 'shellfie.live.v2'; sequence: number; stream_generation: string};
 type FrameDetail = {high: boolean; misses: number};
 
 export const requiredAgreement = 3;
+const useV2 = import.meta.env.VITE_LIVE_PIPELINE_V2 === 'true';
 const normalDetail: FrameDetail = {high: false, misses: 0};
+
+export function parseLiveV2(value: unknown, sequence: number): LiveV2Result {
+  const result = value as Partial<LiveV2Result> | null;
+  if (!result || result.schema_version !== 'shellfie.live.v2' || result.sequence !== sequence
+    || typeof result.stream_generation !== 'string' || !result.stream_generation
+    || !Array.isArray(result.subjects) || result.subjects.length > 50) throw new Error('Invalid live response');
+  const ids = new Set<number>();
+  for (const subject of result.subjects) {
+    if (!subject || !Number.isSafeInteger(subject.track_id) || subject.track_id! < 1 || ids.has(subject.track_id!)
+      || !Array.isArray(subject.bounds) || subject.bounds.length !== 4
+      || !subject.bounds.every(edge => Number.isFinite(edge) && edge >= 0 && edge <= 1)
+      || subject.bounds[0] >= subject.bounds[2] || subject.bounds[1] >= subject.bounds[3]
+      || !['identified', 'checking', 'unsure'].includes(subject.decision ?? '')
+      || (subject.decision === 'identified'
+        ? typeof subject.species_id !== 'string' || !subject.species_id || typeof subject.name !== 'string' || !subject.name
+        : subject.species_id !== null || subject.name !== null)) throw new Error('Invalid live subject');
+    ids.add(subject.track_id!);
+  }
+  return result as LiveV2Result;
+}
+
+export function acceptLiveGeneration(history: Map<number, {track: Track; seen: number}>,
+  previous: string | undefined, current: string) {
+  if (previous !== current) history.clear();
+  return current;
+}
 
 export function nextFrameDetail(current: FrameDetail, result: LiveResult, canUseMoreDetail: boolean): FrameDetail {
   if (!canUseMoreDetail) return normalDetail;
@@ -34,7 +63,9 @@ export function updateTracks(previous: Track[], subjects: Subject[], nextId: () 
         ? subject.bounds.map((edge, i) => edge * .75 + prior.displayBounds[i] * .25) as Bounds
         : subject.bounds;
       return {...subject, id: subject.track_id!, displayBounds,
-        agreement: !subject.species_id ? 0 : prior?.species_id === subject.species_id ? prior.agreement + 1 : 1};
+        agreement: subject.decision !== undefined
+          ? subject.decision === 'identified' ? requiredAgreement : 0
+          : !subject.species_id ? 0 : prior?.species_id === subject.species_id ? prior.agreement + 1 : 1};
     });
   }
   const matches = subjects.flatMap((subject, index) => previous.map((track, prior) => ({
@@ -143,13 +174,14 @@ export async function captureFrame(video: HTMLVideoElement, maxSize: number, qua
 
 async function identifyFrame(body: FormData, signal: AbortSignal) {
   const init = {method: 'POST', body, signal};
+  const route = useV2 ? '/live-identification-v2' : '/live-identification';
   try {
-    return await api<LiveResult>('/live-identification', init);
+    return await api<LiveResult>(route, init);
   } catch (error) {
     if (!(error instanceof ApiError) || (error.status !== 401
       && !(error.status === 403 && error.message === 'CSRF check failed'))) throw error;
     await startSession(true);
-    return api<LiveResult>('/live-identification', init);
+    return api<LiveResult>(route, init);
   }
 }
 
@@ -177,6 +209,8 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
     const history = new Map<number, {track: Track; seen: number}>();
     let identity = 0;
     let streamId = crypto.randomUUID();
+    let sequence = 0;
+    let generation: string | undefined;
     let timer: number;
     let expires: number;
     let request: AbortController | undefined;
@@ -185,6 +219,8 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
     function clearTracks() {
       history.clear();
       streamId = crypto.randomUUID();
+      sequence = 0;
+      generation = undefined;
       latest = [];
       detail = normalDetail;
       setTracks([]);
@@ -219,8 +255,16 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         const body = new FormData();
         body.append('file', frame, 'live-frame.jpg');
         body.append('stream_id', streamId);
-        const result = await identifyFrame(body, controller.signal);
+        const sentSequence = sequence++;
+        if (useV2) {
+          body.append('schema_version', 'shellfie.live.v2');
+          body.append('sequence', String(sentSequence));
+          body.append('capture_ms', String(performance.now()));
+        }
+        const response = await identifyFrame(body, controller.signal);
+        const result = useV2 ? parseLiveV2(response, sentSequence) : response;
         if (stopped || document.hidden) return;
+        if (useV2) generation = acceptLiveGeneration(history, generation, (result as LiveV2Result).stream_generation);
         detail = nextFrameDetail(detail, result, Math.max(video.videoWidth, video.videoHeight) > 960);
         latest = updateTrackHistory(history, result.subjects, performance.now(), () => ++identity);
         setTracks(latest);
@@ -228,6 +272,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         const touchesEdge = latest.some(({bounds: [left, top, right, bottom]}) =>
           left <= .02 || top <= .02 || right >= .98 || bottom >= .98);
         setMessage(names.length ? names.join(', ')
+          : latest.some(track => track.decision === 'unsure') ? 'Unsure. Keep the whole crab in view for another check.'
           : touchesEdge ? 'Move back to fit the whole crab in view.'
           : latest.length ? 'Crab detected. Hold steady while checking the species.'
           : result.reason === 'poor_image_quality' ? 'Hold steady, move closer, and aim for even light.'

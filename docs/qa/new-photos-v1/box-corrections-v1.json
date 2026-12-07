@@ -1,0 +1,1306 @@
+{
+  "schema_version": "shellfie.box-corrections.v1",
+  "coordinate_system": "normalized xyxy in EXIF-transposed prepared image",
+  "method": "Visual full-visible-crab extent drafts from original contact sheets; no hidden anatomy inferred",
+  "training_ready": false,
+  "corrections": [
+    {
+      "number": 1,
+      "asset_id": "asset-48716e8b9b9cb8d7af5d",
+      "prepared_sha256": "175ebeba0ed0af62c1335773946923100a26f2cc372c51a6ce6a14ac6c6d8128",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.1433121,
+        0.0861244,
+        1,
+        0.72966507
+      ],
+      "source_contact_sheet": "batch-01.jpg",
+      "source_sheet_sha256": "e2634f1d26dd13f8ef3e4c94624b94c857e27f4a4a48ca89a61149be9d3205fa",
+      "sheet_bbox_xyxy": [
+        188,
+        141,
+        457,
+        410
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 2,
+      "asset_id": "asset-e30a34c448902808a97b",
+      "prepared_sha256": "3575220d201099fa026f7fbe35460f3a7167f86c98bb3c020968a56c76683823",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.1956912,
+        0.01435407,
+        0.74506284,
+        0.94497608
+      ],
+      "source_contact_sheet": "batch-01.jpg",
+      "source_sheet_sha256": "e2634f1d26dd13f8ef3e4c94624b94c857e27f4a4a48ca89a61149be9d3205fa",
+      "sheet_bbox_xyxy": [
+        730,
+        111,
+        1036,
+        500
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 3,
+      "asset_id": "asset-655fba23462ced641bbb",
+      "prepared_sha256": "fb943c1f5929d82ee20d8189d4d93e1cac26375bcbf0a500d90e42656be1b58e",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.1561939,
+        0.02392344,
+        0.84201077,
+        0.92583732
+      ],
+      "source_contact_sheet": "batch-01.jpg",
+      "source_sheet_sha256": "e2634f1d26dd13f8ef3e4c94624b94c857e27f4a4a48ca89a61149be9d3205fa",
+      "sheet_bbox_xyxy": [
+        108,
+        605,
+        490,
+        982
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 4,
+      "asset_id": "asset-1414a8032c5cf754369d",
+      "prepared_sha256": "be30b12240b2fb93b466df2d207391f0185655b68d7cc9f462e2d6cb82b56d98",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.00318471,
+        0.09330144,
+        0.88216561,
+        1
+      ],
+      "source_contact_sheet": "batch-01.jpg",
+      "source_sheet_sha256": "e2634f1d26dd13f8ef3e4c94624b94c857e27f4a4a48ca89a61149be9d3205fa",
+      "sheet_bbox_xyxy": [
+        744,
+        634,
+        1020,
+        1013
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 5,
+      "asset_id": "asset-6343c6b924ed7ef163a7",
+      "prepared_sha256": "28a41adf04a8380ef43c0cef8243bb5aa091b853d6e021934d71feb7a9c12e2c",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.21005386,
+        0.20813397,
+        0.88509874,
+        0.94976077
+      ],
+      "source_contact_sheet": "batch-01.jpg",
+      "source_sheet_sha256": "e2634f1d26dd13f8ef3e4c94624b94c857e27f4a4a48ca89a61149be9d3205fa",
+      "sheet_bbox_xyxy": [
+        138,
+        1172,
+        514,
+        1482
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 6,
+      "asset_id": "asset-79aaf7a3014606346281",
+      "prepared_sha256": "1af2935ce60045eed3f1ca9cf399a382c99a2938252ed2ed0300d30c5edd53bd",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.29263914,
+        0.06698565,
+        0.94614004,
+        1
+      ],
+      "source_contact_sheet": "batch-01.jpg",
+      "source_sheet_sha256": "e2634f1d26dd13f8ef3e4c94624b94c857e27f4a4a48ca89a61149be9d3205fa",
+      "sheet_bbox_xyxy": [
+        784,
+        1113,
+        1148,
+        1503
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 7,
+      "asset_id": "asset-a0a89f7ae17a57f1db14",
+      "prepared_sha256": "a0b98e67ca223c63524dbf5d9a000ca4c4a1945aa8ebc47c7fcdfa8a190ab7b6",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.27648115,
+        0.05980861,
+        0.80969479,
+        1
+      ],
+      "source_contact_sheet": "batch-02.jpg",
+      "source_sheet_sha256": "fd964261ac7c8502b773d74346e59bc33e3f3c3f99df043f3d67c93893942720",
+      "sheet_bbox_xyxy": [
+        175,
+        130,
+        472,
+        523
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 8,
+      "asset_id": "asset-78decebdae4aedec7b05",
+      "prepared_sha256": "8e82dcff971bc1acc20f69a903bd77c5ddc5237d56845e4f69ebcd576afe9fba",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.01273885,
+        0.12679426,
+        0.90127389,
+        0.82296651
+      ],
+      "source_contact_sheet": "batch-02.jpg",
+      "source_sheet_sha256": "fd964261ac7c8502b773d74346e59bc33e3f3c3f99df043f3d67c93893942720",
+      "sheet_bbox_xyxy": [
+        747,
+        158,
+        1026,
+        449
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 9,
+      "asset_id": "asset-d6889f4d7e49deb09beb",
+      "prepared_sha256": "356192a691a864023210eed3cad20cd11cc195eea8997c94296893bafe2de1b8",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.13375796,
+        0.16267943,
+        0.85350318,
+        0.83971292
+      ],
+      "source_contact_sheet": "batch-02.jpg",
+      "source_sheet_sha256": "fd964261ac7c8502b773d74346e59bc33e3f3c3f99df043f3d67c93893942720",
+      "sheet_bbox_xyxy": [
+        185,
+        663,
+        411,
+        946
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 10,
+      "asset_id": "asset-7406d95344e24b55dfd7",
+      "prepared_sha256": "7491d0a3f3957a56c2801b65c4ec80c3eb6615f8cf16747c1cdab72752a2754b",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0,
+        0.32296651,
+        0.92038217,
+        0.8492823
+      ],
+      "source_contact_sheet": "batch-02.jpg",
+      "source_sheet_sha256": "fd964261ac7c8502b773d74346e59bc33e3f3c3f99df043f3d67c93893942720",
+      "sheet_bbox_xyxy": [
+        743,
+        730,
+        1032,
+        950
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 11,
+      "asset_id": "asset-825ba524926f7941e494",
+      "prepared_sha256": "1b58065767433400db1b7b8810264861af39cc618934fc413ab025a980f0ce79",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.03411131,
+        0.06937799,
+        0.92100539,
+        0.83014354
+      ],
+      "source_contact_sheet": "batch-02.jpg",
+      "source_sheet_sha256": "fd964261ac7c8502b773d74346e59bc33e3f3c3f99df043f3d67c93893942720",
+      "sheet_bbox_xyxy": [
+        40,
+        1114,
+        534,
+        1432
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 12,
+      "asset_id": "asset-097787147fd743c032ca",
+      "prepared_sha256": "b5a9d5ea83b469c8635665b994775017840c8a9842b8ea64e548b523cd0f057b",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.13464991,
+        0.19138756,
+        0.91741472,
+        0.91626794
+      ],
+      "source_contact_sheet": "batch-02.jpg",
+      "source_sheet_sha256": "fd964261ac7c8502b773d74346e59bc33e3f3c3f99df043f3d67c93893942720",
+      "sheet_bbox_xyxy": [
+        696,
+        1165,
+        1132,
+        1468
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 13,
+      "asset_id": "asset-d3ce44ad2f65fb030fe7",
+      "prepared_sha256": "85424e1a3479b51ab5f5b0734ab6bb60273c7ed6224a9ab08155549713bd31cc",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.0448833,
+        0.16746411,
+        0.9048474,
+        0.83492823
+      ],
+      "source_contact_sheet": "batch-03.jpg",
+      "source_sheet_sha256": "3eb231f66f44ebd57a4abeb022de693532f34cb1e659f31c857c69713c34119b",
+      "sheet_bbox_xyxy": [
+        46,
+        175,
+        525,
+        454
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 14,
+      "asset_id": "asset-5ccec977872519b58deb",
+      "prepared_sha256": "980fbaeb9e97f87ef66c462ee00063673a651431b33ec1fedcc268ea4347bc47",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.09874327,
+        0.15311005,
+        0.83842011,
+        0.98803828
+      ],
+      "source_contact_sheet": "batch-03.jpg",
+      "source_sheet_sha256": "3eb231f66f44ebd57a4abeb022de693532f34cb1e659f31c857c69713c34119b",
+      "sheet_bbox_xyxy": [
+        676,
+        169,
+        1088,
+        518
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 15,
+      "asset_id": "asset-aa83f27f190a8c2b0c1d",
+      "prepared_sha256": "4d3f24e851fedcc7228992ac61741e678e47b39ac3291f179d2a74f1fe555176",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.28007181,
+        0.09569378,
+        0.87791741,
+        0.98564593
+      ],
+      "source_contact_sheet": "batch-03.jpg",
+      "source_sheet_sha256": "3eb231f66f44ebd57a4abeb022de693532f34cb1e659f31c857c69713c34119b",
+      "sheet_bbox_xyxy": [
+        177,
+        635,
+        510,
+        1007
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 16,
+      "asset_id": "asset-341dbc8162673fd65b30",
+      "prepared_sha256": "61c894e9410d6796505fb51ebfdcb6901967c59a5f45260e7029a1fbed0b8fab",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.18789809,
+        0.17464115,
+        0.9044586,
+        0.85406699
+      ],
+      "source_contact_sheet": "batch-03.jpg",
+      "source_sheet_sha256": "3eb231f66f44ebd57a4abeb022de693532f34cb1e659f31c857c69713c34119b",
+      "sheet_bbox_xyxy": [
+        802,
+        668,
+        1027,
+        952
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 17,
+      "asset_id": "asset-67a58ddf81c3d89cb9be",
+      "prepared_sha256": "d347597c4d7d1157c0b433106192305921349820d2dbff536bef2bd2cc8f62cf",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.07001795,
+        0.18660287,
+        0.85816876,
+        0.88038278
+      ],
+      "source_contact_sheet": "batch-03.jpg",
+      "source_sheet_sha256": "3eb231f66f44ebd57a4abeb022de693532f34cb1e659f31c857c69713c34119b",
+      "sheet_bbox_xyxy": [
+        60,
+        1163,
+        499,
+        1453
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 18,
+      "asset_id": "asset-d6de5cdf38c4336f3cc5",
+      "prepared_sha256": "4e04e0f69cd72e1366520206480344af07cbb4ea8c9626bd84d3ba7235a2a418",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.13644524,
+        0,
+        0.93895871,
+        1
+      ],
+      "source_contact_sheet": "batch-03.jpg",
+      "source_sheet_sha256": "3eb231f66f44ebd57a4abeb022de693532f34cb1e659f31c857c69713c34119b",
+      "sheet_bbox_xyxy": [
+        697,
+        1085,
+        1144,
+        1503
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 19,
+      "asset_id": "asset-f438b012b32b1b7b757f",
+      "prepared_sha256": "5c13eb746563d0aded90b79fe7fca58efe5ed50260f07b6541c7971d47f1a5ad",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.08280255,
+        0.16985646,
+        1,
+        0.74880383
+      ],
+      "source_contact_sheet": "batch-04.jpg",
+      "source_sheet_sha256": "737791729c44cee217b3a6cfb5c93908e8cf5b208aa1abe3b817f3e962d28f5e",
+      "sheet_bbox_xyxy": [
+        169,
+        176,
+        457,
+        418
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 20,
+      "asset_id": "asset-435ae20dc0db1bb0ddf7",
+      "prepared_sha256": "c19dc40d32f70f9c160edaaa0debde9f0b8d839c9dd295e3fbba0ec5418b66a5",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.14901257,
+        0.1507177,
+        0.85637343,
+        0.94497608
+      ],
+      "source_contact_sheet": "batch-04.jpg",
+      "source_sheet_sha256": "737791729c44cee217b3a6cfb5c93908e8cf5b208aa1abe3b817f3e962d28f5e",
+      "sheet_bbox_xyxy": [
+        704,
+        168,
+        1098,
+        500
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 21,
+      "asset_id": "asset-dd0c8a53ff8603d1dfa3",
+      "prepared_sha256": "40ab29729b85b066ee0015d4a640ed7873cce1780e6557859c2e38e8c0672426",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0,
+        0.22009569,
+        0.91082803,
+        0.72727273
+      ],
+      "source_contact_sheet": "batch-04.jpg",
+      "source_sheet_sha256": "737791729c44cee217b3a6cfb5c93908e8cf5b208aa1abe3b817f3e962d28f5e",
+      "sheet_bbox_xyxy": [
+        143,
+        687,
+        429,
+        899
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 22,
+      "asset_id": "asset-e1cc473239de5002637e",
+      "prepared_sha256": "95ef9bb9b1fbdf6bd1fb2a40add122f5cd4e53d71644f55b51cd2cbe01cf89af",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.02513465,
+        0.19138756,
+        1,
+        0.84688995
+      ],
+      "source_contact_sheet": "batch-04.jpg",
+      "source_sheet_sha256": "737791729c44cee217b3a6cfb5c93908e8cf5b208aa1abe3b817f3e962d28f5e",
+      "sheet_bbox_xyxy": [
+        635,
+        675,
+        1178,
+        949
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 23,
+      "asset_id": "asset-4f86653d598979b63c53",
+      "prepared_sha256": "5ba88b81000c8ae9961c7757fbb014facfc6f798321d57701fe20071ec6444d3",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.03821656,
+        0.20334928,
+        0.96815287,
+        0.85645933
+      ],
+      "source_contact_sheet": "batch-04.jpg",
+      "source_sheet_sha256": "737791729c44cee217b3a6cfb5c93908e8cf5b208aa1abe3b817f3e962d28f5e",
+      "sheet_bbox_xyxy": [
+        155,
+        1170,
+        447,
+        1443
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 24,
+      "asset_id": "asset-7ed01bedfe261ab0fa8f",
+      "prepared_sha256": "eacaccd6f4bb416db4bbf6fda1156b5d19c7ea203ea8a43a29f8cdaa5a8a45fb",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.1005386,
+        0.09808612,
+        0.85996409,
+        0.89952153
+      ],
+      "source_contact_sheet": "batch-04.jpg",
+      "source_sheet_sha256": "737791729c44cee217b3a6cfb5c93908e8cf5b208aa1abe3b817f3e962d28f5e",
+      "sheet_bbox_xyxy": [
+        677,
+        1126,
+        1100,
+        1461
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 25,
+      "asset_id": "asset-bf90963f1a9f8d9f8c26",
+      "prepared_sha256": "4b888fd6237453abc352523753cdbbceb1796a5eac9832109ab8a049bf07c6db",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.01615799,
+        0.30143541,
+        0.83482944,
+        1
+      ],
+      "source_contact_sheet": "batch-05.jpg",
+      "source_sheet_sha256": "615cd3fc5e8692f1972373c34b0267b3702cf0efb7741689ea9ff94b2dc7bd3a",
+      "sheet_bbox_xyxy": [
+        30,
+        231,
+        486,
+        523
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 26,
+      "asset_id": "asset-65206cf4e491ddfa417c",
+      "prepared_sha256": "7a48bcf14c21714a7eb1b2ad96dfe22099601ba2957fb9475f25390b61f18fe4",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.22621185,
+        0.215311,
+        0.88509874,
+        0.88277512
+      ],
+      "source_contact_sheet": "batch-05.jpg",
+      "source_sheet_sha256": "615cd3fc5e8692f1972373c34b0267b3702cf0efb7741689ea9ff94b2dc7bd3a",
+      "sheet_bbox_xyxy": [
+        747,
+        195,
+        1114,
+        474
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 27,
+      "asset_id": "asset-666c6099a4dfa938ea2f",
+      "prepared_sha256": "4c697162648f6c01b6fd32f26629343530344d9cd3173abb20d8bb11638978b6",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.15260323,
+        0,
+        0.97127469,
+        0.94019139
+      ],
+      "source_contact_sheet": "batch-05.jpg",
+      "source_sheet_sha256": "615cd3fc5e8692f1972373c34b0267b3702cf0efb7741689ea9ff94b2dc7bd3a",
+      "sheet_bbox_xyxy": [
+        106,
+        595,
+        562,
+        988
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 28,
+      "asset_id": "asset-baefe3c55093e635dcb3",
+      "prepared_sha256": "482e261b06d2ffda4232ecc6d0200265612148a6d0e825d5cc7adf1e685e2f28",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.09694794,
+        0.17703349,
+        0.85816876,
+        0.85885167
+      ],
+      "source_contact_sheet": "batch-05.jpg",
+      "source_sheet_sha256": "615cd3fc5e8692f1972373c34b0267b3702cf0efb7741689ea9ff94b2dc7bd3a",
+      "sheet_bbox_xyxy": [
+        675,
+        669,
+        1099,
+        954
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 29,
+      "asset_id": "asset-2e3a754b8495647b844e",
+      "prepared_sha256": "86a48e21733644366ccbbb5a275c8ad56c925268e0b8891d595c87b0b021d079",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.03590664,
+        0.15789474,
+        0.94254937,
+        1
+      ],
+      "source_contact_sheet": "batch-05.jpg",
+      "source_sheet_sha256": "615cd3fc5e8692f1972373c34b0267b3702cf0efb7741689ea9ff94b2dc7bd3a",
+      "sheet_bbox_xyxy": [
+        41,
+        1151,
+        546,
+        1503
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 30,
+      "asset_id": "asset-fb54ae8927cbd3b9a25c",
+      "prepared_sha256": "bea9668abd88786a1b04b5516b85b2625f7cea1f66f0a53d2049f1f280874254",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.0951526,
+        0.20334928,
+        1,
+        0.89473684
+      ],
+      "source_contact_sheet": "batch-05.jpg",
+      "source_sheet_sha256": "615cd3fc5e8692f1972373c34b0267b3702cf0efb7741689ea9ff94b2dc7bd3a",
+      "sheet_bbox_xyxy": [
+        674,
+        1170,
+        1178,
+        1459
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 31,
+      "asset_id": "asset-9282e6412a266185dbb9",
+      "prepared_sha256": "e542bea414e064363fe7017f3569fd7374b56e1cbd2e6d822d8f67d4359c4ebf",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0,
+        0.05980861,
+        0.98089172,
+        0.88516746
+      ],
+      "source_contact_sheet": "batch-06.jpg",
+      "source_sheet_sha256": "c84bc25a30b3e2793f13370951baa312c05d647efec15b31693a94921cda5cbb",
+      "sheet_bbox_xyxy": [
+        143,
+        130,
+        451,
+        475
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 32,
+      "asset_id": "asset-3a0b3b5ad9d98a89f466",
+      "prepared_sha256": "6f2504f9a20565aa58a65f4a965751c0efd63a08af318d5881eb0f207e944c43",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.03503185,
+        0.14354067,
+        0.92993631,
+        0.92344498
+      ],
+      "source_contact_sheet": "batch-06.jpg",
+      "source_sheet_sha256": "c84bc25a30b3e2793f13370951baa312c05d647efec15b31693a94921cda5cbb",
+      "sheet_bbox_xyxy": [
+        754,
+        165,
+        1035,
+        491
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 33,
+      "asset_id": "asset-8c9310fefb65b24af142",
+      "prepared_sha256": "dff920c9dc437191523419c931a7e6e91cc1678571a4cd8a58e2efe82fa89fcc",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.13375796,
+        0.1076555,
+        0.82802548,
+        0.81578947
+      ],
+      "source_contact_sheet": "batch-06.jpg",
+      "source_sheet_sha256": "c84bc25a30b3e2793f13370951baa312c05d647efec15b31693a94921cda5cbb",
+      "sheet_bbox_xyxy": [
+        185,
+        640,
+        403,
+        936
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 34,
+      "asset_id": "asset-00b12bea1de54df68fe9",
+      "prepared_sha256": "d9bbe82281469ef954b723bf7ceb05802b22bc427b029e25a95a756b9be26425",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.24416517,
+        0,
+        0.89766607,
+        0.93062201
+      ],
+      "source_contact_sheet": "batch-06.jpg",
+      "source_sheet_sha256": "c84bc25a30b3e2793f13370951baa312c05d647efec15b31693a94921cda5cbb",
+      "sheet_bbox_xyxy": [
+        757,
+        595,
+        1121,
+        984
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 35,
+      "asset_id": "asset-4e068aaa1a9a0318842f",
+      "prepared_sha256": "82f01c39cb67fae66afb2c9836cd715be2d824b8a2fd6478b2b977533992279c",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.13644524,
+        0.11244019,
+        0.77917415,
+        1
+      ],
+      "source_contact_sheet": "batch-06.jpg",
+      "source_sheet_sha256": "c84bc25a30b3e2793f13370951baa312c05d647efec15b31693a94921cda5cbb",
+      "sheet_bbox_xyxy": [
+        97,
+        1132,
+        455,
+        1503
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 36,
+      "asset_id": "asset-2dde1da320939705da91",
+      "prepared_sha256": "38a6086d253ead28cb01bd6b66d3cdc646539d7b0f502c51dbe5afce08e629d6",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.21005386,
+        0.13875598,
+        0.92639138,
+        0.87559809
+      ],
+      "source_contact_sheet": "batch-06.jpg",
+      "source_sheet_sha256": "c84bc25a30b3e2793f13370951baa312c05d647efec15b31693a94921cda5cbb",
+      "sheet_bbox_xyxy": [
+        738,
+        1143,
+        1137,
+        1451
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 37,
+      "asset_id": "asset-d3250704f14079b502ec",
+      "prepared_sha256": "d61f00c7c9f5c804b891f68aab488470668e0594bc4e2abcd40061baaacc6cda",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.01436266,
+        0.30143541,
+        0.88330341,
+        1
+      ],
+      "source_contact_sheet": "batch-07.jpg",
+      "source_sheet_sha256": "0125549df34faf549745a5caa73fd1cdacef5524a8fd1bbe4152f3b09627f736",
+      "sheet_bbox_xyxy": [
+        29,
+        231,
+        513,
+        523
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 38,
+      "asset_id": "asset-9d042b2661a36c2f7d47",
+      "prepared_sha256": "bbbdd633d168f0dd23e676b143cc5a881fbca935b3822bf283818cd9c1aab409",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.07540395,
+        0.12200957,
+        0.88509874,
+        0.65311005
+      ],
+      "source_contact_sheet": "batch-07.jpg",
+      "source_sheet_sha256": "0125549df34faf549745a5caa73fd1cdacef5524a8fd1bbe4152f3b09627f736",
+      "sheet_bbox_xyxy": [
+        663,
+        156,
+        1114,
+        378
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 39,
+      "asset_id": "asset-ea5255abc9d5c576ea47",
+      "prepared_sha256": "fcdd9a5570050d0a15e8bcf445f34bf158379a466968d582833fc4865180faa4",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.1059246,
+        0.17703349,
+        0.93536804,
+        1
+      ],
+      "source_contact_sheet": "batch-07.jpg",
+      "source_sheet_sha256": "0125549df34faf549745a5caa73fd1cdacef5524a8fd1bbe4152f3b09627f736",
+      "sheet_bbox_xyxy": [
+        80,
+        669,
+        542,
+        1013
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 40,
+      "asset_id": "asset-67c9b8d9da37a2d0e496",
+      "prepared_sha256": "d16c87a08ad697fa831ebba3e57e02f2e17b8bdd40b69c2d934c34ec00199229",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.08976661,
+        0.1507177,
+        0.78096948,
+        0.9784689
+      ],
+      "source_contact_sheet": "batch-07.jpg",
+      "source_sheet_sha256": "0125549df34faf549745a5caa73fd1cdacef5524a8fd1bbe4152f3b09627f736",
+      "sheet_bbox_xyxy": [
+        671,
+        658,
+        1056,
+        1004
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 41,
+      "asset_id": "asset-a993453f5bbea2fbe796",
+      "prepared_sha256": "ebaf9ba0cbd004916e0b712e21a6d0f789634157d2b2a19b00df8333731ab99d",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.23698384,
+        0,
+        0.94075404,
+        0.97129187
+      ],
+      "source_contact_sheet": "batch-07.jpg",
+      "source_sheet_sha256": "0125549df34faf549745a5caa73fd1cdacef5524a8fd1bbe4152f3b09627f736",
+      "sheet_bbox_xyxy": [
+        153,
+        1085,
+        545,
+        1491
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 42,
+      "asset_id": "asset-bed499fef561c85dcad9",
+      "prepared_sha256": "e2999e71c58f7d6b524c6f09d1b997ef2d3fa0dbb02803fafcf3ff2da3ae346a",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.10412926,
+        0.00478469,
+        0.83123878,
+        0.94497608
+      ],
+      "source_contact_sheet": "batch-07.jpg",
+      "source_sheet_sha256": "0125549df34faf549745a5caa73fd1cdacef5524a8fd1bbe4152f3b09627f736",
+      "sheet_bbox_xyxy": [
+        679,
+        1087,
+        1084,
+        1480
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 43,
+      "asset_id": "asset-f38648943de7e3333220",
+      "prepared_sha256": "59fd8c936bcf42589a637041f96ac53bc0fc59567277b22273daaab9b91ad621",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.15260323,
+        0.25837321,
+        0.95152603,
+        0.86842105
+      ],
+      "source_contact_sheet": "batch-08.jpg",
+      "source_sheet_sha256": "a687dce1b0dbde9960c8fc122e913e4c8af5a69a9a2958029dc53f1ebcfab7ee",
+      "sheet_bbox_xyxy": [
+        106,
+        213,
+        551,
+        468
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 44,
+      "asset_id": "asset-d587dadd657d8480ae01",
+      "prepared_sha256": "767396eae3fcfcdba2681e734255272220ffb6dea9640f82ad188cb94e390ad6",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.11669659,
+        0.0645933,
+        1,
+        0.98325359
+      ],
+      "source_contact_sheet": "batch-08.jpg",
+      "source_sheet_sha256": "a687dce1b0dbde9960c8fc122e913e4c8af5a69a9a2958029dc53f1ebcfab7ee",
+      "sheet_bbox_xyxy": [
+        686,
+        132,
+        1178,
+        516
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 45,
+      "asset_id": "asset-d2fc3e79b4e424833be6",
+      "prepared_sha256": "a604c94fb57eee33bf5c3ae4176de7db931ac8e195438b52bc74044d7b6b1811",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.11783439,
+        0.16746411,
+        0.96178344,
+        0.73205742
+      ],
+      "source_contact_sheet": "batch-08.jpg",
+      "source_sheet_sha256": "a687dce1b0dbde9960c8fc122e913e4c8af5a69a9a2958029dc53f1ebcfab7ee",
+      "sheet_bbox_xyxy": [
+        180,
+        665,
+        445,
+        901
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 46,
+      "asset_id": "asset-832f2e7b761c32c2daa2",
+      "prepared_sha256": "07acd98aea601e0e02f19214c4e5ee0aa03eda93c2f46ddda21dcdbb4db3f922",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.16157989,
+        0.4784689,
+        0.80969479,
+        0.65789474
+      ],
+      "source_contact_sheet": "batch-08.jpg",
+      "source_sheet_sha256": "a687dce1b0dbde9960c8fc122e913e4c8af5a69a9a2958029dc53f1ebcfab7ee",
+      "sheet_bbox_xyxy": [
+        711,
+        795,
+        1072,
+        870
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 47,
+      "asset_id": "asset-5de39ba7f24673fd041d",
+      "prepared_sha256": "e1dfb2b952bae36b34d1dec9ceaae93445c2379fba783e089189ca9e1e0336ce",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.0502693,
+        0.07177033,
+        0.8940754,
+        0.8062201
+      ],
+      "source_contact_sheet": "batch-08.jpg",
+      "source_sheet_sha256": "a687dce1b0dbde9960c8fc122e913e4c8af5a69a9a2958029dc53f1ebcfab7ee",
+      "sheet_bbox_xyxy": [
+        49,
+        1115,
+        519,
+        1422
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 48,
+      "asset_id": "asset-0374528513b4bdb2df88",
+      "prepared_sha256": "e6d4378fcf39ae5f9fb6116fb0f199b271752128cbcc7cd3b4605ada90e364f5",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.17055655,
+        0.10526316,
+        0.96229803,
+        1
+      ],
+      "source_contact_sheet": "batch-08.jpg",
+      "source_sheet_sha256": "a687dce1b0dbde9960c8fc122e913e4c8af5a69a9a2958029dc53f1ebcfab7ee",
+      "sheet_bbox_xyxy": [
+        716,
+        1129,
+        1157,
+        1503
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 49,
+      "asset_id": "asset-7070213f30a8b28dabd7",
+      "prepared_sha256": "b05a80c27a650845c11ab8d224d3448e9821e2385f73ad03b28cb618c51264c7",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.09874327,
+        0.04066986,
+        0.94254937,
+        0.90191388
+      ],
+      "source_contact_sheet": "batch-09.jpg",
+      "source_sheet_sha256": "dd3586a50d5d61b7ebd7f50defb32c904968295f495866405ef9474d41d6c613",
+      "sheet_bbox_xyxy": [
+        76,
+        122,
+        546,
+        482
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 50,
+      "asset_id": "asset-caf50b77fda411eabc7d",
+      "prepared_sha256": "ada1cd23f87908c05ffa69bf0a23f910f5d925fdb86c6e25b54ab1f50c50ab9b",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.10951526,
+        0,
+        1,
+        1
+      ],
+      "source_contact_sheet": "batch-09.jpg",
+      "source_sheet_sha256": "dd3586a50d5d61b7ebd7f50defb32c904968295f495866405ef9474d41d6c613",
+      "sheet_bbox_xyxy": [
+        682,
+        105,
+        1178,
+        523
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 51,
+      "asset_id": "asset-13d38842f5650ccf52e3",
+      "prepared_sha256": "665ae488fd449433c6b070e5ed6bcd46694afb9b08acf208e1fadadd0380d883",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.07324841,
+        0.22966507,
+        1,
+        0.715311
+      ],
+      "source_contact_sheet": "batch-09.jpg",
+      "source_sheet_sha256": "dd3586a50d5d61b7ebd7f50defb32c904968295f495866405ef9474d41d6c613",
+      "sheet_bbox_xyxy": [
+        166,
+        691,
+        457,
+        894
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 52,
+      "asset_id": "asset-5ec5717b1040e9dd0635",
+      "prepared_sha256": "0d2ef7983880db5f6cadcf561fdd1b818f500bfa1c88bc09cb1fe0536c07ce10",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.19030521,
+        0.23923445,
+        0.88330341,
+        0.96650718
+      ],
+      "source_contact_sheet": "batch-09.jpg",
+      "source_sheet_sha256": "dd3586a50d5d61b7ebd7f50defb32c904968295f495866405ef9474d41d6c613",
+      "sheet_bbox_xyxy": [
+        727,
+        695,
+        1113,
+        999
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 53,
+      "asset_id": "asset-5c93c77e103533660e5d",
+      "prepared_sha256": "4737cba42c1e3fe92a94e37b46f6e1d2e0418a3c2b7f125b86a9e00a8dd83a10",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.12738854,
+        0.10047847,
+        1,
+        0.93301435
+      ],
+      "source_contact_sheet": "batch-09.jpg",
+      "source_sheet_sha256": "dd3586a50d5d61b7ebd7f50defb32c904968295f495866405ef9474d41d6c613",
+      "sheet_bbox_xyxy": [
+        183,
+        1127,
+        457,
+        1475
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 54,
+      "asset_id": "asset-5f531553c1e73c772ba5",
+      "prepared_sha256": "47e8e623b9b18c615681aa5f3675dfd5326ba8150054337185ea59f4fb051c38",
+      "species_id": "portunus-sanguinolentus",
+      "bbox_xyxy": [
+        0.03949731,
+        0.16028708,
+        0.77019749,
+        0.85645933
+      ],
+      "source_contact_sheet": "batch-09.jpg",
+      "source_sheet_sha256": "dd3586a50d5d61b7ebd7f50defb32c904968295f495866405ef9474d41d6c613",
+      "sheet_bbox_xyxy": [
+        643,
+        1152,
+        1050,
+        1443
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 55,
+      "asset_id": "asset-fc8736ab401c4374635d",
+      "prepared_sha256": "a3bc7b42e2c9e1b56e4942c8c07917e331a3309d88013a71cb95b831f89d8ae9",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.12387792,
+        0.04545455,
+        0.8438061,
+        0.97368421
+      ],
+      "source_contact_sheet": "batch-10.jpg",
+      "source_sheet_sha256": "9ae4a9fc1dee5bf2a551be2e3df9a6b1db37f295661569f39049c314eb67001a",
+      "sheet_bbox_xyxy": [
+        90,
+        124,
+        491,
+        512
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 56,
+      "asset_id": "asset-f488ebe2c14c776d206b",
+      "prepared_sha256": "854d6046c3993aacdea09212c081a28fb1311ae69c13f11f221b30c462e5231e",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0,
+        0.16028708,
+        0.94075404,
+        0.67464115
+      ],
+      "source_contact_sheet": "batch-10.jpg",
+      "source_sheet_sha256": "9ae4a9fc1dee5bf2a551be2e3df9a6b1db37f295661569f39049c314eb67001a",
+      "sheet_bbox_xyxy": [
+        621,
+        172,
+        1145,
+        387
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 57,
+      "asset_id": "asset-3889d806362d7109d4df",
+      "prepared_sha256": "020bf151097fbd8d343ebb6cc2ea00c214d3ee67a7ad4f4a9279beff69f1461b",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.15798923,
+        0.09808612,
+        0.96229803,
+        1
+      ],
+      "source_contact_sheet": "batch-10.jpg",
+      "source_sheet_sha256": "9ae4a9fc1dee5bf2a551be2e3df9a6b1db37f295661569f39049c314eb67001a",
+      "sheet_bbox_xyxy": [
+        109,
+        636,
+        557,
+        1013
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 58,
+      "asset_id": "asset-477bf1bdc03b6fa0737d",
+      "prepared_sha256": "c930963790a3eb26164a3ac32a10c70279be6574996f1e5f70da443a7dfe9721",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.14362657,
+        0.02870813,
+        0.96409336,
+        0.99282297
+      ],
+      "source_contact_sheet": "batch-10.jpg",
+      "source_sheet_sha256": "9ae4a9fc1dee5bf2a551be2e3df9a6b1db37f295661569f39049c314eb67001a",
+      "sheet_bbox_xyxy": [
+        701,
+        607,
+        1158,
+        1010
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    },
+    {
+      "number": 59,
+      "asset_id": "asset-c366407d753747216015",
+      "prepared_sha256": "2fbba665c04f4611f9c467667338e543661864291f473af89d176eb42db43406",
+      "species_id": "portunus-pelagicus",
+      "bbox_xyxy": [
+        0.06463196,
+        0.06220096,
+        1,
+        0.80861244
+      ],
+      "source_contact_sheet": "batch-10.jpg",
+      "source_sheet_sha256": "9ae4a9fc1dee5bf2a551be2e3df9a6b1db37f295661569f39049c314eb67001a",
+      "sheet_bbox_xyxy": [
+        57,
+        1111,
+        578,
+        1423
+      ],
+      "annotation_source": "assistant_visual_draft",
+      "human_box_review_status": "pending"
+    }
+  ]
+}

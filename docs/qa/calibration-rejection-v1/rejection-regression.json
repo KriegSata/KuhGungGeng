@@ -1,0 +1,299 @@
+{
+  "scope": "historical_source_labeled_regression_not_independent_acceptance",
+  "classifier_sha256": "b5a6ff0cf165f685bebef90699199e0daec209cc54c39896de7864591b45a0f1",
+  "detector_sha256": "33eb76f93d3baa74ff2d414f450fd9143a2316b628679950484737cab8d28a26",
+  "manifest_sha256": "602a29815f0247b7774a30a3e8c267e34c312557bd26e6795881a55727f2ccfd",
+  "images": 194,
+  "repeat_updates_per_image": 4,
+  "non_crab": {
+    "photos": 109,
+    "false_public_boxes": 9,
+    "false_species_acceptances": 9,
+    "any_public_box": 9,
+    "raw_proposals": 102
+  },
+  "unknown_crab": {
+    "photos": 39,
+    "false_public_boxes": 0,
+    "false_species_acceptances": 13,
+    "any_public_box": 13,
+    "raw_proposals": 39
+  },
+  "by_label": {
+    "Asterias rubens": {
+      "photos": 8,
+      "false_public_boxes": 3,
+      "false_species_acceptances": 3,
+      "any_public_box": 3,
+      "raw_proposals": 8
+    },
+    "Callinectes sapidus": {
+      "photos": 4,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 1,
+      "any_public_box": 1,
+      "raw_proposals": 4
+    },
+    "Cancer pagurus": {
+      "photos": 7,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 2,
+      "any_public_box": 2,
+      "raw_proposals": 7
+    },
+    "Carcinus maenas": {
+      "photos": 5,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 3,
+      "any_public_box": 3,
+      "raw_proposals": 5
+    },
+    "Cardisoma carnifex": {
+      "photos": 6,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 5,
+      "raw_proposals": 6
+    },
+    "Charybdis feriata": {
+      "photos": 9,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 3,
+      "raw_proposals": 9
+    },
+    "Gadus morhua": {
+      "photos": 7,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 7
+    },
+    "Grapsus albolineatus": {
+      "photos": 5,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 4,
+      "any_public_box": 4,
+      "raw_proposals": 5
+    },
+    "Hemigrapsus sanguineus": {
+      "photos": 6,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 5,
+      "raw_proposals": 6
+    },
+    "Homarus americanus": {
+      "photos": 13,
+      "false_public_boxes": 2,
+      "false_species_acceptances": 2,
+      "any_public_box": 2,
+      "raw_proposals": 13
+    },
+    "Limulus polyphemus": {
+      "photos": 8,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 8
+    },
+    "Lutjanus griseus": {
+      "photos": 3,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 3
+    },
+    "Lysmata amboinensis": {
+      "photos": 7,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 5
+    },
+    "Micropterus salmoides": {
+      "photos": 1,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 0
+    },
+    "Octopus vulgaris": {
+      "photos": 6,
+      "false_public_boxes": 1,
+      "false_species_acceptances": 1,
+      "any_public_box": 1,
+      "raw_proposals": 6
+    },
+    "Ocypode ceratophthalmus": {
+      "photos": 6,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 3,
+      "raw_proposals": 6
+    },
+    "Odontodactylus scyllarus": {
+      "photos": 15,
+      "false_public_boxes": 2,
+      "false_species_acceptances": 2,
+      "any_public_box": 2,
+      "raw_proposals": 15
+    },
+    "Pachygrapsus marmoratus": {
+      "photos": 8,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 1,
+      "any_public_box": 1,
+      "raw_proposals": 8
+    },
+    "Panulirus versicolor": {
+      "photos": 11,
+      "false_public_boxes": 1,
+      "false_species_acceptances": 1,
+      "any_public_box": 1,
+      "raw_proposals": 10
+    },
+    "Paracentrotus lividus": {
+      "photos": 6,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 5
+    },
+    "Portunus pelagicus": {
+      "photos": 5,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 3,
+      "raw_proposals": 5
+    },
+    "Portunus sanguinolentus": {
+      "photos": 6,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 5,
+      "raw_proposals": 6
+    },
+    "Pterois volitans": {
+      "photos": 1,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 0
+    },
+    "Ranina ranina": {
+      "photos": 4,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 2,
+      "raw_proposals": 4
+    },
+    "Scorpaena porcus": {
+      "photos": 3,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 3
+    },
+    "Scorpaenopsis diabolus": {
+      "photos": 10,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 9
+    },
+    "Scylla serrata": {
+      "photos": 4,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 1,
+      "raw_proposals": 4
+    },
+    "Sebastes melanops": {
+      "photos": 2,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 2
+    },
+    "Sparus aurata": {
+      "photos": 2,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 2
+    },
+    "Synanceia verrucosa": {
+      "photos": 6,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 0,
+      "any_public_box": 0,
+      "raw_proposals": 6
+    },
+    "Ucides cordatus": {
+      "photos": 10,
+      "false_public_boxes": 0,
+      "false_species_acceptances": 2,
+      "any_public_box": 2,
+      "raw_proposals": 10
+    }
+  },
+  "supported_species_regression": {
+    "cardisoma-carnifex": {
+      "photos": 6,
+      "named": 5,
+      "only_correct_name": 3
+    },
+    "charybdis-feriata": {
+      "photos": 9,
+      "named": 3,
+      "only_correct_name": 2
+    },
+    "hemigrapsus-sanguineus": {
+      "photos": 6,
+      "named": 5,
+      "only_correct_name": 5
+    },
+    "ocypode-ceratophthalma": {
+      "photos": 6,
+      "named": 3,
+      "only_correct_name": 3
+    },
+    "portunus-pelagicus": {
+      "photos": 5,
+      "named": 3,
+      "only_correct_name": 0
+    },
+    "portunus-sanguinolentus": {
+      "photos": 6,
+      "named": 5,
+      "only_correct_name": 5
+    },
+    "ranina-ranina": {
+      "photos": 4,
+      "named": 2,
+      "only_correct_name": 2
+    },
+    "scylla-serrata": {
+      "photos": 4,
+      "named": 1,
+      "only_correct_name": 1
+    }
+  },
+  "people_hand_cases": 0,
+  "independent_eight_species_evaluation": false,
+  "offline_inference_guard": true,
+  "calibrated_policy_applied": false,
+  "policy_version": "live-temporal-v1-fdee860d93a3",
+  "activated": false,
+  "sealed_test_evaluated": false,
+  "approved_for_release": false,
+  "limitations": [
+    "Historical QA source labels need current human verification; prior tuning/exposure makes this regression only.",
+    "No people/hand photos; coverage is absent, not a passing rejection result.",
+    "Four repeated still frames exercise temporal naming, not motion or independent observations.",
+    "Frozen validation/calibration/test pixels are not used by this historical diagnostic.",
+    "Unknown crabs may be boxed; accepting a known species name is the rejection failure.",
+    "No threshold/model changes based on these historical regression results."
+  ]
+}

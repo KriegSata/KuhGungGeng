@@ -1,0 +1,26 @@
+{
+  "schema_version": "shellfie.admission-plan.v1",
+  "inventory_sha256": "f760988084e261a0cc8b2e535fb2965607bff8d897fcea49083e0e2261171b97",
+  "provenance_event_id": "eight-species-authorship-training-permission-01",
+  "images": 1907,
+  "training_rights_confirmed": 1907,
+  "admission_status_counts": {
+    "held_species_conflict": 186,
+    "excluded_non_photo_screenshot": 2,
+    "pending_label_and_group_review": 1719
+  },
+  "manifest": "data\\curation\\eight-species-provenance-v1\\records.jsonl",
+  "manifest_sha256": "92db2d0bff4eccf66cb6412b341da6c1e220ba46d41e5e5b19a41bd5c5d686c6",
+  "species_labels_approved": false,
+  "splits_assigned": false,
+  "training_ready": false,
+  "original_model_split_manifest_recovered": false,
+  "shared_creator_with_new_training_shard": true,
+  "limitations": [
+    "Original audit snapshot preserved; this is a new provenance-applied version",
+    "Do not equate a previous training run with a photographic capture session",
+    "Current conservative same-creator grouping connects older/new user photos; do not assign them to independent evaluation",
+    "Existing new-photos-v1-session-01 train assignment remains unchanged",
+    "No rejected screenshot is automatically a reviewed detector negative"
+  ]
+}

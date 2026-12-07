@@ -1,0 +1,43 @@
+{
+  "schema_version": "shellfie.review.v1",
+  "state": "awaiting_human_review",
+  "inventory_manifest_sha256": "a6c7e65a6b2bf18ed3b5858bb06c8f77088d0c291aec19978a166a8b393a960b",
+  "source_images": 60,
+  "task_images": 59,
+  "draft_boxes": 54,
+  "model": {
+    "checkpoint_sha256": "585f5ec9028fd358035da8d860c27c56be285a795cba2076fba536a4391c2c83",
+    "prompts_sha256": "c88b42148df77c8609758bbaae48f54bb06525d1c13aaa525289476beeee77bf",
+    "configuration": {
+      "dataset_dir": "../Crab  Pictures",
+      "model_path": "models/crab.pt",
+      "classifier_path": "../runs/classify/crabs-yolov8n-2/weights/best.pt",
+      "output_dir": "output",
+      "device": "0",
+      "image_size": 640,
+      "confidence": 0.35,
+      "proposal_image_size": 640,
+      "proposal_retry_image_size": 960,
+      "proposal_confidence": 0.26,
+      "proposal_iou": 0.4,
+      "iou": 0.5,
+      "half_precision": false
+    },
+    "device": "0",
+    "note": "Raw detector proposals only; no crop verification or species classification"
+  },
+  "reviewed_images": 0,
+  "training_ready": false,
+  "limitations": [
+    "No server task was created; packet is local",
+    "Drafts may miss crabs or include non-crabs; inspect every image",
+    "Empty drafts are not reviewed negatives",
+    "Species and provenance require human review"
+  ],
+  "images_with_draft_boxes": 53,
+  "images_without_draft_boxes": 6,
+  "original_source_hashes_verified": 60,
+  "zip_integrity": "pass",
+  "fiftyone_service_tested": false,
+  "cvat_server_task_created": false
+}

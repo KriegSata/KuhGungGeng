@@ -1,0 +1,15 @@
+{
+  "event_id": "review-300-resend-v3",
+  "date": "2026-12-07",
+  "raw_reply": "its corrupted, resend",
+  "original_pdf": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-batches\\corrections-374-403-427-429-430-and-00434-00728-300-assistant-v2.pdf",
+  "original_pdf_sha256": "17b793d2ce0923f599c40d59d360468ae50a88816c869a42e9f684c32a36b541",
+  "original_bytes": 16258249,
+  "original_parser_repaired": false,
+  "replacement_pdf": "data\\review\\crab-review-300-v3.pdf",
+  "replacement_pdf_sha256": "db1dd0932a647d078a57932a755fb69e6419beecc001b466565ddce1baad9c2d",
+  "replacement_bytes": 16254943,
+  "verification": "Independent MuPDF rebuild; all 50 pages rendered and pixel-identical at 0.4 scale; no automatic repair required; 300 stable IDs unchanged",
+  "annotation_changes": 0,
+  "approval_changes": 0
+}

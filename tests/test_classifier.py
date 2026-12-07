@@ -13,6 +13,32 @@ from backend.main import create_app
 from backend.config import Settings
 
 
+def test_live_batch_preserves_full_vectors_and_uses_one_forward(tmp_path, monkeypatch):
+    import torch
+    checkpoint = tmp_path / 'best.pt'
+    checkpoint.write_bytes(b'fixture')
+    calls = []
+    class Model:
+        task = 'classify'
+        names = {0: 'b', 1: 'a', 2: 'c'}
+        def predict(self, **kwargs):
+            calls.append(kwargs)
+            assert classifier.lock.locked()
+            return [SimpleNamespace(probs=SimpleNamespace(data=torch.tensor(vector)))
+                    for vector in [[.8, .15, .05], [.1, .2, .7]]]
+    monkeypatch.setattr('backend.classifier.YOLO', lambda *args, **kwargs: Model())
+    classifier = ExperimentalClassifier(str(checkpoint), {'a', 'b', 'c'})
+    crops = [Image.new('RGB', (40, 30)), Image.new('RGB', (60, 40))]
+    assert classifier.classify_batch([]) == [] and calls == []
+    scores = classifier.classify_batch(crops, device='cpu')
+    assert np.allclose(scores, [[.8, .15, .05], [.1, .2, .7]])
+    assert classifier.labels == ['b', 'a', 'c']
+    assert len(calls) == 1 and calls[0]['source'] == crops
+    assert calls[0]['device'] == 'cpu' and calls[0]['imgsz'] == 224
+    with pytest.raises(ValueError, match='batch size'):
+        classifier.classify_batch(crops[:1])
+
+
 def test_native_probabilities_are_not_softmaxed_again(tmp_path, monkeypatch):
     checkpoint = tmp_path / 'best.pt'
     checkpoint.write_bytes(b'fixture')

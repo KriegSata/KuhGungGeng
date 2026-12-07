@@ -1,0 +1,55 @@
+{
+  "revision": "expanded-box-corrections-v2",
+  "images": 96,
+  "changed_images": 23,
+  "previous_boxes": 81,
+  "proposed_boxes": 116,
+  "unchanged_annotations": 78,
+  "actions": {
+    "add_missing": 20,
+    "replace_boxes": 3
+  },
+  "source_annotations_sha256": "31a2a1fec734e3aa3a706881af5f648cdef7452ce0c28ed135cf974c909a59c3",
+  "corrections_sha256": "01c0999abc8c92f98bdb3e85e2083813758ef37012dfc63c80f6bb930437c692",
+  "annotations_sha256": "8f05d89f7410ca24b23b46a838650afe9dd1fb3b78028c83ea958d3cc88532f5",
+  "human_box_reviews": 0,
+  "training_ready": false,
+  "approved_for_release": false,
+  "image_coverage": 96,
+  "missing_boxes": 0,
+  "corrected_numbers": [
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    26,
+    27,
+    30,
+    32,
+    33,
+    35,
+    37,
+    38,
+    39,
+    40,
+    64,
+    65,
+    69,
+    70,
+    74,
+    78,
+    90
+  ],
+  "pdf_sha256": {
+    "corrected-review-96.pdf": "2487711fabd5b058618d8e41d151fdc71763fe52897b77e847a536e28363a54d",
+    "corrections-only-23.pdf": "cf4e7d31c6636e46897983e7c09b856a532533e299dc180821e65c07f031eedd"
+  },
+  "checks": {
+    "original_annotations_unchanged": true,
+    "frozen_59_train_unchanged": true,
+    "active_classifier_unchanged": true
+  },
+  "focus_tests_passed": 8
+}

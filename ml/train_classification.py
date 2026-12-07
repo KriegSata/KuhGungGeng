@@ -99,6 +99,7 @@ def prepare(root: Path, output: Path, seed=42):
             image = ImageOps.exif_transpose(image).convert('RGB')
             image.thumbnail((1600, 1600))
             image.save(destination, quality=95)
+        row['prepared_sha256'] = hashlib.sha256(destination.read_bytes()).hexdigest()
     report = dict(source=str(root), seed=seed, classes=labels, images=len(rows),
                   exact_duplicates_removed=duplicates, near_duplicate_groups=len(groups),
                   counts={s: dict(c) for s, c in counts.items()}, skipped=skipped,
@@ -130,6 +131,8 @@ def main():
     print(json.dumps(report, indent=2), flush=True)
     if args.prepare_only:
         return
+    from ml.validate_classification import audit
+    dataset_audit = audit(args.data)
     os.environ.setdefault('YOLO_CONFIG_DIR', str(Path('.cache').resolve()))
     from ultralytics import YOLO
     model = YOLO(args.model)
@@ -143,6 +146,7 @@ def main():
     (run / 'candidate-report.json').write_text(json.dumps(dict(
         task='classification', approved_for_release=False, test_evaluated=False,
         dataset=str(args.data.resolve()), classes=report['classes'],
+        dataset_audit=dataset_audit,
         limitations=report['limitations']), indent=2), encoding='utf-8')
     print(f'Candidate weights: {run / "weights/best.pt"}', flush=True)
 

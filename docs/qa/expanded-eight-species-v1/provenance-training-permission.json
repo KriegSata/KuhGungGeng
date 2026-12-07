@@ -1,0 +1,23 @@
+{
+  "schema_version": "shellfie.provenance-event.v1",
+  "event_id": "expanded-eight-species-training-permission-01",
+  "recorded_date": "2026-12-07",
+  "source": "user_chat",
+  "source_root": "C:\\Users\\User\\Documents\\new crab picture",
+  "inventory_sha256": "c1ef68d326573abffb13a6cb886c0e6a969cc3b6b08d7d7ec6ad726cf7c6818e",
+  "source_files": 8096,
+  "question": "I found source/license records for Asian shore and three-spot crabs. Are collection logs for the other six species folders stored elsewhere? If so, please give their folder path.",
+  "raw_answer": "they in this codebase if im not wrong, i took them, you have my permission",
+  "user_authorship_claimed": true,
+  "training_rights": true,
+  "license": "permission-on-file",
+  "redistribution_permission": null,
+  "species_review_approval": false,
+  "capture_session_ids": null,
+  "notes": [
+    "User permission recorded for the expanded checksum-bound collection; do not ask again.",
+    "Retain original photographer/license/source evidence where supplied by sidecars.",
+    "This permission statement does not approve species labels, boxes, split independence or a license-policy decision.",
+    "Targeted search found no additional source/collection logs for the other six species in this checkout."
+  ]
+}

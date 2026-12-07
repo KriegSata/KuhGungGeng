@@ -1,0 +1,47 @@
+{
+  "images": 5057,
+  "objects": 5436,
+  "images_per_split": {
+    "train": 4939,
+    "validation": 118
+  },
+  "crop_species_counts": {
+    "ranina-ranina": 320,
+    "ocypode-ceratophthalma": 938,
+    "charybdis-feriata": 1024,
+    "portunus-sanguinolentus": 476,
+    "hemigrapsus-sanguineus": 584,
+    "portunus-pelagicus": 809,
+    "cardisoma-carnifex": 1028,
+    "scylla-serrata": 257
+  },
+  "frozen_manifest_sha256": "1df5b81bf86724f12399e563fdb516197dede54900e7aff056eb9168f1c9ec54",
+  "detector_classes": {
+    "0": "crab"
+  },
+  "ordered_species_ids": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "hemigrapsus-sanguineus",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "portunus-sanguinolentus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "detector_max_side": 1280,
+  "classifier_crop_side": 256,
+  "classifier_preprocessing": "EXIF transpose RGB; approved box floor/ceil; square aspect-preserving pad 114; JPEG95",
+  "calibrated": false,
+  "training_started": false,
+  "training_config_available": false,
+  "source_checksums_verified": 5341,
+  "blockers": [
+    "Full eight-species independent validation/calibration/test coverage required before candidate selection",
+    "Reviewed hard negatives, unknown species and annotated tracking clips remain absent"
+  ],
+  "sealed_partition_pixels_exported": false,
+  "reused_unchanged_images": 5057,
+  "reuse_export": "data\\curation\\crab-training-export-v1",
+  "note": "No runnable training configuration emitted until validation/admission gates are satisfied; existing frozen shard preserved"
+}

@@ -1,0 +1,54 @@
+{
+  "event_id": "bulk-batch-approval-EXP-00013-00023-v1",
+  "date": "2026-12-07",
+  "reviewer": "user_in_chat",
+  "replies": [
+    {
+      "raw_reply": "Box is correct",
+      "scope": "Only proposed EXP-00020 box"
+    },
+    {
+      "raw_reply": "approve all",
+      "scope": "Other ten images explicitly listed in question: EXP-00013-00019 and EXP-00021-00023, boxes and species"
+    }
+  ],
+  "species_id": "cardisoma-carnifex",
+  "review_ids": [
+    "EXP-00013",
+    "EXP-00014",
+    "EXP-00015",
+    "EXP-00016",
+    "EXP-00017",
+    "EXP-00018",
+    "EXP-00019",
+    "EXP-00020",
+    "EXP-00021",
+    "EXP-00022",
+    "EXP-00023"
+  ],
+  "excluded_24_retained": true,
+  "review_packet_sha256": "c9d5c1ea1af5b24ec0e8847677409a1fe3fb2e721cb5aa66463aa0f6409e7520",
+  "EXP_00020_corrected_pdf_sha256": "448c826cb84141704261fef3434a442b09180fcb48eaa6f75cdcc56df40390cc",
+  "source_native_annotations_sha256": "bed97cebc007284c9294440b71f00bd8749197aadb5f4fcf7be055efc35f6f99",
+  "source_review_annotations_sha256": "d89c06c98c1b8c8de5a270920aedc7655b4bb6fb69a06df54a449b31406eb79a",
+  "training_ready": false,
+  "artifacts": {
+    "event_id": "bulk-batch-approval-EXP-00013-00023-v1",
+    "fully_reviewed_images": 23,
+    "approved_box_images": 23,
+    "approved_species_labels": 23,
+    "excluded_images": 1,
+    "excluded_review_ids": [
+      "EXP-00024"
+    ],
+    "candidate_images": 7613,
+    "candidate_boxes": 7064,
+    "pending_candidate_images": 7590,
+    "missing_box_cases": 1015,
+    "native_annotations_sha256": "d552e9fae6288fe43547fb0666e92697c81bd280844327555546c5b45477d228",
+    "review_annotations_sha256": "12cda294dcd0bf43cf3d86a0269508020bcff5f2e96e2b223cfb7fafab1e1100",
+    "approval_event_sha256": "f9be5879c4aee13682131fc4295caae41704b177ff661630b9f4a21f540821eb",
+    "human_review_csv_sha256": "0e3ef4a11e81ed2d5dce20e479b9c8a4cb986b3f347e671d881b85026a15d7e2",
+    "training_ready": false
+  }
+}

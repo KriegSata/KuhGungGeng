@@ -1,0 +1,52 @@
+{
+  "event_id": "older-held-65-assisted-v1",
+  "date": "2026-12-07",
+  "status": "pending_human_review",
+  "photos": 65,
+  "pages": 11,
+  "pdf": "data\\review\\crab-review-older-held-65-assisted-v1.pdf",
+  "pdf_sha256": "bb1dba2f8431344295fedf862f83e954edec82287aad989232695c056be0869a",
+  "pdf_bytes": 3387445,
+  "images_with_boxes": 65,
+  "blue_box_drafts": 66,
+  "human_approvals_added": 0,
+  "fully_approved_photos": 4520,
+  "approved_box_objects": 4799,
+  "exclusions": 818,
+  "remaining_human_review_photos_including_species_only": 1130,
+  "previous_held_session": "data\\review\\crab-review-02407-03406-remaining-v13.session.json",
+  "supersedes_only_older_65_photo_scope": true,
+  "all_65_visually_checked": true,
+  "manual_redrawn_photos": 55,
+  "gpu": "RTX5060 FP16 960px original and mirrored views;65 cached results",
+  "prior_decisions_and_both_larger_pending_sessions_preserved": true,
+  "outside_scope_native_and_preview_annotations_identical": true,
+  "geometry_valid": true,
+  "duplicate_deferrals_preserved": 1146,
+  "verification": {
+    "status": "passed",
+    "pages_pixel_compared": 11,
+    "previews_checksum_checked": 65,
+    "other_pending_sessions_preserved": {
+      "data\\review\\crab-review-05407-06406-assisted-v2.session.json": "5666ea6f905a1a85e3b6c2bcee17efa1e126c63430ad55471e8285158740f545",
+      "data\\review\\crab-review-06407-07614-assisted-v1.session.json": "d542e89edf853acf6ec6b73c5a4aed5dcecca42e1c67402ef5ae47223c3873a9"
+    },
+    "source_hashes_preserved": {
+      "native_annotations": "7286dbfbc6ef018904e5b3ac0bc45ba6f4d46bb7b3e42b9b9ea49fb4c9091ce7",
+      "review_annotations": "ae9962dc30e096e1e10fa861bba2a9c5f4e106f3b8a23b74195aa3885d4bd666",
+      "excluded_records": "cf05f67b24419c69773763480457e9269c5656a682ed1814967d30a5debbb1b6"
+    },
+    "human_review_csv_sha256": "06ffd4c7f420b61a9cc00fdd2093818b16aa348e057d3fd5a7a1a779622ff61b",
+    "human_approvals_added": 0,
+    "duplicate_deferrals": 0,
+    "native_images_unchanged": true,
+    "original_photos_and_models_unchanged": true
+  },
+  "suitability_review_ids": [
+    "EXP-02728",
+    "EXP-02846",
+    "EXP-03367"
+  ],
+  "training_models_and_splits_changed": false,
+  "current_revision": "data\\curation\\expanded-eight-species-v1\\full-box-review-v1\\review-packets\\older-held-65-assisted-v1"
+}

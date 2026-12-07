@@ -1,0 +1,58 @@
+Creating new Ultralytics Settings v0.0.8 file
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\User\Documents\KuhGungGeng\.cache\fresh-model-checkout-dofe7lc3\.cache\model-check\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+WARNING 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+{
+  "profile": "all",
+  "assets": [
+    "current_classifier",
+    "current_detector",
+    "visual_prompts",
+    "detector_settings",
+    "reviewed_classifier",
+    "reviewed_detector",
+    "binary_verifier",
+    "verifier_calibration"
+  ],
+  "total_bytes": 89407506,
+  "git_index_checked": false,
+  "download_attempted": false,
+  "offline_cpu_load": {
+    "current": {
+      "classifier_classes": [
+        "cardisoma-carnifex",
+        "charybdis-feriata",
+        "hemigrapsus-sanguineus",
+        "ocypode-ceratophthalma",
+        "portunus-pelagicus",
+        "portunus-sanguinolentus",
+        "ranina-ranina",
+        "scylla-serrata"
+      ],
+      "synthetic_forward": true,
+      "accuracy_evaluated": false
+    },
+    "reviewed": {
+      "classifier_classes": [
+        "cardisoma-carnifex",
+        "charybdis-feriata",
+        "hemigrapsus-sanguineus",
+        "ocypode-ceratophthalma",
+        "portunus-pelagicus",
+        "portunus-sanguinolentus",
+        "ranina-ranina",
+        "scylla-serrata"
+      ],
+      "synthetic_forward": true,
+      "accuracy_evaluated": false
+    },
+    "optional_binary_verifier": {
+      "synthetic_forward": true,
+      "enabled_by_default": false
+    }
+  }
+}
+
+C:\Users\User\Documents\KuhGungGeng\.venv\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(

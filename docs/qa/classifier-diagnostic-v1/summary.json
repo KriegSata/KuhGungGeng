@@ -1,0 +1,78 @@
+{
+  "schema_version": "shellfie.classifier-diagnostic.v1",
+  "manifest_sha256": "52b3cdd52704e06eee636b1c10c4d48014c9ead8bfa972d25b1ac00db2e078c2",
+  "model_sha256": "6b99fea4533fd83425ab64780da30f149fbe69c46730b12578a822edbf3a7143",
+  "ordered_species_ids": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "hemigrapsus-sanguineus",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "portunus-sanguinolentus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "images": 59,
+  "crops": 59,
+  "split": "train",
+  "independent_evaluation": false,
+  "inference": {
+    "device": "cpu",
+    "precision": "float32",
+    "imgsz": 224,
+    "batch": 1,
+    "warmup_calls": 5,
+    "crop_policy": "reviewed xyxy, EXIF transpose, floor/ceil pixel bounds"
+  },
+  "policy": {
+    "top1_threshold": 0.7,
+    "margin_threshold": 0.15,
+    "image_quality_gate_applied": false
+  },
+  "top1_correct": 44,
+  "top1_accuracy": 0.7457627118644068,
+  "accepted": 46,
+  "abstained": 13,
+  "coverage": 0.7796610169491526,
+  "accepted_correct": 38,
+  "selective_accuracy": 0.8260869565217391,
+  "per_species": {
+    "portunus-pelagicus": {
+      "support": 20,
+      "top1_correct": 20,
+      "accepted": 20,
+      "wrong_named": 0
+    },
+    "portunus-sanguinolentus": {
+      "support": 39,
+      "top1_correct": 24,
+      "accepted": 26,
+      "wrong_named": 8
+    }
+  },
+  "top1_prediction_counts": {
+    "ocypode-ceratophthalma": 2,
+    "portunus-sanguinolentus": 24,
+    "scylla-serrata": 1,
+    "portunus-pelagicus": 30,
+    "cardisoma-carnifex": 2
+  },
+  "classifier_call_ms": {
+    "median": 14.217899999493966,
+    "p95": 17.568400002346607
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.228"
+  },
+  "approved_for_release": false,
+  "limitations": [
+    "Single correlated training session; only two species; previous exposure not established",
+    "Reviewed boxes bypass detector/verification and image-quality gates; not API accuracy",
+    "Score thresholds mirror current classifier, without calibration or unknown-species guarantees",
+    "59 crops are below the 100-frame latency protocol; timings exclude loading/cropping/detection/API",
+    "No tracking, unknown species, negatives or candidate improvement measured"
+  ],
+  "predictions_sha256": "8504df709934254be8f3005dbe58928c1785f4137d545d34ae27e2c17512c08b"
+}

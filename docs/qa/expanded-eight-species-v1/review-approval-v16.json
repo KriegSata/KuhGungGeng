@@ -1,0 +1,30 @@
+{
+  "event_id": "bulk-human-approval-16",
+  "date": "2026-12-07",
+  "raw_reply": "they are good",
+  "source_question": "Verify all three corrected photos, boxes and species hints in crab-review-corrections-v15-3.pdf; 2712-B unchanged",
+  "approved_review_ids": [
+    "EXP-02548",
+    "EXP-02695",
+    "EXP-02712"
+  ],
+  "approved_images": 3,
+  "approved_objects": 4,
+  "fully_reviewed_images": 3748,
+  "approved_box_objects": 3886,
+  "excluded_images": 416,
+  "geometry_unchanged_in_native_and_preview": true,
+  "annotations_outside_scope_unchanged": true,
+  "csv_only_three_rows_changed": true,
+  "other_three_pending_sessions_unchanged": true,
+  "source_hashes": {
+    "native": "08e2a0442fa8083b16096b7dcefd60a0b03ee2fdf66afef1901e1258a1aa2eb4",
+    "preview": "61b2ab38428b145eb2256cc9413042146c9b9126ba53feeb50bee011a8c276fc",
+    "human_csv": "ffbda8af3d2fa817df6ed8cecac92748c4c19d9ec9cfe211966aca0eaf600971",
+    "exclusions": "b0345b51dc058b4497d31fa6f7e36be5ad8d5efd3376f0354dceda2ac48a56bc"
+  },
+  "native_sha256": "779f02af767ceb359e0bc714284358131e1853b383983e2a028c226575960edf",
+  "preview_sha256": "d6072c5e9ce9ecd715ec2f83cff71e9e10c2d513ca96006ecd68c63cfd12dc72",
+  "human_review_csv_sha256": "e84e9dc84125ca3ddf85b06bdfb66441a4bd1502a85998a58556632f2d97f5b0",
+  "training_ready": false
+}

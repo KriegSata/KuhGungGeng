@@ -1,5 +1,40 @@
 import {describe, expect, it} from 'vitest';
-import {nextFrameDetail, requiredAgreement, updateTrackHistory, updateTracks} from './liveIdentification';
+import {acceptLiveGeneration, nextFrameDetail, parseLiveV2, requiredAgreement, updateTrackHistory, updateTracks} from './liveIdentification';
+
+describe('server temporal decisions', () => {
+  const subject = {track_id: 1, bounds: [.1, .1, .8, .8] as [number, number, number, number],
+    species_id: 'mud', name: 'Mud crab', decision: 'identified' as const};
+  const result = {schema_version: 'shellfie.live.v2', sequence: 5, stream_generation: 'camera-generation', subjects: [subject]};
+
+  it('uses server decisions immediately and cannot vote a cached or unsure result into a label', () => {
+    const first = updateTracks([], [subject], () => 99);
+    expect(first[0].agreement).toBe(requiredAgreement);
+    expect(updateTracks(first, [subject], () => 99)[0].agreement).toBe(requiredAgreement);
+    const unsure = {...subject, species_id: null, name: null, decision: 'unsure' as const};
+    expect(updateTracks(first, [unsure], () => 99)[0].agreement).toBe(0);
+  });
+
+  it('rejects stale responses and malformed or contradictory subject contracts', () => {
+    expect(parseLiveV2(result, 5).subjects).toEqual([subject]);
+    expect(() => parseLiveV2(result, 6)).toThrow();
+    for (const patch of [{decision: 'unsure'}, {track_id: 0}, {bounds: [0, 0, Infinity, 1]},
+      {bounds: [.8, 0, .2, 1]}, {name: null}, {decision: undefined}]) {
+      expect(() => parseLiveV2({...result, subjects: [{...subject, ...patch}]}, 5)).toThrow();
+    }
+    expect(() => parseLiveV2({...result, subjects: [subject, subject]}, 5)).toThrow();
+    expect(() => parseLiveV2({subjects: [subject]}, 5)).toThrow();
+  });
+
+  it('clears browser identity history when the server resets a camera generation', () => {
+    const history = new Map();
+    updateTrackHistory(history, [subject], 0, () => 99);
+    expect(acceptLiveGeneration(history, 'old', 'new')).toBe('new');
+    expect(history.size).toBe(0);
+    updateTrackHistory(history, [subject], 1, () => 99);
+    acceptLiveGeneration(history, 'new', 'new');
+    expect(history.size).toBe(1);
+  });
+});
 
 describe('live tracking', () => {
   it('retains confirmation across short gaps but hides missing boxes and expires old identities', () => {

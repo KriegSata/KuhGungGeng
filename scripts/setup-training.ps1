@@ -1,3 +1,8 @@
+param(
+    [switch]$CheckOnly,
+    [string]$Report = '.cache/training-check.json'
+)
+
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
@@ -7,17 +12,26 @@ function Invoke-Checked {
     if ($LASTEXITCODE -ne 0) { throw "$Program failed with exit code $LASTEXITCODE" }
 }
 
-Invoke-Checked 'uv' @('--cache-dir', '.cache/uv', 'python', 'install', '3.12.10', '--install-dir', '.python')
-$python = Join-Path $PWD '.python/cpython-3.12.10-windows-x86_64-none/python.exe'
-if (-not (Test-Path '.venv-training/Scripts/python.exe')) {
-    Invoke-Checked 'uv' @('--cache-dir', '.cache/uv', 'venv', '.venv-training', '--python', $python)
-}
 $trainingPython = Join-Path $PWD '.venv-training/Scripts/python.exe'
-Invoke-Checked 'uv' @('--cache-dir', '.cache/uv', 'pip', 'install', '--python', $trainingPython, 'torch==2.7.1', 'torchvision==0.22.1', '--index-url', 'https://download.pytorch.org/whl/cu128')
-Invoke-Checked 'uv' @('--cache-dir', '.cache/uv', 'pip', 'install', '--python', $trainingPython, '-e', '.[training]')
-Invoke-Checked $trainingPython @('scripts/check_training.py')
-if ($LASTEXITCODE -eq 0) {
-    $freeze = & uv --cache-dir .cache/uv pip freeze --python $trainingPython
-    if ($LASTEXITCODE -ne 0) { throw 'Could not freeze training dependencies' }
-    $freeze | Where-Object { $_ -notmatch '^-e\s+' } | Set-Content -Encoding ascii requirements-training.lock
+if (-not (Test-Path $trainingPython)) {
+    if ($CheckOnly) { throw 'Training environment missing. Run this script without -CheckOnly first.' }
+    $uvCommand = Get-Command uv -ErrorAction SilentlyContinue
+    $uv = if ($uvCommand) { $uvCommand.Source } else { Join-Path $env:USERPROFILE '.local/bin/uv.exe' }
+    if (-not (Test-Path $uv)) { throw 'Install uv to create the Python 3.12 training environment.' }
+    $python = Join-Path $PWD '.venv/Scripts/python.exe'
+    if (-not (Test-Path $python)) {
+        Invoke-Checked $uv @('--cache-dir', '.cache/uv', 'python', 'install', '3.12.10', '--install-dir', '.python')
+        $python = Join-Path $PWD '.python/cpython-3.12.10-windows-x86_64-none/python.exe'
+    }
+    Invoke-Checked $uv @('--cache-dir', '.cache/uv', 'venv', '.venv-training', '--python', $python)
 }
+Invoke-Checked $trainingPython @('-c', "import sys; assert sys.version_info[:2] == (3, 12), 'Training lock targets Python 3.12'")
+if (-not $CheckOnly) {
+    Invoke-Checked $trainingPython @('-m', 'ensurepip')
+    Invoke-Checked $trainingPython @('-m', 'pip', 'install', '--disable-pip-version-check', 'torch==2.7.1+cu128', 'torchvision==0.22.1+cu128', '--index-url', 'https://download.pytorch.org/whl/cu128')
+    Invoke-Checked $trainingPython @('-m', 'pip', 'install', '--disable-pip-version-check', '-r', 'requirements-training.lock', '--extra-index-url', 'https://download.pytorch.org/whl/cu128')
+    Invoke-Checked $trainingPython @('-m', 'pip', 'install', '--disable-pip-version-check', '-e', '.[training,test]', '--constraint', 'requirements-training.lock', '--extra-index-url', 'https://download.pytorch.org/whl/cu128')
+}
+Invoke-Checked $trainingPython @('-m', 'pip', 'check')
+Invoke-Checked $trainingPython @('scripts/check_training.py', '--report', $Report)
+Write-Host 'Training environment ready. Dependency lock preserved; no dataset training started.'

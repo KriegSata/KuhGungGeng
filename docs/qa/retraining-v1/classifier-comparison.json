@@ -1,0 +1,45 @@
+{
+  "status": "classifier_completed_detector_in_progress",
+  "dataset_manifest_sha256": "1df5b81bf86724f12399e563fdb516197dede54900e7aff056eb9168f1c9ec54",
+  "classifier_epochs": 18,
+  "supported_species": [
+    "hemigrapsus-sanguineus",
+    "portunus-sanguinolentus"
+  ],
+  "unsupported_species": [
+    "cardisoma-carnifex",
+    "charybdis-feriata",
+    "ocypode-ceratophthalma",
+    "portunus-pelagicus",
+    "ranina-ranina",
+    "scylla-serrata"
+  ],
+  "validation_images": 118,
+  "validation_crops": 124,
+  "previous": {
+    "top1_correct": 103,
+    "accepted": 109,
+    "wrong_named": 14,
+    "coverage": 0.8790322580645161,
+    "selective_accuracy": 0.8715596330275229
+  },
+  "candidate": {
+    "top1_correct": 117,
+    "accepted": 119,
+    "wrong_named": 6,
+    "coverage": 0.9596774193548387,
+    "selective_accuracy": 0.9495798319327731
+  },
+  "candidate_checkpoint": "C:\\Users\\User\\Documents\\KuhGungGeng\\runs\\reviewed-retrain-v1\\artifacts\\classifier\\weights\\best.pt",
+  "candidate_sha256": "b5a6ff0cf165f685bebef90699199e0daec209cc54c39896de7864591b45a0f1",
+  "active_checkpoint_sha256": "6b99fea4533fd83425ab64780da30f149fbe69c46730b12578a822edbf3a7143",
+  "all_eight_species_accuracy_established": false,
+  "approved_for_release": false,
+  "calibration_test_used": false,
+  "limitations": [
+    "Same development validation used for checkpoint selection; not a sealed final evaluation",
+    "Only two supported species; neither training accuracy nor the two-species score estimates the other six",
+    "Classifier-only native crops bypass detector/verification/tracking/API",
+    "Both runs use float32 GPU native preprocessing; batch16 baseline versus batch64 candidate evaluation"
+  ]
+}

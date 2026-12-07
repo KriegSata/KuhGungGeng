@@ -1,0 +1,21 @@
+{
+  "approved_unmentioned": 183,
+  "fully_reviewed_images": 3745,
+  "excluded_images": 416,
+  "followup_images": 3,
+  "pdf_pages": 1,
+  "all_native_boxes_in_bounds": true,
+  "other_pending_sessions_preserved": true,
+  "all_annotations_outside_reviewed_scope_preserved": true,
+  "pdf_all_pages_rendered_and_compared": true,
+  "native_sha256": "08e2a0442fa8083b16096b7dcefd60a0b03ee2fdf66afef1901e1258a1aa2eb4",
+  "preview_sha256": "61b2ab38428b145eb2256cc9413042146c9b9126ba53feeb50bee011a8c276fc",
+  "human_review_sha256": "ffbda8af3d2fa817df6ed8cecac92748c4c19d9ec9cfe211966aca0eaf600971",
+  "pdf_sha256": "808df4f601d710ce71ef946329bec73f7afae6cf2193e765ed93458b21c6c8aa",
+  "approved_box_objects": 3882,
+  "original_2712_b_geometry_and_metadata_preserved": true,
+  "box_letters_2712_preserved": true,
+  "native_preview_parity_verified_boxes": 7284,
+  "final_pdf_visually_inspected": true,
+  "part_or_molt_training_use_not_inferred": true
+}

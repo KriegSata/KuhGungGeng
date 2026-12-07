@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "status": "completed_reproduced_previous_failures",
+  "real_model_gpu_test": true,
+  "offline_inference_guard": true,
+  "photos": 194,
+  "pipeline_updates": 776,
+  "non_crab": {
+    "photos": 109,
+    "false_public_boxes": 9,
+    "false_species_acceptances": 9,
+    "any_public_box": 9,
+    "raw_proposals": 102
+  },
+  "unknown_crab": {
+    "photos": 39,
+    "false_public_boxes": 0,
+    "false_species_acceptances": 13,
+    "any_public_box": 13,
+    "raw_proposals": 39
+  },
+  "known_species": {
+    "photos": 46,
+    "named": 27,
+    "only_correct_name": 21
+  },
+  "software_tests_passed": 35,
+  "previous_results_reproduced": true,
+  "protected_inputs_preserved": true,
+  "human_labels_pending": true,
+  "independent_evaluation": false,
+  "approved_for_release": false,
+  "runtime_calibration_activated": false,
+  "source_report": "runs\\rejection-confirmation-v2\\results.json"
+}
