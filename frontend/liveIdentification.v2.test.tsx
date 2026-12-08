@@ -25,10 +25,12 @@ it('sends the v2 camera contract and displays server decisions without an extra 
     const seq = Number(body.get('sequence'));
     return {schema_version: 'shellfie.live.v2', sequence: seq, stream_generation: seq ? 'reset' : 'first', reason: null,
       subjects: [{track_id: 1, bounds: [.1, .1, .8, .8], decision: seq ? 'unsure' : 'identified',
+        source: !seq && body.get('gemini_opt_in') ? 'gemini_assisted' : undefined,
         species_id: seq ? null : 'mud', name: seq ? null : 'Mud crab'}]};
   });
   const preview = {current: video};
-  const {result, unmount} = renderHook(() => useLiveIdentification(preview, true));
+  const {result, rerender, unmount} = renderHook(({assist}) => useLiveIdentification(preview, true, assist),
+    {initialProps: {assist: false}});
   await act(async () => {await vi.advanceTimersByTimeAsync(110);});
   expect(result.current.tracks[0].agreement).toBe(3);
   expect(result.current.message).toBe('Mud crab');
@@ -36,6 +38,7 @@ it('sends the v2 camera contract and displays server decisions without an extra 
   expect(route).toBe('/live-identification-v2');
   expect(body.get('schema_version')).toBe('shellfie.live.v2');
   expect(body.get('sequence')).toBe('0');
+  expect(body.has('gemini_opt_in')).toBe(false);
   expect(Number(body.get('capture_ms'))).toBeGreaterThanOrEqual(0);
   expect(body.get('stream_id')).toMatch(/^[0-9a-f-]{36}$/);
   await act(async () => {await vi.advanceTimersByTimeAsync(250);});
@@ -43,5 +46,11 @@ it('sends the v2 camera contract and displays server decisions without an extra 
   expect(result.current.tracks[0].agreement).toBe(0);
   expect(result.current.tracks[0].name).toBeNull();
   expect(result.current.message).toContain('Unsure');
+  rerender({assist: true});
+  await act(async () => {await vi.advanceTimersByTimeAsync(110);});
+  const assistedBody = api.mock.calls[2][1].body as FormData;
+  expect(assistedBody.get('gemini_opt_in')).toBe('true');
+  expect(assistedBody.get('stream_id')).not.toBe(body.get('stream_id'));
+  expect(result.current.message).toBe('Mud crab (Gemini-assisted)');
   unmount();
 });

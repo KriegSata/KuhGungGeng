@@ -1,11 +1,11 @@
 from pathlib import Path
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=(".env", ".env.gemini"), env_file_encoding="utf-8", extra="ignore")
     app_env: str = "development"
     database_url: str = "sqlite:///./data/crab.db"
     data_dir: Path = Path("data")
@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     crab_detection_confidence: float = Field(default=0.35, gt=0, le=1)
     use_bundled_classifier: bool = True
     live_pipeline_v2: bool = False
+    live_gemini_enabled: bool = False
+    gemini_api_key: SecretStr = SecretStr("")
+    gemini_model: str = Field(default="gemini-4-hydrogen", pattern=r"^gemini-[a-z0-9.-]+$")
     live_classifier_device: str = 'cpu'
     live_detector_device: str = 'cpu'
     live_classify_interval: int = Field(default=3, ge=1, le=120)

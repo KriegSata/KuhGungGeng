@@ -78,12 +78,13 @@ def overlap(a, b):
 
 
 class LivePipeline:
-    def __init__(self, policy=None, clock=time.monotonic, associator_factory=ByteTrackAssociator):
+    def __init__(self, policy=None, clock=time.monotonic, associator_factory=ByteTrackAssociator, gemini=None):
         self.policy, self.clock = policy or LivePolicy(), clock
         self.registry = StreamRegistry(self.policy, clock)
         self.associator_factory = associator_factory
+        self.gemini = gemini
 
-    def process(self, owner, stream, sequence, capture_ms, image, adapter, names, decode_ms=0.):
+    def process(self, owner, stream, sequence, capture_ms, image, adapter, names, decode_ms=0., gemini_opt_in=False):
         if (type(sequence) is not int or not 0 <= sequence <= 2**53-1
                 or not math.isfinite(capture_ms) or capture_ms < 0):
             raise ValueError('Invalid frame sequence/capture timestamp')
@@ -93,19 +94,20 @@ class LivePipeline:
                 or any(not isinstance(label, str) or not label for label in labels) or not metadata['version']):
             raise ValueError('Invalid model identity/class order')
         token = (metadata['version'], labels, self.policy.version, metadata['classifier_device'], metadata.get('detector_device', 'cpu'),
-                 metadata['independent_verifier'], metadata['detection_confidence'], metadata['preprocessing'])
+                 metadata['independent_verifier'], metadata['detection_confidence'], metadata['preprocessing'],
+                 gemini_opt_in)
         with self.registry.session(owner, stream, token) as state:
             if sequence <= state.sequence or capture_ms < state.capture_ms:
                 raise FrameOrderError('Duplicate or out-of-order camera frame')
             state.sequence, state.capture_ms = sequence, capture_ms
             try:
-                return self._process(state, image, adapter, names, metadata, decode_ms)
+                return self._process(state, image, adapter, names, metadata, decode_ms, gemini_opt_in)
             except Exception:
                 # Failed partial work must not leave labels reusable next time.
                 state.reset_tracking()
                 raise
 
-    def _process(self, state, image, adapter, names, metadata, decode_ms):
+    def _process(self, state, image, adapter, names, metadata, decode_ms, gemini_opt_in):
         start = now = self.clock()
         if state.last_frame_time is not None and now-state.last_frame_time >= self.policy.retention_seconds:
             state.reset_tracking()
@@ -135,7 +137,7 @@ class LivePipeline:
                 memory = TrackMemory(Evidence(tuple(metadata['labels']), self.policy), now, state.frame)
                 state.tracks[track_id] = memory
             elif memory.frame != state.frame-1:
-                memory.evidence.clear('recovered_track_requires_fresh_evidence')
+                memory.clear('recovered_track_requires_fresh_evidence')
             memory.seen, memory.frame = now, state.frame
             active.append((track_id, memory, detections[index]))
         state.tracks = {k: v for k, v in state.tracks.items() if now-v.seen < self.policy.retention_seconds}
@@ -146,15 +148,15 @@ class LivePipeline:
         for track_id, memory, detection in active[:self.policy.max_subjects]:
             if any(other_id != track_id and overlap(detection['bounds'], other['bounds']) >= .25
                    for other_id, _, other in active):
-                memory.evidence.clear('ambiguous_association')
+                memory.clear('ambiguous_association')
                 continue
             crop = adapter.verify(image, detection)
             if crop is None:
-                memory.evidence.clear('verification_failed')
+                memory.clear('verification_failed')
                 continue
             if BAD_QUALITY.intersection(adapter.quality(crop)):
                 poor_quality = True
-                memory.evidence.clear('poor_image_quality')
+                memory.clear('poor_image_quality')
                 continue
             eligible.append((track_id, memory, detection, crop))
         timings['verification'] = (self.clock()-stage)*1000
@@ -167,16 +169,22 @@ class LivePipeline:
             observed_at = self.clock()
             for (_, memory, _, _), vector in zip(due, vectors, strict=True):
                 memory.evidence.observe(vector, state.frame, observed_at)
+                if memory.gemini_check is not None and memory.evidence.winner != memory.gemini_winner:
+                    memory.gemini_until = 0.
         timings['classification'] = (self.clock()-stage)*1000
         stage = self.clock()
         due_ids = {item[0] for item in due}
         subjects = []
-        for track_id, memory, detection, _ in eligible:
-            decision = memory.evidence.decision(self.clock())
+        for track_id, memory, detection, crop in eligible:
+            now = self.clock()
+            decision = memory.evidence.decision(now)
+            if self.gemini is not None and gemini_opt_in and decision['decision'] != 'identified':
+                decision = self._assist(memory, decision, crop, now)
             # Preserve the existing independent-verifier requirement for showing
             # boxes whose species is inconclusive. Detector rechecks alone do not
             # constitute a newly established non-crab rejection guarantee.
-            if not metadata['independent_verifier'] and decision['decision'] != 'identified':
+            if (not metadata['independent_verifier'] and decision['decision'] != 'identified'
+                    and decision['reason'] != 'gemini_checking'):
                 continue
             identity = decision['species_id']
             subjects.append(dict(**decision, track_id=track_id, bounds=detection['bounds'],
@@ -194,3 +202,29 @@ class LivePipeline:
                     runtime={**{k: metadata[k] for k in ('classifier_device', 'precision', 'classifier_input', 'preprocessing')},
                              'detector_device': metadata.get('detector_device', 'cpu'),
                              'probability_calibrated': False, 'ood_evaluated': False})
+
+    def _assist(self, memory, decision, crop, now):
+        evidence = memory.evidence
+        # Require a plausible local species before asking for a second opinion.
+        if (decision['reason'] not in {'collecting_evidence', 'low_confidence', 'low_margin', 'weak_aggregate'}
+                or evidence.winner is None or evidence.updates < 2 or decision['confidence'] < .35):
+            return decision
+        if memory.gemini_check is None:
+            memory.gemini_check = self.gemini.submit(crop, evidence.labels)
+            memory.gemini_winner = evidence.winner
+            memory.gemini_until = now + 6
+        if memory.gemini_check is None or now >= memory.gemini_until:
+            return decision
+        if not memory.gemini_check.done():
+            return dict(decision, decision='checking', reason='gemini_checking')
+        # A cloud result can corroborate the current local winner. Normal local
+        # confirmations take precedence, and an ambiguous track drops the result.
+        try:
+            species = memory.gemini_check.result()
+        except Exception:
+            memory.gemini_until = 0.
+            return decision
+        if species != evidence.labels[evidence.winner]:
+            return decision
+        return dict(decision, decision='identified', species_id=species, source='gemini_assisted',
+                    reason='gemini_corroborated', confidence=None, margin=None)

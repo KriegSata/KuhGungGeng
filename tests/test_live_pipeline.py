@@ -1,3 +1,4 @@
+from concurrent.futures import Future
 from dataclasses import replace
 import threading
 
@@ -73,9 +74,63 @@ def pipeline(policy=None):
     return LivePipeline(policy, lambda: now[0], FakeAssociator), now, FakeAdapter()
 
 
-def send(p, adapter, sequence, owner='owner', stream='camera', capture=None):
+def send(p, adapter, sequence, owner='owner', stream='camera', capture=None, gemini_opt_in=False):
     return p.process(owner, stream, sequence, sequence*100 if capture is None else capture,
-                     Image.new('RGB', (100, 100)), adapter, {'a': 'Species A', 'b': 'Species B'}, decode_ms=1.)
+                     Image.new('RGB', (100, 100)), adapter, {'a': 'Species A', 'b': 'Species B'},
+                     decode_ms=1., gemini_opt_in=gemini_opt_in)
+
+
+class GeminiStub:
+    def __init__(self):
+        self.futures = []
+
+    def submit(self, crop, labels):
+        future = Future()
+        self.futures.append(future)
+        return future
+
+
+def test_gemini_opt_in_checks_a_crop_without_blocking_and_tracks_locally():
+    p, _, adapter = pipeline()
+    p.gemini = GeminiStub()
+    adapter.independent = False
+    adapter.vectors = [[.63, .27, .10]]
+    for seq in range(3):
+        assert send(p, adapter, seq, stream='local')['subjects'] == []
+    assert not p.gemini.futures
+    assert send(p, adapter, 0, gemini_opt_in=True)['subjects'] == []
+    checking = send(p, adapter, 1, gemini_opt_in=True)['subjects'][0]
+    assert checking['reason'] == 'gemini_checking' and checking['species_id'] is None
+    assert len(p.gemini.futures) == 1 and not p.gemini.futures[0].done()
+    p.gemini.futures[0].set_result('a')
+    adapter.detections[0]['bounds'] = [.12, .1, .42, .4]
+    assisted = send(p, adapter, 2, gemini_opt_in=True)['subjects'][0]
+    assert assisted['bounds'] == [.12, .1, .42, .4]
+    assert assisted['track_id'] == checking['track_id']
+    assert assisted['species_id'] == 'a' and assisted['source'] == 'gemini_assisted'
+    assert assisted['confidence'] is None
+    adapter.detections, saved = [], adapter.detections
+    assert send(p, adapter, 3, gemini_opt_in=True)['subjects'] == []
+    adapter.detections = saved
+    assert send(p, adapter, 4, gemini_opt_in=True)['subjects'] == []
+    assert send(p, adapter, 5, gemini_opt_in=True)['subjects'] == []
+    assert len(p.gemini.futures) == 1
+
+
+def test_gemini_disagreement_does_not_override_local_classification():
+    p, _, adapter = pipeline()
+    p.gemini = GeminiStub()
+    adapter.independent = False
+    adapter.vectors = [[.63, .27, .10]]
+    send(p, adapter, 0, gemini_opt_in=True)
+    send(p, adapter, 1, gemini_opt_in=True)
+    p.gemini.futures[0].set_result('b')
+    assert send(p, adapter, 2, gemini_opt_in=True)['subjects'] == []
+    adapter.vectors = [[.93, .05, .02]]
+    send(p, adapter, 3, gemini_opt_in=True)
+    send(p, adapter, 4, gemini_opt_in=True)
+    confirmed = send(p, adapter, 5, gemini_opt_in=True)['subjects'][0]
+    assert confirmed['species_id'] == 'a' and 'source' not in confirmed
 
 
 def test_initial_tracks_classify_immediately_then_schedule_without_repeating_ema():

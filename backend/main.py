@@ -156,8 +156,16 @@ def create_app(settings: Settings | None = None):
                     if document.get("identification_status") not in {"verified", "expert_reviewed"} or not document.get("last_reviewed") or not document.get("accepted_taxon_id"):
                         raise RuntimeError("Every released class requires reviewed knowledge and an accepted taxon identifier")
         app.state.sessions = sessions
-        yield
-        engine.dispose()
+        api_key = settings.gemini_api_key.get_secret_value().strip()
+        if settings.app_env == 'development' and settings.live_pipeline_v2 and settings.live_gemini_enabled and api_key:
+            from .gemini_assist import GeminiAssist
+            live_pipeline.gemini = GeminiAssist(api_key, settings.gemini_model)
+        try:
+            yield
+        finally:
+            if live_pipeline.gemini is not None:
+                live_pipeline.gemini.close()
+            engine.dispose()
 
     app = FastAPI(title="Shellfie API", version="0.1.0", lifespan=lifespan,
                   docs_url=None, redoc_url=None)
@@ -272,7 +280,8 @@ def create_app(settings: Settings | None = None):
     @app.get("/api/model")
     def model():
         info = app.state.inference.info()
-        return {**info, "crab_guard": {"configured": info["available"], "required": True,
+        return {**info, "live_gemini_available": live_pipeline.gemini is not None,
+                "crab_guard": {"configured": info["available"], "required": True,
                                        "policy": "local_crab_presence"}}
 
     @app.get("/api/species")
@@ -373,7 +382,7 @@ def create_app(settings: Settings | None = None):
         finally:
             inference_lock.release()
 
-    def inspect_live_frame_v2(content, user, stream_id, sequence, capture_ms):
+    def inspect_live_frame_v2(content, user, stream_id, sequence, capture_ms, gemini_opt_in):
         start = time.monotonic()
         adapter = app.state.live_adapter_factory(app.state.inference, settings.live_classifier_device, settings.live_detector_device)
         with sessions() as db:
@@ -391,13 +400,13 @@ def create_app(settings: Settings | None = None):
                 image.load()
                 decode_ms = (time.monotonic()-start)*1000
                 return app.state.live_pipeline.process(user, stream_id, sequence, capture_ms,
-                                                       image, adapter, names, decode_ms)
+                                                       image, adapter, names, decode_ms, gemini_opt_in)
 
     @app.post("/api/live-identification-v2", dependencies=[Depends(live_rate)])
     async def live_identification_v2(file: UploadFile = File(...), user: str = Depends(owner),
             stream_id: uuid.UUID = Form(...), sequence: int = Form(..., ge=0, le=2**53-1),
             capture_ms: float = Form(..., ge=0, allow_inf_nan=False),
-            schema_version: Literal['shellfie.live.v2'] = Form(...)):
+            schema_version: Literal['shellfie.live.v2'] = Form(...), gemini_opt_in: bool = Form(False)):
         if not settings.live_pipeline_v2 or settings.app_env != 'development':
             raise HTTPException(503, 'Experimental live v2 is disabled')
         if stream_id.int == 0:
@@ -408,7 +417,8 @@ def create_app(settings: Settings | None = None):
         if not inference_lock.acquire(blocking=False):
             raise HTTPException(503, 'Inference is busy; retry shortly', headers={'Retry-After': '2'})
         try:
-            return await run_in_threadpool(inspect_live_frame_v2, content, user, str(stream_id), sequence, capture_ms)
+            return await run_in_threadpool(inspect_live_frame_v2, content, user, str(stream_id), sequence,
+                                           capture_ms, gemini_opt_in)
         except FrameOrderError as error:
             raise HTTPException(409, 'Duplicate or out-of-order camera frame') from error
         except LiveBusy as error:

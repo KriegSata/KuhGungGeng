@@ -20,6 +20,18 @@ The launcher starts both servers from the installed dependencies and verifies th
 
 To explicitly try the retrained detector/classifier with live v2, use `powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -Profile reviewed -Device auto`. The default remains `current`; both profiles are experimental. Auto uses CUDA when available and otherwise CPU. Dependencies must already be installed for disconnected use.
 
+### Gemini second opinion
+
+In the Git-ignored `.env.gemini` at the project root, set `GEMINI_API_KEY` to your Google AI Studio key and `LIVE_GEMINI_ENABLED=true`. If the file is missing, create it with those two settings. Keep the key server-side. The default model is `gemini-4-hydrogen`, which uses Google's low thinking setting for crop checks.
+
+Stop the existing app and start the reviewed Live v2 profile:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -Profile reviewed -Device cpu
+```
+
+Open Live crab identification and select **Gemini second opinion** to allow sending selected crab crops to Google for that camera session. Local detection and tracking continue while Gemini checks the crop. A matching second opinion can name an uncertain track and appears as **Gemini-assisted**. The camera starts with cloud checks off each time it opens.
+
 For one-time dependency setup and manual startup:
 
 ```powershell

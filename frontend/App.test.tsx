@@ -50,6 +50,18 @@ beforeEach(() => {
 afterEach(() => {cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); fetchMock.mockReset();});
 
 describe('Shellfie classroom demo', () => {
+  it('opens the Overview tab directly and connects its chapters to the existing tools', async () => {
+    history.replaceState(null, '', '/#/overview');
+    render(<App/>);
+    expect(screen.getByRole('navigation').querySelector('[aria-current="page"]')).toHaveTextContent('Overview');
+    const overview = within(screen.getByRole('article', {name: 'Overview'}));
+    expect(overview.getByRole('heading', {level: 1})).toHaveTextContent('Meet the crabs');
+    expect(overview.getByRole('link', {name: 'Open field guide'})).toHaveAttribute('href', '#/field-guide');
+    expect(overview.getByRole('link', {name: 'See the photo tips'})).toHaveAttribute('href', '#/photo-tips');
+    expect(overview.getByRole('link', {name: 'My observations'})).toHaveAttribute('href', '#/observations');
+    expect(screen.queryByText('Page unavailable')).not.toBeInTheDocument();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+  });
   it.each([
     ['no_crab_detected', 'No crab detected'],
     ['not_crab', 'Uploaded photo is not a crab'],

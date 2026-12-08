@@ -9,9 +9,11 @@ import SpeciesPhoto, {PhotoCredit, referencePhoto} from './SpeciesPhoto';
 import type {PhotoFeature} from './SpeciesPhoto';
 import NutritionDetails from './NutritionDetails';
 import CameraCapture from './CameraCapture';
+import Overview, {OverviewSignoff} from './Overview';
 import {useScrollReveal} from './useScrollReveal';
 
 const guide = '#/field-guide';
+const overview = '#/overview';
 const photoTips = '#/photo-tips';
 const observations = '#/observations';
 const speciesLink = (id: string) => guide + '/' + encodeURIComponent(id);
@@ -322,6 +324,7 @@ export default function App() {
   const selected = species.find(item => encodeURIComponent(item.id) === speciesId);
   const predictionId = route.startsWith(observations + '/') ? route.slice(observations.length + 1) : '';
   const guideActive = route === guide || !!speciesId;
+  const overviewActive = route === overview;
   const observationsActive = route === observations || !!predictionId;
   const inReview = route === '#/review';
 
@@ -331,6 +334,7 @@ export default function App() {
       <div className="shell-header-inner">
         <BrandLink/>
         <nav className="shell-nav" aria-label="Main navigation">
+          <a href={overview} aria-current={overviewActive ? 'page' : undefined}><Waves size={18}/> Overview</a>
           <a href={guide} aria-current={guideActive ? 'page' : undefined}><BookOpen size={18}/> Field guide</a>
           <a href={photoTips} aria-current={route === photoTips ? 'page' : undefined}><Lightbulb size={18}/> Photo tips</a>
           <a href={observations} aria-current={observationsActive ? 'page' : undefined}><History size={18}/> My observations</a>
@@ -338,6 +342,7 @@ export default function App() {
       </div>
     </header>
     <main id="main" ref={main} tabIndex={-1} className="shell-main">
+      {overviewActive && <Overview guide={guide} photoTips={photoTips} observations={observations}/>}
       {route === guide && <Atlas catalog={catalog} retryCatalog={retryCatalog} picker={picker}
         search={search} setSearch={value => {setIndexFiltered(true); setSearch(value);}}
         habitat={habitat} setHabitat={value => {setIndexFiltered(true); setHabitat(value);}}
@@ -359,12 +364,13 @@ export default function App() {
         onSelect={id => setCandidates(previous => ({...previous, [predictionId]: id}))}
         onSpecies={id => setReturnTo({speciesId: id, observation: route})}/>}
       {inReview && <>{reviewError && <p role="alert" className="load-state">{reviewError}</p>}<Reviewer onError={setReviewError}/></>}
-      {!guideActive && route !== photoTips && !observationsActive && !inReview &&
+      {!guideActive && !overviewActive && route !== photoTips && !observationsActive && !inReview &&
         <section className="shell-page"><h1>Page unavailable</h1><a href={guide}>Open the field guide</a></section>}
     </main>
-    <footer className="shell-footer">
+    <footer className={overviewActive ? 'shell-footer ov-footer' : 'shell-footer'}>
+      {overviewActive && <OverviewSignoff guide={guide}/>}
       <div className="shell-footer-inner">
-        <div className="shell-footer-identity"><BrandLink/><p>Philippine crab field guide</p></div>
+        <div className="shell-footer-identity">{!overviewActive && <BrandLink/>}<p>Philippine crab field guide</p></div>
         <a className="shell-footer-review" href="#/review">Reviewer workspace <ArrowRight size={16} aria-hidden="true"/></a>
       </div>
     </footer>

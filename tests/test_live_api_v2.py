@@ -78,3 +78,26 @@ def test_v2_inference_failure_is_sanitized_and_old_history_cannot_survive(client
     recovered = frame(client, photo, camera, 2).json()
     assert recovered['stream_generation'] != first['stream_generation']
     assert recovered['subjects'][0]['fresh_update_count'] == 1
+
+
+def test_v2_only_sends_a_crop_when_camera_opts_in(client, settings, photo):
+    from test_live_pipeline import GeminiStub
+
+    adapter = configure(client, settings)
+    adapter.vectors = [[.63, .27, .10]]
+    gemini = GeminiStub()
+    client.app.state.live_pipeline.gemini = gemini
+    local_camera, assisted_camera = uuid.uuid4(), uuid.uuid4()
+    for seq in range(3):
+        assert frame(client, photo, local_camera, seq).status_code == 200
+    assert not gemini.futures
+    first = frame(client, photo, assisted_camera, 0, gemini_opt_in='true')
+    assert first.status_code == 200
+    checking = frame(client, photo, assisted_camera, 1, gemini_opt_in='true').json()
+    assert checking['subjects'][0]['reason'] == 'gemini_checking'
+    gemini.futures[0].set_result('scylla-serrata')
+    result = frame(client, photo, assisted_camera, 2, gemini_opt_in='true').json()
+    assert result['subjects'][0]['source'] == 'gemini_assisted'
+    local = frame(client, photo, assisted_camera, 3).json()
+    assert local['stream_generation'] != result['stream_generation']
+    assert 'source' not in local['subjects'][0]

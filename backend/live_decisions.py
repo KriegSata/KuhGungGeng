@@ -1,5 +1,6 @@
 """Bounded live-session state and full-vector temporal species decisions."""
 from contextlib import contextmanager
+from concurrent.futures import Future
 from dataclasses import asdict, dataclass, field
 import hashlib
 import json
@@ -141,6 +142,13 @@ class TrackMemory:
     evidence: Evidence
     seen: float
     frame: int
+    gemini_check: Future[str | None] | None = None
+    gemini_until: float = 0.
+    gemini_winner: int | None = None
+
+    def clear(self, reason):
+        self.evidence.clear(reason)
+        self.gemini_until = 0.
 
 
 @dataclass
