@@ -570,8 +570,12 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
   const library = useRef<HTMLInputElement>(null);
   const extraLibrary = useRef<HTMLInputElement>(null);
   const previewImage = useRef<HTMLImageElement>(null);
-  const uploadButton = useRef<HTMLButtonElement>(null);
   const cameraButton = useRef<HTMLButtonElement>(null);
+  const photoOptionsButton = useRef<HTMLButtonElement>(null);
+  const photoControl = useRef<HTMLDivElement>(null);
+  const photoOptions = useRef<HTMLDivElement>(null);
+  const photoOptionsId = useId();
+  const [photoOptionsOpen, setPhotoOptionsOpen] = useState(false);
   const [cameraMode, setCameraMode] = useState<'photo' | 'live'>();
   const tipsDialog = useRef<HTMLDialogElement>(null);
   const pendingPhotoAction = useRef<(() => void) | null>(null);
@@ -586,16 +590,47 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
     tipsDialog.current?.showModal();
   }
 
+  function closePhotoOptions() {
+    setPhotoOptionsOpen(false);
+    photoOptionsButton.current?.focus({preventScroll: true});
+  }
+
+  function choosePhoto(action: () => void) {
+    if (photoOptionsOpen) closePhotoOptions();
+    withPhotoTips(action);
+  }
+
   function continuePhotoAction() {
     if (skipTips) {
       try { localStorage.setItem('shellfie:skip-photo-tips', 'true'); } catch { /* Keep the current flow available. */ }
     }
-    tipsDialog.current?.close();
     const action = pendingPhotoAction.current;
     pendingPhotoAction.current = null;
+    tipsDialog.current?.close();
     action?.();
   }
   const stages = {preparing: 'Preparing photo…', uploading: 'Uploading photo…', analyzing: 'Comparing species…'};
+
+  useLayoutEffect(() => {
+    if (!photoOptionsOpen) return;
+    cameraButton.current?.focus({preventScroll: true});
+    const top = photoOptions.current?.getBoundingClientRect().top ?? 0;
+    const clearance = 12;
+    if (top < clearance && window.scrollY > 0) {
+      window.scrollBy({top: top - clearance, behavior: 'instant'});
+    }
+  }, [photoOptionsOpen]);
+
+  useEffect(() => {
+    if (!photoOptionsOpen) return;
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !photoControl.current?.contains(event.target)) {
+        setPhotoOptionsOpen(false);
+      }
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [photoOptionsOpen]);
 
   useLayoutEffect(() => {
     if (retake || !preview || !previewImage.current || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -608,19 +643,53 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
     input.value = '';
   }
 
+  const takePhoto = <button ref={cameraButton} type="button" className={!retake ? 'capture-photo-choice' : photo ? 'secondary' : 'primary'}
+    disabled={!!stage} onClick={() => choosePhoto(() => setCameraMode('photo'))}>
+    <Camera size={19} aria-hidden="true"/>{retake || photo ? 'Retake photo' : 'Take a photo'}
+  </button>;
+  const uploadPhoto = <button type="button" className={retake ? 'secondary' : 'capture-photo-choice'} disabled={!!stage}
+    onClick={() => choosePhoto(() => library.current?.click())}>
+    <ImagePlus size={19} aria-hidden="true"/>{photo ? 'Change photo' : 'Upload photo'}
+  </button>;
+
   return <div className={retake ? 'result-retake' : 'hero-capture'} role="group" aria-label={retake ? 'Retake a crab photo' : 'Identify a crab photo'}
     onDragOver={event => event.preventDefault()} onDrop={event => {
       event.preventDefault();
       const file = event.dataTransfer.files[0];
-      if (!stage && file) withPhotoTips(() => onFile(file));
+      if (!stage && file) choosePhoto(() => onFile(file));
     }}>
     <input ref={library} type="file" accept="image/jpeg,image/png,image/webp" hidden
       aria-label="Choose crab photograph" onChange={event => select(event.currentTarget)}/>
+    {!retake && (
+      <div className="capture-shortcuts">
+        <button type="button" className="primary" disabled={!!stage || model.status !== 'ready' || !model.data.available}
+          onClick={() => setCameraMode('live')}><Focus size={19} aria-hidden="true"/> Live camera</button>
+        <div className="capture-photo-control" ref={photoControl}
+          onBlur={event => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setPhotoOptionsOpen(false);
+          }}
+          onKeyDown={event => {
+            if (event.key !== 'Escape' || !photoOptionsOpen) return;
+            event.preventDefault();
+            closePhotoOptions();
+          }}>
+          <button ref={photoOptionsButton} type="button" className="secondary" disabled={!!stage}
+            aria-expanded={photoOptionsOpen} aria-controls={photoOptionsId} onClick={() => setPhotoOptionsOpen(open => !open)}>
+            <ImagePlus size={19} aria-hidden="true"/> Use a photo
+            <ChevronDown className="capture-photo-chevron" size={15} aria-hidden="true"/>
+          </button>
+          <div className="capture-photo-options" ref={photoOptions} id={photoOptionsId}
+            role="group" aria-label="Photo options" hidden={!photoOptionsOpen}>
+            {takePhoto}{uploadPhoto}
+          </div>
+        </div>
+      </div>
+    )}
     {photo && <figure className="capture-preview">
       <img ref={previewImage} src={preview || undefined} alt="Your selected crab photograph"/>
       <button type="button" className="capture-remove" aria-label="Remove photo" disabled={!!stage} onClick={() => {
         onRemove();
-        (retake ? cameraButton : uploadButton).current?.focus({preventScroll: true});
+        (retake ? cameraButton : photoOptionsButton).current?.focus({preventScroll: true});
       }}><X size={17} aria-hidden="true"/></button>
     </figure>}
     {photo && <>
@@ -636,21 +705,15 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
         </li>)}
       </ul>}
     </>}
-    <div className="capture-buttons">
+    {(photo || retake) && <div className="capture-buttons">
       {photo && extraPhotos.length < 2 && <button type="button" className="secondary" disabled={!!stage}
         onClick={() => extraLibrary.current?.click()}><ImagePlus size={19}/> Add another view</button>}
       {photo && <button className="primary capture-submit" disabled={!!stage || model.status !== 'ready'} onClick={onSubmit}>
         Identify crab <ArrowRight size={18}/>
       </button>}
-      <button ref={cameraButton} className={photo ? 'secondary' : 'primary'} disabled={!!stage} onClick={() => withPhotoTips(() => setCameraMode('photo'))}>
-        <Camera size={19}/>{retake || photo ? 'Retake photo' : 'Take a photo'}
-      </button>
-      {!retake && <button type="button" className="secondary" disabled={!!stage || model.status !== 'ready' || !model.data.available}
-        onClick={() => setCameraMode('live')}><Focus size={19} aria-hidden="true"/> Live camera</button>}
-      {(!retake || photo) && <button ref={uploadButton} className="secondary" disabled={!!stage} onClick={() => withPhotoTips(() => library.current?.click())}>
-        <ImagePlus size={19}/>{photo ? 'Change photo' : 'Upload photo'}
-      </button>}
-    </div>
+      {retake && takePhoto}
+      {retake && photo && uploadPhoto}
+    </div>}
     {photo && <p className="capture-privacy">Add up to two more views of the same crab, such as the front or side.</p>}
     {stage && <p className="capture-status" role="status"><LoaderCircle className="spin" size={18}/>{stages[stage]}</p>}
     {error && <p className="capture-error" role="alert">{error}</p>}

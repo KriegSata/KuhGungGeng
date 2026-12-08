@@ -227,15 +227,42 @@ describe('Shellfie classroom demo', () => {
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
   });
 
-  it('opens a live camera from the hero and stops the stream when it closes', async () => {
+  it('opens live identification from the hero primary action', async () => {
+    render(<App/>);
+    const live = screen.getByRole('button', {name: 'Live camera'});
+    expect(live).toHaveClass('primary');
+    await waitFor(() => expect(live).toBeEnabled());
+    fireEvent.click(live);
+    expect(await screen.findByRole('dialog', {name: 'Live crab identification'})).toBeVisible();
+  });
+
+  it('opens and dismisses the photo popover, then opens the still camera', async () => {
     const stop = vi.fn();
     const stream = {getTracks: () => [{stop}]};
     const getUserMedia = vi.fn().mockResolvedValue(stream);
     vi.stubGlobal('navigator', Object.create(window.navigator, {mediaDevices: {value: {getUserMedia}}}));
     render(<App/>);
-    const picker = within(screen.getByRole('group', {name: 'Identify a crab photo'}));
+    const capture = screen.getByRole('group', {name: 'Identify a crab photo'});
+    const picker = within(capture);
     const openLibrary = vi.spyOn(picker.getByLabelText('Choose crab photograph'), 'click');
-    fireEvent.click(picker.getByRole('button', {name: 'Take a photo'}));
+    const openOptions = picker.getByRole('button', {name: 'Use a photo', expanded: false});
+    const options = document.getElementById(openOptions.getAttribute('aria-controls')!)!;
+    expect(options).not.toBeVisible();
+    fireEvent.click(openOptions);
+    expect(openOptions).toHaveAttribute('aria-expanded', 'true');
+    const take = within(options).getByRole('button', {name: 'Take a photo'});
+    expect(take).toHaveFocus();
+    fireEvent.keyDown(take, {key: 'Escape'});
+    expect(options).not.toBeVisible();
+    expect(openOptions).toHaveFocus();
+    fireEvent.click(openOptions);
+    fireEvent.pointerDown(document.body);
+    expect(options).not.toBeVisible();
+    fireEvent.click(openOptions);
+    fireEvent.click(take);
+    expect(options).not.toBeVisible();
+    const tips = screen.getByRole('dialog', {name: 'Tips for a clear crab photo'});
+    fireEvent.click(within(tips).getByRole('button', {name: 'Continue'}));
     const camera = await screen.findByRole('dialog', {name: 'Take a crab photo'});
     const preview = within(camera).getByLabelText('Live camera preview') as HTMLVideoElement;
     await waitFor(() => expect(preview.srcObject).toBe(stream));
@@ -251,7 +278,10 @@ describe('Shellfie classroom demo', () => {
     const picker = within(screen.getByRole('group', {name: 'Identify a crab photo'}));
     const library = picker.getByLabelText('Choose crab photograph');
     const openLibrary = vi.spyOn(library, 'click');
+    fireEvent.click(picker.getByRole('button', {name: 'Use a photo'}));
     fireEvent.click(picker.getByRole('button', {name: 'Upload photo'}));
+    const tips = screen.getByRole('dialog', {name: 'Tips for a clear crab photo'});
+    fireEvent.click(within(tips).getByRole('button', {name: 'Continue'}));
     expect(openLibrary).toHaveBeenCalledOnce();
     const file = new File(['photo'], 'crab.jpg', {type: 'image/jpeg'});
     fireEvent.change(library, {target: {files: [file]}});
@@ -259,14 +289,14 @@ describe('Shellfie classroom demo', () => {
     fireEvent.click(picker.getByRole('button', {name: 'Remove photo'}));
     expect(picker.queryByRole('img', {name: 'Your selected crab photograph'})).not.toBeInTheDocument();
     expect(picker.queryByRole('button', {name: 'Identify crab'})).not.toBeInTheDocument();
-    expect(picker.getByRole('button', {name: 'Upload photo'})).toHaveFocus();
+    expect(picker.getByRole('button', {name: 'Use a photo'})).toHaveFocus();
     fireEvent.change(library, {target: {files: [file]}});
     expect(await picker.findByRole('img', {name: 'Your selected crab photograph'})).toBeInTheDocument();
     expect(location.hash).toBe('');
     const identify = picker.getByRole('button', {name: 'Identify crab'});
     await waitFor(() => expect(identify).toBeEnabled());
     fireEvent.click(identify);
-    expect(await screen.findByRole('heading', {name: 'Unsure match'})).toBeInTheDocument();
+    expect(await screen.findByRole('heading', {name: 'Crab could not be confirmed'})).toBeInTheDocument();
     expect(location.hash).toBe('#/observations/prediction-id');
   });
 
@@ -477,6 +507,8 @@ describe('Shellfie classroom demo', () => {
     const tip = within(await screen.findByRole('region', {name: 'The photo may be blurry'}));
     expect(tip.getByText(/tap the shell to focus/)).toBeVisible();
     fireEvent.click(tip.getByRole('button', {name: 'Retake photo'}));
+    const tips = screen.getByRole('dialog', {name: 'Tips for a clear crab photo'});
+    fireEvent.click(within(tips).getByRole('button', {name: 'Continue'}));
     const camera = within(await screen.findByRole('dialog', {name: 'Take a crab photo'}));
     expect(await camera.findByRole('alert')).toHaveTextContent('Camera access was blocked');
     expect(getUserMedia).toHaveBeenCalledOnce();
@@ -526,7 +558,7 @@ describe('Shellfie classroom demo', () => {
     expect(await screen.findByText('The identification model is unavailable.')).toBeInTheDocument();
   });
 
-  it('shows photo guidance in its own tab and links back to the homepage picker', async () => {
+  it('shows photo guidance in its own tab and returns to the picker through the field guide', async () => {
     render(<App/>);
     fireEvent.click(screen.getByRole('link', {name: 'Photo tips'}));
     expect(await screen.findByRole('heading', {name: 'Photo tips'})).toBeInTheDocument();
@@ -535,7 +567,7 @@ describe('Shellfie classroom demo', () => {
     const retakePhoto = comparison.getByRole('img', {name: /close crop/});
     expect(clearPhoto).toHaveAttribute('src', retakePhoto.getAttribute('src'));
     expect(comparison.getByText('Good photo')).toBeInTheDocument();
-    expect(comparison.getByText('Retake')).toBeInTheDocument();
+    expect(comparison.getByText('Bad photo')).toBeInTheDocument();
     expect(comparison.getByRole('button', {name: 'Framing', pressed: true})).toBeVisible();
     fireEvent.click(comparison.getByRole('button', {name: 'Focus'}));
     expect(comparison.getByRole('heading', {name: 'Details are blurry'})).toBeVisible();
@@ -545,9 +577,9 @@ describe('Shellfie classroom demo', () => {
     expect(retakePhoto).toHaveAccessibleName(/dark photo/);
     expect(clearPhoto).toHaveAccessibleName(/sharp, bright photo/);
     expect(screen.getByRole('heading', {name: 'Reading your results'})).toBeInTheDocument();
-    expect(screen.queryByRole('button', {name: 'Upload photo'})).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('link', {name: 'Use the photo picker'}));
-    expect(await screen.findByRole('button', {name: 'Upload photo'})).toBeInTheDocument();
+    expect(screen.queryByRole('button', {name: 'Use a photo'})).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', {name: 'Field guide'}));
+    expect(await screen.findByRole('button', {name: 'Use a photo'})).toBeInTheDocument();
   });
 
   it('shows a retry when the catalog cannot load', async () => {

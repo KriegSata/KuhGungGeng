@@ -540,8 +540,78 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .photo-tips-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .hero-capture .photo-tips-dialog .primary { background: var(--blue); color: white; }
 .hero-capture .photo-tips-dialog .secondary { background: var(--surface); color: var(--ink); border-color: var(--control-line); }
-.hero-capture { width: min(100%, 440px); padding: 0; border: 0; background: transparent; color: white; }
-.hero-capture .capture-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(208px, 100%), 1fr)); gap: 9px; }
+.hero-capture { width: min(100%, 440px); container-type: inline-size; color: white; }
+.capture-shortcuts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
+.capture-shortcuts :is(.primary, .secondary) {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 11px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: clamp(15px, 4.1cqi, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.capture-shortcuts svg { flex: none; }
+.capture-photo-control { position: relative; min-width: 0; }
+.hero-capture .capture-photo-control [aria-expanded="true"] { background: #102d96; border-color: #dbe4ff; }
+.capture-photo-chevron { rotate: 180deg; }
+[aria-expanded="true"] .capture-photo-chevron { rotate: 0deg; }
+.capture-photo-options {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: calc(100% + 12px);
+  inset-inline-end: 0;
+  width: min(16rem, 100cqi);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px #07185250, 0 2px 6px #07185226;
+}
+.capture-photo-options::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -6px;
+  inset-inline-end: min(22cqi, 6rem);
+  width: 11px;
+  height: 11px;
+  rotate: 45deg;
+  background: inherit;
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+}
+.capture-photo-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 700;
+}
+.capture-photo-choice svg { box-sizing: content-box; padding: 7px; border-radius: 8px; background: var(--soft-blue); color: var(--deep-blue); }
+.capture-photo-choice:hover { background: var(--soft-blue); }
+.hero-capture .capture-photo-choice:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.hero-capture .capture-privacy { margin-block: 10px 0; color: #edf2ff; max-width: 50ch; text-wrap: pretty; }
+@container (max-width: 295px) {
+  .capture-shortcuts { grid-template-columns: 1fr; }
+  .capture-photo-options::after { inset-inline-end: 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .capture-shortcuts button { transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease; }
+  .capture-shortcuts button:active:not(:disabled) { transform: translateY(1px); }
+  .capture-photo-options:not([hidden]) { animation: show-photo-options 160ms ease-out both; }
+  @keyframes show-photo-options { from { opacity: 0; translate: 0 5px; } }
+}
+.hero-capture .capture-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 9px; }
 .hero-capture .capture-buttons button { display: inline-flex; width: 100%; min-width: 0; align-items: center; justify-content: center; min-height: 62px; gap: 10px; padding: 14px 16px; border-radius: 14px; font-size: 18px; font-weight: 700; line-height: 1.3; white-space: normal; }
 .hero-capture .capture-buttons button svg { flex: none; width: 24px; height: 24px; }
 .hero-capture button:focus-visible { outline-color: var(--shell); }
@@ -550,7 +620,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-capture .secondary { background: #183dbc; border-color: #a8baff; color: white; }
 .hero-capture .secondary:hover:not(:disabled) { background: #244ad1; }
 .hero-capture .capture-submit { grid-column: 1 / -1; }
-.hero-capture .capture-preview { margin-bottom: 10px; }
+.hero-capture .capture-preview { margin-block: 12px 10px; }
 .hero-capture .capture-preview img { height: 148px; border-radius: 12px; background: #1038bb; }
 .hero-capture .photo-credit { color: #e8efff; }
 .hero-capture-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; margin-top: 13px; color: #eef2ff; font-size: 12px; line-height: 1.5; }
