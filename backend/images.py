@@ -40,9 +40,21 @@ def scan(content: bytes, settings: Settings) -> None:
 def photo_warnings(image: Image.Image) -> list[str]:
     small = np.asarray(image.resize((256, 256)).convert("L"), dtype=np.float32)
     flags = []
-    if small.mean() < 35:
+    exposure = float(small.mean())
+    # A studio background can dominate the mean while the subject is well lit.
+    # Only reconsider exposure when a substantial, detailed midtone region
+    # exists. Uniform darkness/white and genuinely dark subjects still fail.
+    content = (small > 15) & (small < 240)
+    if content.mean() >= .15:
+        vertical = content[1:] & content[:-1]
+        horizontal = content[:, 1:] & content[:, :-1]
+        detail = (np.abs(np.diff(small, axis=0))[vertical].mean()
+                  + np.abs(np.diff(small, axis=1))[horizontal].mean()) if vertical.any() and horizontal.any() else 0
+        if detail >= 7:
+            exposure = float(small[content].mean())
+    if exposure < 35:
         flags.append("underexposed")
-    if small.mean() > 225:
+    if exposure > 225:
         flags.append("overexposed")
     gradient = np.abs(np.diff(small, axis=0)).mean() + np.abs(np.diff(small, axis=1)).mean()
     if gradient < 7:

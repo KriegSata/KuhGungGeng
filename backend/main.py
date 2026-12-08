@@ -96,7 +96,11 @@ def create_app(settings: Settings | None = None):
     live_trackers = LiveTrackers()
     live_pipeline = LivePipeline(LivePolicy(alpha=settings.live_temporal_alpha,
         confidence=settings.live_species_confidence, margin=settings.live_species_margin,
+        asian_shore_confidence=settings.live_asian_shore_confidence,
+        asian_shore_margin=settings.live_asian_shore_margin,
+        species_detection_confidence=settings.live_species_detection_confidence,
         minimum_updates=settings.live_minimum_updates, classify_interval=settings.live_classify_interval,
+        buffer_seconds=settings.live_buffer_seconds,
         track_high_thresh=settings.live_track_high_thresh, track_low_thresh=settings.live_track_low_thresh,
         new_track_thresh=settings.live_new_track_thresh, track_buffer=settings.live_track_buffer))
 

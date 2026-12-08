@@ -18,7 +18,7 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 
 The launcher starts both servers from the installed dependencies and verifies that the bundled models loaded. It works with the internet disconnected. Stop any previously running app first. Open http://127.0.0.1:5173 after the script confirms the models loaded.
 
-To explicitly try the retrained detector/classifier with live v2, use `powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -Profile reviewed -Device auto`. The default remains `current`; both profiles are experimental. Auto uses CUDA when available and otherwise CPU. Dependencies must already be installed for disconnected use.
+Both launcher profiles now use guarded live v2. The default remains `current` with the original weights; no model replacement is required for the camera fixes. To explicitly try the retrained detector/classifier, use `powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -Profile reviewed -Device auto`. Both profiles are experimental. Auto uses CUDA when available and otherwise CPU. Dependencies must already be installed for disconnected use.
 
 For one-time dependency setup and manual startup:
 
@@ -40,20 +40,23 @@ Open **http://127.0.0.1:5173**. The API schema is at **http://127.0.0.1:8000/ope
 
 For a classroom demo, use **Take a photo** or **Upload photo** from the field guide, then select **Identify crab**. Switch between the model's suggestions to compare them with your photo. The result is available under **My observations**.
 
-Select **Live camera** in the field guide to track verified crabs across sampled frames.
+Select **Live camera** in the field guide to check crabs across sampled frames.
 Live tracking uses Ultralytics ByteTrack with separate, temporary state for each camera session.
-Only verified detections feed tracking; low-score verified boxes can recover an existing track.
-Missing boxes are hidden immediately, and species confirmation is retained for up to five seconds when the same track returns.
+Low-score proposals stay internal for track recovery. Tracks can start at 0.45 detector confidence (previously 0.70), but a public box still requires crop verification and acceptable image quality. An uncertain box without an independent verifier says **Possible crab**, never a species name or confirmed crab claim.
+Missing boxes are hidden immediately. Returning tracks need fresh species evidence. A current detector score below 0.60 clears any previous name; scores below 0.45 cannot display a box.
 Camera checks run sequentially with a 250 ms minimum interval; actual speed depends on inference latency.
 Tracking state expires after 30 seconds without frames. The training/ML extras include `lap`,
 the assignment solver required by ByteTrack.
-The camera draws a yellow **CRAB** box on a verified subject and shows its species
-name after three consecutive matching checks on that track.
+Species names require at least three matching fresh classification updates spanning a two-second buffer. During the buffer, tentative boxes remain visible and the camera asks you to hold steady. Classification continues gathering evidence; elapsed time alone cannot reveal a cached name. Weak, contradictory, lost or invalid evidence restarts the buffer. Set `LIVE_BUFFER_SECONDS` in `.env` to change the duration (default 2.0; 0 disables the time requirement), then restart the backend. The provisional score/margin rules are 0.80/0.20, with a stricter 0.95/0.35 rule for Asian shore crab. These scores are not calibrated probabilities; confidently wrong predictions remain possible. The rules are configurable through `LIVE_SPECIES_*` and `LIVE_ASIAN_SHORE_*` in `.env.example`.
+For rectangular crops, one classifier batch compares the native crop with an aspect-preserving padded view of the whole crab. Disagreement yields **Possible crab** or **Unsure**, with no name; two crop views count as only one frame. This preserves a check of shell edges and legs, but does not train new features or prove multi-angle accuracy.
+Live v2 removes the 100 ms browser sharpness burst and uses one detector pass per call, instead of automatically rerunning every empty frame or rejected crop at higher resolution. The browser's sharper-frame retry selects 960px detection; ordinary frames use 640px. Between scheduled classifications it can reuse crop verification for less than 750 ms, only on strong overlapping detections; every frame still runs the full-frame detector, and every classification update requires fresh crop verification. This reduces redundant calls, not a measured FPS guarantee.
 After two missed checks, it tries a sharper frame if the camera can provide one.
 Live frames do not create observations. Use the separate **Take a photo** mode
 to start a saved identification from the camera.
 
-Development startup automatically loads the bundled models, including when an older `.env` leaves `EXPERIMENTAL_CLASSIFIER` blank. The detector uses CUDA when available and otherwise runs on CPU. The species classifier runs on CPU. To disable predictions, set `USE_BUNDLED_CLASSIFIER=false` and clear `EXPERIMENTAL_CLASSIFIER`. Set `MODEL_MANIFEST` to use an approved local bundle when `EXPERIMENTAL_CLASSIFIER` is blank. Production requires an approved bundle.
+Development startup automatically loads the bundled models, including when an older `.env` leaves `EXPERIMENTAL_CLASSIFIER` blank. The launcher selects CUDA for live detection/classification when available and otherwise CPU. For manual startup, set both `LIVE_PIPELINE_V2=true` and `VITE_LIVE_PIPELINE_V2=true` and restart both servers; an old `.env` with false flags still uses the legacy camera path. To disable predictions, set `USE_BUNDLED_CLASSIFIER=false` and clear `EXPERIMENTAL_CLASSIFIER`. Set `MODEL_MANIFEST` to use an approved local bundle when `EXPERIMENTAL_CLASSIFIER` is blank. Production requires an approved bundle.
+
+The camera guards have not been validated on the reported 13 live trials. Improving learned mud-crab, mangrove-land-crab and partially obscured three-spot recognition still requires reviewed multi-angle examples, non-crab/unknown examples, and independent evaluation across all eight species. No training photos or recorded camera trials are present in this checkout, so no retraining or accuracy claim accompanies these runtime changes.
 
 Alternatively: `docker compose up --build`, then open **http://localhost:8080**. This Compose configuration is a local development deployment with PostgreSQL and hourly cleanup; it is not configured for public exposure.
 

@@ -8,7 +8,7 @@ The app's complete runtime asset inventory is [models/runtime-assets.json](../mo
 | `reviewed` — experimental live v2 | `runs/reviewed-retrain-v1/artifacts/classifier/weights/best.pt`, `runs/reviewed-retrain-v1/artifacts/detector/weights/best.pt` |
 | Optional binary verifier | `models/crab-verifier/verifier.ts`, `models/crab-verifier/calibration.json` |
 
-The launcher keeps `current` as its default. Choosing `reviewed` explicitly uses the retrained pair and enables the v2 frontend/backend together. This packaging task does not promote the retrained pair or enable the optional binary verifier/partial calibration automatically. Known non-crab/unknown rejection failures remain documented in [evaluation results](qa/calibration-rejection-v1/README.md).
+The launcher keeps `current` as its default. Both profiles now enable guarded live v2 in the frontend/backend together; choosing `reviewed` explicitly selects the retrained pair. The original weights remain the default. Neither the optional binary verifier nor the historical partial calibration is enabled automatically. See [current camera behavior](../README.md#run-locally) for the new provisional thresholds, tentative boxes and whole-crop checks. Known non-crab/unknown rejection failures remain documented in [evaluation results](qa/calibration-rejection-v1/README.md); those historical numbers do not evaluate the updated runtime policy.
 
 ## Before pushing
 

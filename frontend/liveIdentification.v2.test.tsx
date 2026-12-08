@@ -24,12 +24,13 @@ it('sends the v2 camera contract and displays server decisions without an extra 
   api.mockImplementation(async (_route: string, {body}: {body: FormData}) => {
     const seq = Number(body.get('sequence'));
     return {schema_version: 'shellfie.live.v2', sequence: seq, stream_generation: seq ? 'reset' : 'first', reason: null,
-      subjects: [{track_id: 1, bounds: [.1, .1, .8, .8], decision: seq ? 'unsure' : 'identified',
-        species_id: seq ? null : 'mud', name: seq ? null : 'Mud crab'}]};
+      subjects: seq >= 2 ? [] : [{track_id: 1, bounds: [.1, .1, .8, .8], decision: seq ? 'unsure' : 'identified',
+        tentative: Boolean(seq), species_id: seq ? null : 'mud', name: seq ? null : 'Mud crab'}]};
   });
   const preview = {current: video};
   const {result, unmount} = renderHook(() => useLiveIdentification(preview, true));
-  await act(async () => {await vi.advanceTimersByTimeAsync(110);});
+  await act(async () => {await vi.advanceTimersByTimeAsync(0);});
+  expect(api).toHaveBeenCalledOnce(); // no 100 ms sharpness burst before live requests
   expect(result.current.tracks[0].agreement).toBe(3);
   expect(result.current.message).toBe('Mud crab');
   const [route, {body}] = api.mock.calls[0];
@@ -42,6 +43,9 @@ it('sends the v2 camera contract and displays server decisions without an extra 
   expect(api.mock.calls[1][1].body.get('sequence')).toBe('1');
   expect(result.current.tracks[0].agreement).toBe(0);
   expect(result.current.tracks[0].name).toBeNull();
-  expect(result.current.message).toContain('Unsure');
+  expect(result.current.message).toContain('Possible crab');
+  await act(async () => {await vi.advanceTimersByTimeAsync(250);});
+  expect(result.current.tracks).toEqual([]);
+  expect(result.current.message).toContain('No crab confirmed');
   unmount();
 });

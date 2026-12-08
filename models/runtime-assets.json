@@ -57,7 +57,7 @@
     "current": {
       "classifier": "current_classifier",
       "detector": null,
-      "live_v2": false,
+      "live_v2": true,
       "assets": [
         "current_classifier",
         "current_detector",

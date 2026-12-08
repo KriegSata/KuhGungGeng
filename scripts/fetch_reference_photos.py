@@ -76,6 +76,11 @@ def main():
                                  licenseUrl=meta.get('LicenseUrl', {}).get('value', ''),
                                  title=title.removeprefix('File:'),
                                  changes='Wikimedia thumbnail; displayed with crop on guide cards.')
+        # Feature coordinates belong to the selected photograph. Retain them on
+        # metadata refresh, but do not copy them onto a replacement photograph.
+        prior = previous.get(identity, {})
+        if prior.get('title') == credits[identity]['title'] and prior.get('feature'):
+            credits[identity]['feature'] = prior['feature']
         print(f'Downloaded {identity}: {license_name}', flush=True)
     Path('frontend/reference-photos.json').write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding='utf-8')
 

@@ -17,12 +17,21 @@ describe('server temporal decisions', () => {
   it('rejects stale responses and malformed or contradictory subject contracts', () => {
     expect(parseLiveV2(result, 5).subjects).toEqual([subject]);
     expect(() => parseLiveV2(result, 6)).toThrow();
-    for (const patch of [{decision: 'unsure'}, {track_id: 0}, {bounds: [0, 0, Infinity, 1]},
+    for (const patch of [{decision: 'unsure'}, {tentative: true}, {tentative: 'yes'}, {track_id: 0}, {bounds: [0, 0, Infinity, 1]},
       {bounds: [.8, 0, .2, 1]}, {name: null}, {decision: undefined}]) {
       expect(() => parseLiveV2({...result, subjects: [{...subject, ...patch}]}, 5)).toThrow();
     }
     expect(() => parseLiveV2({...result, subjects: [subject, subject]}, 5)).toThrow();
     expect(() => parseLiveV2({subjects: [subject]}, 5)).toThrow();
+  });
+
+  it('keeps tentative boxes unnamed even after repeated camera responses', () => {
+    const tentative = {...subject, species_id: null, name: null, tentative: true, decision: 'checking' as const};
+    const parsed = parseLiveV2({...result, subjects: [tentative]}, 5);
+    let tracks = updateTracks([], parsed.subjects, () => 99);
+    for (let frame = 0; frame < 10; frame++) tracks = updateTracks(tracks, parsed.subjects, () => 99);
+    expect(tracks[0].name).toBeNull();
+    expect(tracks[0].agreement).toBe(0);
   });
 
   it('clears browser identity history when the server resets a camera generation', () => {

@@ -40,16 +40,24 @@ class LocalCrabDetector:
                 results = self.model.predict(imgsz=self.retry_size, **options)
         return results
 
+    def predict_live(self, *, source, imgsz, device, conf, verbose):
+        # The browser already requests a larger frame after missed detections.
+        # Do one detector forward per live call instead of repeating 640+960
+        # inference for every empty frame and every rejected crop.
+        with self.lock:
+            return self.model.predict(source=source, imgsz=imgsz, device=device, conf=conf,
+                                      iou=self.iou, agnostic_nms=True, verbose=verbose)
+
 
 POLICY_VERSION = 3
 MIN_VERIFICATION_CONFIDENCE = 0.60
 MAX_SUBJECTS = 5
 
 
-def _boxes(detector, image, confidence, *, device='cpu'):
+def _boxes(detector, image, confidence, *, device='cpu', live=False, imgsz=640):
     try:
-        result = detector.predict(source=image, imgsz=640, device=device,
-                                  conf=confidence, verbose=False)[0]
+        predict = getattr(detector, 'predict_live', detector.predict) if live else detector.predict
+        result = predict(source=image, imgsz=imgsz, device=device, conf=confidence, verbose=False)[0]
         boxes = result.boxes
         if boxes is None or not len(boxes):
             return []
@@ -90,7 +98,7 @@ def predict_subjects(detector, image, confidence, quality, top_k, classify, veri
     for bounds, crop, detection_confidence in crops:
         if verifier is not None and not verifier(crop):
             continue
-        warnings = photo_warnings(crop) if len(crops) > 1 else quality
+        warnings = photo_warnings(crop)
         result = classify(crop, warnings, top_k)
         if result["status"] != "identified":
             result["candidates"] = []

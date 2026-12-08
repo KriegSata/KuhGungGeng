@@ -4,6 +4,8 @@ import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
 type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null;
+  tentative?: boolean;
+  reason?: string;
   decision?: 'identified' | 'checking' | 'unsure'};
 type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
 type LiveResult = {subjects: Subject[]; reason: string | null};
@@ -26,6 +28,8 @@ export function parseLiveV2(value: unknown, sequence: number): LiveV2Result {
       || !subject.bounds.every(edge => Number.isFinite(edge) && edge >= 0 && edge <= 1)
       || subject.bounds[0] >= subject.bounds[2] || subject.bounds[1] >= subject.bounds[3]
       || !['identified', 'checking', 'unsure'].includes(subject.decision ?? '')
+      || (subject.tentative !== undefined && typeof subject.tentative !== 'boolean')
+      || (subject.tentative === true && subject.decision === 'identified')
       || (subject.decision === 'identified'
         ? typeof subject.species_id !== 'string' || !subject.species_id || typeof subject.name !== 'string' || !subject.name
         : subject.species_id !== null || subject.name !== null)) throw new Error('Invalid live subject');
@@ -119,7 +123,8 @@ function sharpness(pixels: ImageData) {
 }
 
 export async function captureFrame(video: HTMLVideoElement, maxSize: number, quality: number,
-  minSide = 0, maxBytes = Infinity, signal?: AbortSignal) {
+  minSide = 0, maxBytes = Infinity, burstSamples = 2, signal?: AbortSignal) {
+  signal?.throwIfAborted();
   const canvas = document.createElement('canvas');
   const {videoWidth: width, videoHeight: height} = video;
   const scale = Math.min(maxSize / Math.max(width, height), Math.max(1, minSide / Math.min(width, height)));
@@ -132,7 +137,7 @@ export async function captureFrame(video: HTMLVideoElement, maxSize: number, qua
   if (!context || !canvas.width || !canvas.height) throw new Error('Could not capture a camera frame.');
   const draw = () => context.drawImage(video, 0, 0, canvas.width, canvas.height);
   draw();
-  if (signal) {
+  if (signal && burstSamples > 0) {
     const thumbnail = document.createElement('canvas');
     const scale = 128 / Math.max(width, height);
     thumbnail.width = Math.max(3, Math.round(width * scale));
@@ -144,7 +149,7 @@ export async function captureFrame(video: HTMLVideoElement, maxSize: number, qua
         return sharpness(probe.getImageData(0, 0, thumbnail.width, thumbnail.height));
       };
       let best = score();
-      for (let sample = 0; sample < 2; sample++) {
+      for (let sample = 0; sample < burstSamples; sample++) {
         await new Promise<void>(resolve => window.setTimeout(resolve, 50));
         signal.throwIfAborted();
         if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.paused) break;
@@ -248,7 +253,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
       try {
         if (detail.high && !latest.length) setMessage('Checking a sharper frame…');
         const frame = await captureFrame(video, detail.high ? 2048 : 960, detail.high ? .9 : .86,
-          224, 1024 * 1024, controller.signal);
+          224, 1024 * 1024, useV2 ? 0 : 2, controller.signal);
         captured = true;
         if (stopped || document.hidden) return;
         await startSession();
@@ -272,6 +277,9 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         const touchesEdge = latest.some(({bounds: [left, top, right, bottom]}) =>
           left <= .02 || top <= .02 || right >= .98 || bottom >= .98);
         setMessage(names.length ? names.join(', ')
+          : latest.some(track => track.decision === 'checking' && track.reason === 'buffering')
+            ? 'Hold steady. Gathering evidence before identifying the species.'
+          : latest.some(track => track.tentative) ? 'Possible crab. Keep the whole crab in view; species not confirmed.'
           : latest.some(track => track.decision === 'unsure') ? 'Unsure. Keep the whole crab in view for another check.'
           : touchesEdge ? 'Move back to fit the whole crab in view.'
           : latest.length ? 'Crab detected. Hold steady while checking the species.'

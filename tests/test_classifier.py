@@ -112,11 +112,15 @@ def test_crab_detector_gates_and_crops_species_inference(tmp_path, monkeypatch):
         return [SimpleNamespace(boxes=boxes)]
 
     detector.predict = predict_detection
+    monkeypatch.setattr('backend.crab_guard.photo_warnings', lambda crop: [])
     result = classifier.predict(image, [], 2)
     assert result['candidates'][0]['species_id'] == 'a'
     assert [subject['bounds'] for subject in result['subjects']] == [[.15, .25, .55, .5625]]
     assert calls == [(40, 25)]
-    result = classifier.predict(image, ['underexposed'], 2)
+    # Crop quality controls classification; full-frame background warnings do
+    # not block a well-lit selected subject.
+    monkeypatch.setattr('backend.crab_guard.photo_warnings', lambda crop: ['underexposed'])
+    result = classifier.predict(image, [], 2)
     assert result['reason'] == 'poor_image_quality'
     assert result['subjects'][0]['candidates'] == []
     assert calls == [(40, 25)]

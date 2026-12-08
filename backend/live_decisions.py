@@ -22,9 +22,13 @@ class LiveBusy(RuntimeError):
 @dataclass(frozen=True)
 class LivePolicy:
     alpha: float = .25
-    confidence: float = .75
-    margin: float = .15
+    confidence: float = .80
+    margin: float = .20
+    asian_shore_confidence: float = .95
+    asian_shore_margin: float = .35
+    species_detection_confidence: float = .60
     minimum_updates: int = 3
+    buffer_seconds: float = 2.
     classify_interval: int = 3
     recheck_seconds: float = 2.
     evidence_seconds: float = 5.
@@ -34,15 +38,20 @@ class LivePolicy:
     max_tracks: int = 64
     max_detections: int = 50
     max_subjects: int = 5
-    track_high_thresh: float = .6
+    track_high_thresh: float = .35
     track_low_thresh: float = .1
-    new_track_thresh: float = .7
+    new_track_thresh: float = .45
     track_buffer: int = 10
     match_thresh: float = .9
 
     def __post_init__(self):
+        if not math.isfinite(self.buffer_seconds) or not 0 <= self.buffer_seconds <= 30:
+            raise ValueError('Invalid classification buffer')
         if not (0 < self.alpha <= 1 and 0 <= self.confidence <= 1 and 0 <= self.margin <= 1):
             raise ValueError('Invalid temporal thresholds')
+        if not all(math.isfinite(v) and 0 <= v <= 1 for v in (
+                self.asian_shore_confidence, self.asian_shore_margin, self.species_detection_confidence)):
+            raise ValueError('Invalid species thresholds')
         if not (0 < self.track_low_thresh < self.track_high_thresh <= self.new_track_thresh <= 1):
             raise ValueError('Require low < high <= new track thresholds')
         if not 0 < self.match_thresh <= 1:
@@ -62,6 +71,12 @@ class LivePolicy:
         text = json.dumps(asdict(self), sort_keys=True)
         return 'live-temporal-v1-' + hashlib.sha256(text.encode()).hexdigest()[:12]
 
+    def thresholds(self, label):
+        # Provisional false-positive guard, not calibrated probabilities.
+        if label == 'hemigrapsus-sanguineus':
+            return max(self.confidence, self.asian_shore_confidence), max(self.margin, self.asian_shore_margin)
+        return self.confidence, self.margin
+
 
 @dataclass
 class Evidence:
@@ -70,6 +85,7 @@ class Evidence:
     ema: np.ndarray | None = None
     updates: int = 0
     stable_updates: int = 0
+    stable_since: float | None = None
     last_update: float | None = None
     last_frame: int = -1
     winner: int | None = None
@@ -78,6 +94,7 @@ class Evidence:
     def clear(self, reason='collecting_evidence'):
         self.ema = None
         self.updates = self.stable_updates = 0
+        self.stable_since = None
         self.last_update = None
         self.last_frame = -1
         self.winner = None
@@ -85,11 +102,13 @@ class Evidence:
 
     def decision(self, now):
         if self.ema is None or self.last_update is None:
-            return dict(decision='checking', species_id=None, reason=self.reason,
+            return dict(decision='unsure' if self.reason in {'conflicting_crops', 'weak_detection'} else 'checking',
+                        species_id=None, reason=self.reason,
                         confidence=None, margin=None, fresh_update_count=0, evidence_age_ms=None)
         order = np.argsort(self.ema)[::-1]
         top, second = int(order[0]), int(order[1])
         confidence, margin = float(self.ema[top]), float(self.ema[top]-self.ema[second])
+        required_confidence, required_margin = self.policy.thresholds(self.labels[top])
         age = max(0., now-self.last_update)
         if age >= self.policy.evidence_seconds:
             decision, reason = 'unsure', 'stale_evidence'
@@ -97,8 +116,10 @@ class Evidence:
             decision, reason = 'unsure', self.reason
         elif self.stable_updates < self.policy.minimum_updates:
             decision, reason = 'checking', 'collecting_evidence'
-        elif confidence < self.policy.confidence or margin < self.policy.margin:
+        elif confidence < required_confidence or margin < required_margin:
             decision, reason = 'unsure', 'weak_aggregate'
+        elif self.stable_since is None or self.last_update-self.stable_since < self.policy.buffer_seconds:
+            decision, reason = 'checking', 'buffering'
         else:
             decision, reason = 'identified', 'temporal_confidence'
         return dict(decision=decision, species_id=self.labels[top] if decision == 'identified' else None,
@@ -110,27 +131,53 @@ class Evidence:
                 or frame-self.last_frame >= self.policy.classify_interval
                 or now-self.last_update >= self.policy.recheck_seconds)
 
-    def observe(self, values, frame, now):
+    def validate_vector(self, values):
         vector = np.asarray(values, dtype=np.float64)
         if (vector.shape != (len(self.labels),) or len(self.labels) < 2 or not np.isfinite(vector).all()
                 or np.any(vector < 0) or np.any(vector > 1) or abs(float(vector.sum())-1) > 1e-4):
             raise ValueError('Expected a full finite ordered probability vector')
+        return vector/vector.sum()
+
+    def observe_views(self, views, frame, now):
+        if not views:
+            raise ValueError('Expected at least one crop view')
+        vectors = [self.validate_vector(values) for values in views]
         if frame <= self.last_frame:
             raise FrameOrderError('Classification update already counted')
-        vector = vector/vector.sum()
+        if len({int(np.argmax(vector)) for vector in vectors}) != 1:
+            self.clear('conflicting_crops')
+            return
+        # Two views of one frame are only one temporal observation. Retain the
+        # weakest confidence/margin headroom, so either view can veto a name.
+        winner = int(np.argmax(vectors[0]))
+        confidence, margin = self.policy.thresholds(self.labels[winner])
+        def headroom(vector):
+            ordered = np.sort(vector)
+            return min(float(ordered[-1])-confidence, float(ordered[-1]-ordered[-2])-margin)
+        self.observe(min(vectors, key=headroom), frame, now)
+
+    def observe(self, values, frame, now):
+        vector = self.validate_vector(values)
+        if frame <= self.last_frame:
+            raise FrameOrderError('Classification update already counted')
         order = np.argsort(vector)[::-1]
         winner = int(order[0])
+        required_confidence, required_margin = self.policy.thresholds(self.labels[winner])
         contradiction = self.winner is not None and winner != self.winner
         if self.last_update is not None and (now-self.last_update >= self.policy.evidence_seconds or contradiction):
             self.clear('contradictory_evidence' if contradiction else 'collecting_evidence')
         self.ema = vector.copy() if self.ema is None else self.policy.alpha*vector+(1-self.policy.alpha)*self.ema
         self.updates += 1
         self.last_frame, self.last_update = frame, now
-        if vector[winner] < self.policy.confidence:
+        if vector[winner] < required_confidence:
             self.reason, self.stable_updates = 'low_confidence', 0
-        elif vector[winner]-vector[int(order[1])] < self.policy.margin:
+            self.stable_since = None
+        elif vector[winner]-vector[int(order[1])] < required_margin:
             self.reason, self.stable_updates = 'low_margin', 0
+            self.stable_since = None
         else:
+            if self.stable_since is None:
+                self.stable_since = now
             self.stable_updates += 1
             self.reason = 'contradictory_evidence' if contradiction else 'collecting_evidence'
         self.winner = winner
@@ -141,6 +188,8 @@ class TrackMemory:
     evidence: Evidence
     seen: float
     frame: int
+    verified_at: float | None = None
+    verified_bounds: list[float] | None = None
 
 
 @dataclass

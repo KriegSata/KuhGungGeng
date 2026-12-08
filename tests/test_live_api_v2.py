@@ -5,6 +5,7 @@ from sqlalchemy import select
 
 from backend.db import Prediction, Upload
 from backend.live_pipeline import LivePipeline
+from backend.live_decisions import LivePolicy
 from test_live_pipeline import FakeAdapter, FakeAssociator
 
 
@@ -19,7 +20,7 @@ def configure(client, settings):
     settings.live_pipeline_v2 = True
     adapter = ApiAdapter()
     client.app.state.inference = SimpleNamespace(info=lambda: dict(available=True))
-    client.app.state.live_pipeline = LivePipeline(associator_factory=FakeAssociator)
+    client.app.state.live_pipeline = LivePipeline(LivePolicy(buffer_seconds=0), associator_factory=FakeAssociator)
     client.app.state.live_adapter_factory = lambda inference, device, detector_device: adapter
     return adapter
 

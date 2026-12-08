@@ -149,14 +149,14 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
       <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview"
         onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
       {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
-        {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision}) =>
+        {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, tentative}) =>
           <div className="live-camera-box" key={id}
             data-confirmed={agreement >= requiredAgreement}
             data-tag-inside={top < .09}
             data-tag-right={left > .55}
             style={{left: `${left * 100}%`, top: `${top * 100}%`,
               width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`}}>
-            <span>{agreement >= requiredAgreement && name ? name : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
+            <span>{agreement >= requiredAgreement && name ? name : tentative ? 'Possible crab' : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
           </div>)}
       </div>}
       {!ready && !error && <p role="status">Allow camera access to see the live preview.</p>}
