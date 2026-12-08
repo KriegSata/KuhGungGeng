@@ -6,6 +6,8 @@ type Bounds = [number, number, number, number];
 type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null;
   tentative?: boolean;
   reason?: string;
+  buffer_duration_ms?: number;
+  buffer_remaining_ms?: number | null;
   decision?: 'identified' | 'checking' | 'unsure'};
 type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
 type LiveResult = {subjects: Subject[]; reason: string | null};
@@ -30,6 +32,10 @@ export function parseLiveV2(value: unknown, sequence: number): LiveV2Result {
       || !['identified', 'checking', 'unsure'].includes(subject.decision ?? '')
       || (subject.tentative !== undefined && typeof subject.tentative !== 'boolean')
       || (subject.tentative === true && subject.decision === 'identified')
+      || (subject.buffer_duration_ms !== undefined && (!Number.isFinite(subject.buffer_duration_ms) || subject.buffer_duration_ms < 0))
+      || (subject.buffer_remaining_ms != null && (!Number.isFinite(subject.buffer_remaining_ms)
+        || subject.buffer_remaining_ms < 0 || subject.buffer_duration_ms === undefined
+        || subject.buffer_remaining_ms > subject.buffer_duration_ms || subject.decision !== 'checking'))
       || (subject.decision === 'identified'
         ? typeof subject.species_id !== 'string' || !subject.species_id || typeof subject.name !== 'string' || !subject.name
         : subject.species_id !== null || subject.name !== null)) throw new Error('Invalid live subject');

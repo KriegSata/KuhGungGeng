@@ -104,7 +104,8 @@ class Evidence:
         if self.ema is None or self.last_update is None:
             return dict(decision='unsure' if self.reason in {'conflicting_crops', 'weak_detection'} else 'checking',
                         species_id=None, reason=self.reason,
-                        confidence=None, margin=None, fresh_update_count=0, evidence_age_ms=None)
+                        confidence=None, margin=None, fresh_update_count=0, evidence_age_ms=None,
+                        buffer_duration_ms=self.policy.buffer_seconds*1000, buffer_remaining_ms=None)
         order = np.argsort(self.ema)[::-1]
         top, second = int(order[0]), int(order[1])
         confidence, margin = float(self.ema[top]), float(self.ema[top]-self.ema[second])
@@ -124,7 +125,9 @@ class Evidence:
             decision, reason = 'identified', 'temporal_confidence'
         return dict(decision=decision, species_id=self.labels[top] if decision == 'identified' else None,
                     reason=reason, confidence=confidence, margin=margin, fresh_update_count=self.updates,
-                    evidence_age_ms=age*1000)
+                    evidence_age_ms=age*1000, buffer_duration_ms=self.policy.buffer_seconds*1000,
+                    buffer_remaining_ms=(max(0., self.policy.buffer_seconds-(self.last_update-self.stable_since))*1000
+                                         if decision == 'checking' and self.stable_since is not None else None))
 
     def due(self, frame, now):
         return (self.decision(now)['decision'] != 'identified' or self.last_update is None

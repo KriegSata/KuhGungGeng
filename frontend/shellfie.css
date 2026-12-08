@@ -608,6 +608,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .camera-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
 .camera-frame[data-ready="true"] video { opacity: 1; }
 .live-camera-overlay { position: relative; pointer-events: none; overflow: hidden; }
+.live-classification-buffers { display: grid; gap: .65rem; padding: 0 1rem 1rem; }
+.live-classification-buffer p { margin: 0 0 .35rem; font-size: .875rem; }
+.live-classification-bar { height: .5rem; overflow: hidden; border-radius: 999px; background: #dce3ff; }
+.live-classification-bar > div { height: 100%; background: #2046eb; transform-origin: left; transition: transform .2s linear; }
+@media (prefers-reduced-motion: reduce) { .live-classification-bar > div { transition: none; } }
 .live-camera-box {
   --live-box-color: #fff140;
   position: absolute; border: 2px solid var(--live-box-color); box-shadow: 0 0 0 1px #101c34a6;

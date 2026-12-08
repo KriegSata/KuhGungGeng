@@ -43,10 +43,13 @@ def test_default_buffer_requires_fresh_evidence_spanning_two_seconds():
     e = Evidence(('a', 'b'), LivePolicy())
     for frame, now in enumerate([0., .25, .5]):
         e.observe([.95, .05], frame, now)
+        assert e.decision(now)['buffer_remaining_ms'] == (2.-now)*1000
     assert e.decision(.5)['reason'] == 'buffering'
     assert e.decision(2.1)['species_id'] is None
+    assert e.decision(2.1)['buffer_remaining_ms'] == 1500
     e.observe([.95, .05], 3, 2.)
     assert e.decision(2.)['species_id'] == 'a'
+    assert e.decision(2.)['buffer_remaining_ms'] is None
 
 
 @pytest.mark.parametrize('reset', ['weak', 'contradiction', 'conflicting_crops', 'clear'])
@@ -67,6 +70,7 @@ def test_buffer_restarts_after_unreliable_evidence(reset):
         e.clear('recovered_track_requires_fresh_evidence')
     for frame, now in enumerate([2.2, 2.5, 2.8], start=4):
         e.observe(winner, frame, now)
+    assert e.decision(2.8)['buffer_remaining_ms'] > 1000
     assert e.decision(2.8)['species_id'] is None
     e.observe(winner, 7, 4.3)
     assert e.decision(4.3)['species_id'] == ('b' if reset == 'contradiction' else 'a')

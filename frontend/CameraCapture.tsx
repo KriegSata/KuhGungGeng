@@ -1,6 +1,7 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {Camera, ImagePlus, X} from 'lucide-react';
 import {captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
+import ClassificationBuffer from './ClassificationBuffer';
 
 function cameraError(error: unknown) {
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';
@@ -165,6 +166,7 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
     {error ? <p className="camera-message" role="alert">{error}</p>
       : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
       : <p className="camera-message">Keep the whole crab in view.</p>}
+    {live && ready && !error && <ClassificationBuffer tracks={tracks}/>}
     {live && lastSpecies.length > 0 && <p className="camera-message">Last identified</p>}
     {(!live || error || lastSpecies.length > 0 || (ready && (nextCameraId || offerPhoto))) && <div className="camera-actions">
       {live && lastSpecies.map(([speciesId, name]) =>

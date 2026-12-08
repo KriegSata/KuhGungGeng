@@ -17,7 +17,9 @@ describe('server temporal decisions', () => {
   it('rejects stale responses and malformed or contradictory subject contracts', () => {
     expect(parseLiveV2(result, 5).subjects).toEqual([subject]);
     expect(() => parseLiveV2(result, 6)).toThrow();
-    for (const patch of [{decision: 'unsure'}, {tentative: true}, {tentative: 'yes'}, {track_id: 0}, {bounds: [0, 0, Infinity, 1]},
+    for (const patch of [{decision: 'unsure'}, {buffer_duration_ms: -1}, {buffer_remaining_ms: 2000},
+      {buffer_duration_ms: 2000, buffer_remaining_ms: NaN}, {buffer_duration_ms: 2000, buffer_remaining_ms: 3000},
+      {tentative: true}, {tentative: 'yes'}, {track_id: 0}, {bounds: [0, 0, Infinity, 1]},
       {bounds: [.8, 0, .2, 1]}, {name: null}, {decision: undefined}]) {
       expect(() => parseLiveV2({...result, subjects: [{...subject, ...patch}]}, 5)).toThrow();
     }
