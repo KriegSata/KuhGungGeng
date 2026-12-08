@@ -622,8 +622,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .camera-frame p { max-width: 24ch; margin: 0; padding: 12px; text-align: center; }
 .camera-capture .camera-message { margin: 12px 0; color: var(--muted); font-size: 15px; }
 .camera-capture .camera-message[role="alert"] { color: #8a2c1e; }
-.camera-gemini { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; }
-.camera-gemini input { margin: 3px 0 0; }
+.camera-gemini { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 10px; font-size: 14px; }
+.camera-gemini input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; padding: 0; accent-color: var(--blue); }
 .camera-gemini small { display: block; color: var(--muted); }
 .camera-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-capture .camera-actions .primary { min-height: 44px; background: var(--blue); color: white; }
