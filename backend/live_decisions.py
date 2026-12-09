@@ -26,9 +26,9 @@ class LivePolicy:
     margin: float = .20
     asian_shore_confidence: float = .95
     asian_shore_margin: float = .35
-    species_detection_confidence: float = .60
+    species_detection_confidence: float = .35
     minimum_updates: int = 3
-    buffer_seconds: float = 2.
+    buffer_seconds: float = 0.
     classify_interval: int = 3
     recheck_seconds: float = 2.
     evidence_seconds: float = 5.

@@ -39,8 +39,8 @@ def test_contradiction_weak_evidence_and_staleness_immediately_hide_a_name():
     assert e.decision(6)['fresh_update_count'] == 0
 
 
-def test_default_buffer_requires_fresh_evidence_spanning_two_seconds():
-    e = Evidence(('a', 'b'), LivePolicy())
+def test_optional_buffer_requires_fresh_evidence_spanning_two_seconds():
+    e = Evidence(('a', 'b'), LivePolicy(buffer_seconds=2.))
     for frame, now in enumerate([0., .25, .5]):
         e.observe([.95, .05], frame, now)
         assert e.decision(now)['buffer_remaining_ms'] == (2.-now)*1000
@@ -54,7 +54,7 @@ def test_default_buffer_requires_fresh_evidence_spanning_two_seconds():
 
 @pytest.mark.parametrize('reset', ['weak', 'contradiction', 'conflicting_crops', 'clear'])
 def test_buffer_restarts_after_unreliable_evidence(reset):
-    e = Evidence(('a', 'b'), LivePolicy())
+    e = Evidence(('a', 'b'), LivePolicy(buffer_seconds=2.))
     for frame, now in enumerate([0., 1., 2.]):
         e.observe([.95, .05], frame, now)
     assert e.decision(2.)['species_id'] == 'a'
@@ -163,3 +163,11 @@ def test_registry_cannot_evict_an_inflight_camera_or_overlap_it():
                 pass
     with registry.session('b', 'two', ('model',)):
         assert ('a', 'one') not in registry.entries
+
+
+def test_default_has_no_time_buffer_after_required_updates():
+    e = Evidence(("a", "b"), LivePolicy())
+    for frame in range(3):
+        e.observe([.95, .05], frame, frame * .01)
+    assert e.decision(.02)["species_id"] == "a"
+    assert e.decision(.02)["buffer_duration_ms"] == 0

@@ -52,7 +52,7 @@ def test_active_verifier_requires_saved_guesses_to_be_rechecked():
     candidates = [{"species_id": "ocypode-ceratophthalma", "confidence": .76}]
     saved = {"status": "identified", "reason": None, "model_version": "before-verifier",
              "candidates": candidates, "subjects": [{"status": "identified", "candidates": candidates}],
-             "image_validation": {"passed": True, "policy_version": 3}}
+             "image_validation": {"passed": True, "policy_version": 4}}
     assert public_prediction(saved, "before-verifier")["candidates"] == candidates
     result = public_prediction(saved, "with-verifier")
     assert result["reason"] == "crab_validation_required"
@@ -122,7 +122,7 @@ def test_inconclusive_species_cannot_publish_a_crab_detection(client, photo):
     with client.app.state.sessions.begin() as db:
         saved = db.get(Prediction, result["id"])
         saved.result = {**saved.result, **inference.predict.return_value,
-                        "image_validation": {"passed": True, "policy_version": 3}}
+                        "image_validation": {"passed": True, "policy_version": 4}}
     for entry in [result, client.get("/api/predictions/" + result["id"]).json(),
                   client.get("/api/predictions").json()["items"][0]]:
         assert entry["reason"] == "crab_not_confirmed"

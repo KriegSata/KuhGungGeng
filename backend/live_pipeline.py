@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import ImageOps
 
-from .crab_guard import _boxes, MIN_VERIFICATION_CONFIDENCE
+from .crab_guard import _boxes, VERIFICATION_CONFIDENCE
 from .images import photo_warnings
 from .live_decisions import Evidence, FrameOrderError, LivePolicy, StreamRegistry, TrackMemory
 
@@ -43,7 +43,7 @@ class LiveModelAdapter:
 
     def verify(self, image, detection):
         crop = image.crop(detection['pixel_bounds'])
-        confidence = max(self.classifier.detection_confidence, MIN_VERIFICATION_CONFIDENCE)
+        confidence = VERIFICATION_CONFIDENCE
         with self.classifier.lock:
             if not _boxes(self.classifier.detector, crop, confidence, device=self.detector_device, live=True):
                 return None

@@ -1,6 +1,6 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {Camera, ImagePlus, X} from 'lucide-react';
-import {captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
+import {cameraFilter, captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
 import ClassificationBuffer from './ClassificationBuffer';
 
 function cameraError(error: unknown) {
@@ -148,6 +148,7 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
     </header>
     <div ref={frame} className="camera-frame" data-ready={ready}>
       <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview"
+        style={{filter: cameraFilter}}
         onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
       {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
         {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, tentative}) =>

@@ -15,6 +15,7 @@ type LiveV2Result = LiveResult & {schema_version: 'shellfie.live.v2'; sequence: 
 type FrameDetail = {high: boolean; misses: number};
 
 export const requiredAgreement = 3;
+export const cameraFilter = 'saturate(1.25)';
 const useV2 = import.meta.env.VITE_LIVE_PIPELINE_V2 === 'true';
 const normalDetail: FrameDetail = {high: false, misses: 0};
 
@@ -141,6 +142,7 @@ export async function captureFrame(video: HTMLVideoElement, maxSize: number, qua
   }
   const context = canvas.getContext('2d');
   if (!context || !canvas.width || !canvas.height) throw new Error('Could not capture a camera frame.');
+  context.filter = cameraFilter;
   const draw = () => context.drawImage(video, 0, 0, canvas.width, canvas.height);
   draw();
   if (signal && burstSamples > 0) {
@@ -246,7 +248,6 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         return;
       }
       
-      const nextSampleAt = performance.now() + 250;
       let retryDelay: number | undefined;
       let captured = false;
       let timedOut = false;
@@ -315,7 +316,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         window.clearTimeout(timeout);
         request = undefined;
         if (!stopped) {
-          timer = window.setTimeout(sample, retryDelay ?? Math.max(0, nextSampleAt - performance.now()));
+          timer = window.setTimeout(sample, retryDelay ?? 0);
         }
       }
     }

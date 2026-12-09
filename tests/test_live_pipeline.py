@@ -26,7 +26,7 @@ def test_real_adapter_serializes_shared_models_and_keeps_low_scores_internal(mon
     detection = adapter.detect(image, .1, 50)[0]
     assert detection['bounds'] == [.1, .2, .6, .7]
     assert adapter.verify(image, detection).size == (50, 50)
-    assert calls == [.1, .6]
+    assert calls == [.1, .1]
 
 
 class FakeAssociator:
@@ -237,7 +237,7 @@ def test_tracker_creation_recovery_and_ids_with_real_cpu_bytetrack():
 
 
 def test_weak_or_missing_detections_cannot_reuse_a_confident_species_name():
-    p, _, adapter = pipeline()
+    p, _, adapter = pipeline(LivePolicy(buffer_seconds=0, species_detection_confidence=.6))
     for seq in range(3):
         send(p, adapter, seq)
     adapter.detections[0]['detection_confidence'] = .5
@@ -253,7 +253,7 @@ def test_weak_or_missing_detections_cannot_reuse_a_confident_species_name():
 
 
 def test_live_buffer_keeps_boxes_unnamed_and_restarts_after_disappearance():
-    p, now, adapter = pipeline(LivePolicy())
+    p, now, adapter = pipeline(LivePolicy(buffer_seconds=2.))
     adapter.independent = False
     for seq, moment in enumerate([0., .25, .5, 1., 1.5]):
         now[0] = moment

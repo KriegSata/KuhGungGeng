@@ -108,7 +108,7 @@ def test_crab_detector_gates_and_crops_species_inference(tmp_path, monkeypatch):
     def predict_detection(**kwargs):
         boxes = Boxes()
         if kwargs['source'].size == (90, 70):
-            boxes.conf = torch.tensor([.4, .4])
+            boxes.conf = torch.tensor([.05, .05])
         return [SimpleNamespace(boxes=boxes)]
 
     detector.predict = predict_detection

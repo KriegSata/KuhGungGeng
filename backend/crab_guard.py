@@ -49,8 +49,8 @@ class LocalCrabDetector:
                                       iou=self.iou, agnostic_nms=True, verbose=verbose)
 
 
-POLICY_VERSION = 3
-MIN_VERIFICATION_CONFIDENCE = 0.60
+POLICY_VERSION = 4
+VERIFICATION_CONFIDENCE = 0.10
 MAX_SUBJECTS = 5
 
 
@@ -83,7 +83,7 @@ def verified_crops(detector, image, confidence, *, with_scores=False):
                 image = source.convert("RGB")
         except OSError as error:
             raise CrabValidationUnavailable("Could not read the photo for detection") from error
-    threshold = max(confidence, MIN_VERIFICATION_CONFIDENCE)
+    threshold = VERIFICATION_CONFIDENCE
     for score, (left, top, right, bottom) in _boxes(detector, image, confidence)[:MAX_SUBJECTS]:
         crop = image.crop((left, top, right, bottom))
         if _boxes(detector, crop, threshold):
