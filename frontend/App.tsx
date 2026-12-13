@@ -9,6 +9,7 @@ import SpeciesPhoto, {PhotoCredit, referencePhoto} from './SpeciesPhoto';
 import type {PhotoFeature} from './SpeciesPhoto';
 import NutritionDetails from './NutritionDetails';
 import CameraCapture from './CameraCapture';
+import {liveGeminiSupported} from './liveIdentification';
 import Overview, {OverviewSignoff} from './Overview';
 import {useScrollReveal} from './useScrollReveal';
 
@@ -55,7 +56,7 @@ const habitatFilters = [
 type Habitat = typeof habitatFilters[number]['label'];
 
 type Resource<T> = {status: 'loading'} | {status: 'ready'; data: T} | {status: 'failed'; message: string};
-type Model = {available: boolean; version?: string; species_ids?: string[]};
+type Model = {available: boolean; version?: string; species_ids?: string[]; live_gemini_available?: boolean};
 type PhotoSelection = {file: File; uploadId?: string};
 type PhotoStage = 'preparing' | 'uploading' | 'analyzing';
 
@@ -371,7 +372,7 @@ export default function App() {
       {overviewActive && <OverviewSignoff guide={guide}/>}
       <div className="shell-footer-inner">
         <div className="shell-footer-identity">{!overviewActive && <BrandLink/>}<p>Philippine crab field guide</p></div>
-        <a className="shell-footer-review" href="#/review">Reviewer workspace <ArrowRight size={16} aria-hidden="true"/></a>
+        {!inReview && <a className="shell-footer-review" href="#/review">Reviewer workspace <ArrowRight size={16} aria-hidden="true"/></a>}
       </div>
     </footer>
   </>;
@@ -567,6 +568,7 @@ function FeaturedCarousel({species, onOpen}: {species: Species[]; onOpen: () => 
 type PhotoPickerProps = ReturnType<typeof usePhotoIdentification> & {model: Resource<Model>; retryModel: () => void};
 
 function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryModel, onFile, onAddPhotos, onRemoveExtra, onRemove, onSubmit, retake = false}: PhotoPickerProps & {retake?: boolean}) {
+  const geminiAvailable = liveGeminiSupported && model.status === 'ready' && model.data.live_gemini_available === true;
   const library = useRef<HTMLInputElement>(null);
   const extraLibrary = useRef<HTMLInputElement>(null);
   const previewImage = useRef<HTMLImageElement>(null);
@@ -663,6 +665,7 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
     {!retake && (
       <div className="capture-shortcuts">
         <button type="button" className="primary" disabled={!!stage || model.status !== 'ready' || !model.data.available}
+          aria-description={geminiAvailable ? 'Live camera sends selected crab crops to Google Gemini.' : undefined}
           onClick={() => setCameraMode('live')}><Focus size={19} aria-hidden="true"/> Live camera</button>
         <div className="capture-photo-control" ref={photoControl}
           onBlur={event => {
@@ -736,7 +739,7 @@ function PhotoPicker({photo, extraPhotos, preview, stage, error, model, retryMod
         <button type="button" className="primary" onClick={continuePhotoAction}>Continue</button>
       </div>
     </dialog>
-    {cameraMode && <CameraCapture live={cameraMode === 'live'} onClose={() => setCameraMode(undefined)}
+    {cameraMode && <CameraCapture live={cameraMode === 'live'} geminiOptIn={geminiAvailable} onClose={() => setCameraMode(undefined)}
       onPhoto={onFile} onUpload={() => library.current?.click()} onUsePhotoMode={() => setCameraMode('photo')}/>}
   </div>;
 }

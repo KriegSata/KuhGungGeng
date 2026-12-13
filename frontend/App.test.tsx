@@ -236,11 +236,16 @@ describe('Shellfie classroom demo', () => {
     expect(await screen.findByRole('dialog', {name: 'Live crab identification'})).toBeVisible();
   });
 
-  it('opens and dismisses the photo popover, then opens the still camera', async () => {
+  it('opens and dismisses the photo popover, then switches cameras in photo mode', async () => {
     const stop = vi.fn();
-    const stream = {getTracks: () => [{stop}]};
-    const getUserMedia = vi.fn().mockResolvedValue(stream);
-    vi.stubGlobal('navigator', Object.create(window.navigator, {mediaDevices: {value: {getUserMedia}}}));
+    const stopSecond = vi.fn();
+    const stream = {getTracks: () => [{stop}], getVideoTracks: () => [{getSettings: () => ({deviceId: 'rear'})}]};
+    const secondStream = {getTracks: () => [{stop: stopSecond}], getVideoTracks: () => [{getSettings: () => ({deviceId: 'front'})}]};
+    const getUserMedia = vi.fn().mockResolvedValueOnce(stream).mockResolvedValueOnce(secondStream);
+    const enumerateDevices = vi.fn().mockResolvedValue([
+      {kind: 'videoinput', deviceId: 'rear'}, {kind: 'videoinput', deviceId: 'front'},
+    ]);
+    vi.stubGlobal('navigator', Object.create(window.navigator, {mediaDevices: {value: {getUserMedia, enumerateDevices}}}));
     render(<App/>);
     const capture = screen.getByRole('group', {name: 'Identify a crab photo'});
     const picker = within(capture);
@@ -268,8 +273,19 @@ describe('Shellfie classroom demo', () => {
     await waitFor(() => expect(preview.srcObject).toBe(stream));
     expect(getUserMedia).toHaveBeenCalledWith(expect.objectContaining({audio: false, video: expect.objectContaining({facingMode: {ideal: 'environment'}})}));
     expect(openLibrary).not.toHaveBeenCalled();
-    fireEvent.click(within(camera).getByRole('button', {name: 'Close camera'}));
+    const controls = within(camera);
+    fireEvent.loadedData(preview);
+    const capturePhoto = controls.getByRole('button', {name: 'Capture photo'});
+    expect(capturePhoto).toBeEnabled();
+    fireEvent.click(await controls.findByRole('button', {name: 'Switch camera'}));
+    expect(capturePhoto).toBeDisabled();
+    await waitFor(() => expect(preview.srcObject).toBe(secondStream));
+    expect(getUserMedia).toHaveBeenLastCalledWith(expect.objectContaining({video: expect.objectContaining({deviceId: {exact: 'front'}})}));
     expect(stop).toHaveBeenCalledOnce();
+    fireEvent.loadedData(preview);
+    expect(capturePhoto).toBeEnabled();
+    fireEvent.click(controls.getByRole('button', {name: 'Close camera'}));
+    expect(stopSecond).toHaveBeenCalledOnce();
     expect(screen.queryByRole('dialog', {name: 'Take a crab photo'})).not.toBeInTheDocument();
   });
 

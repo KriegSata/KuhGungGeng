@@ -99,9 +99,11 @@ def test_gemini_opt_in_checks_a_crop_without_blocking_and_tracks_locally():
     adapter.independent = False
     adapter.vectors = [[.63, .27, .10]]
     for seq in range(3):
-        assert send(p, adapter, seq, stream='local')['subjects'] == []
+        local = send(p, adapter, seq, stream='local')['subjects'][0]
+        assert local['tentative'] and local['species_id'] is None
     assert not p.gemini.futures
-    assert send(p, adapter, 0, gemini_opt_in=True)['subjects'] == []
+    first = send(p, adapter, 0, gemini_opt_in=True)['subjects'][0]
+    assert first['tentative'] and first['species_id'] is None
     checking = send(p, adapter, 1, gemini_opt_in=True)['subjects'][0]
     assert checking['reason'] == 'gemini_checking' and checking['species_id'] is None
     assert len(p.gemini.futures) == 1 and not p.gemini.futures[0].done()
@@ -115,8 +117,9 @@ def test_gemini_opt_in_checks_a_crop_without_blocking_and_tracks_locally():
     adapter.detections, saved = [], adapter.detections
     assert send(p, adapter, 3, gemini_opt_in=True)['subjects'] == []
     adapter.detections = saved
-    assert send(p, adapter, 4, gemini_opt_in=True)['subjects'] == []
-    assert send(p, adapter, 5, gemini_opt_in=True)['subjects'] == []
+    for seq in (4, 5):
+        recovered = send(p, adapter, seq, gemini_opt_in=True)['subjects'][0]
+        assert recovered['tentative'] and recovered['species_id'] is None
     assert len(p.gemini.futures) == 1
 
 
@@ -128,7 +131,8 @@ def test_gemini_disagreement_does_not_override_local_classification():
     send(p, adapter, 0, gemini_opt_in=True)
     send(p, adapter, 1, gemini_opt_in=True)
     p.gemini.futures[0].set_result('b')
-    assert send(p, adapter, 2, gemini_opt_in=True)['subjects'] == []
+    disagreed = send(p, adapter, 2, gemini_opt_in=True)['subjects'][0]
+    assert disagreed['tentative'] and disagreed['species_id'] is None
     adapter.vectors = [[.93, .05, .02]]
     send(p, adapter, 3, gemini_opt_in=True)
     send(p, adapter, 4, gemini_opt_in=True)
@@ -309,23 +313,25 @@ def test_weak_or_missing_detections_cannot_reuse_a_confident_species_name():
 
 def test_live_buffer_keeps_boxes_unnamed_and_restarts_after_disappearance():
     p, now, adapter = pipeline(LivePolicy(buffer_seconds=2.))
+    p.gemini = GeminiStub()
     adapter.independent = False
     for seq, moment in enumerate([0., .25, .5, 1., 1.5]):
         now[0] = moment
-        subject = send(p, adapter, seq)['subjects'][0]
+        subject = send(p, adapter, seq, gemini_opt_in=True)['subjects'][0]
         assert subject['species_id'] is None and subject['tentative']
     assert subject['reason'] == 'buffering'
     now[0] = 2.
-    assert send(p, adapter, 5)['subjects'][0]['species_id'] == 'a'
+    assert send(p, adapter, 5, gemini_opt_in=True)['subjects'][0]['species_id'] == 'a'
+    assert not p.gemini.futures
     detections = adapter.detections
     adapter.detections = []
-    assert send(p, adapter, 6)['subjects'] == []
+    assert send(p, adapter, 6, gemini_opt_in=True)['subjects'] == []
     adapter.detections = detections
     for seq, moment in enumerate([2.1, 2.4, 2.8], start=7):
         now[0] = moment
-        assert send(p, adapter, seq)['subjects'][0]['species_id'] is None
+        assert send(p, adapter, seq, gemini_opt_in=True)['subjects'][0]['species_id'] is None
     now[0] = 4.2
-    assert send(p, adapter, 10)['subjects'][0]['species_id'] == 'a'
+    assert send(p, adapter, 10, gemini_opt_in=True)['subjects'][0]['species_id'] == 'a'
 
 
 def test_camera_without_detections_never_calls_the_species_classifier():

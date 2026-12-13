@@ -4,16 +4,14 @@ import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
 type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null;
-<<<<<<< HEAD
   tentative?: boolean;
   reason?: string;
   buffer_duration_ms?: number;
   buffer_remaining_ms?: number | null;
-  decision?: 'identified' | 'checking' | 'unsure'};
-=======
-  decision?: 'identified' | 'checking' | 'unsure'; source?: 'gemini_assisted'; reason?: string};
->>>>>>> JiantestingUI
+  decision?: 'identified' | 'checking' | 'unsure';
+  source?: 'gemini_assisted'};
 type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
+type RecentCrab = {id: string; speciesId: string; name: string};
 type LiveResult = {subjects: Subject[]; reason: string | null};
 type LiveV2Result = LiveResult & {schema_version: 'shellfie.live.v2'; sequence: number; stream_generation: string};
 type FrameDetail = {high: boolean; misses: number};
@@ -36,16 +34,13 @@ export function parseLiveV2(value: unknown, sequence: number): LiveV2Result {
       || !subject.bounds.every(edge => Number.isFinite(edge) && edge >= 0 && edge <= 1)
       || subject.bounds[0] >= subject.bounds[2] || subject.bounds[1] >= subject.bounds[3]
       || !['identified', 'checking', 'unsure'].includes(subject.decision ?? '')
-<<<<<<< HEAD
       || (subject.tentative !== undefined && typeof subject.tentative !== 'boolean')
       || (subject.tentative === true && subject.decision === 'identified')
       || (subject.buffer_duration_ms !== undefined && (!Number.isFinite(subject.buffer_duration_ms) || subject.buffer_duration_ms < 0))
       || (subject.buffer_remaining_ms != null && (!Number.isFinite(subject.buffer_remaining_ms)
         || subject.buffer_remaining_ms < 0 || subject.buffer_duration_ms === undefined
         || subject.buffer_remaining_ms > subject.buffer_duration_ms || subject.decision !== 'checking'))
-=======
       || (subject.source !== undefined && (subject.source !== 'gemini_assisted' || subject.decision !== 'identified'))
->>>>>>> JiantestingUI
       || (subject.decision === 'identified'
         ? typeof subject.species_id !== 'string' || !subject.species_id || typeof subject.name !== 'string' || !subject.name
         : subject.species_id !== null || subject.name !== null)) throw new Error('Invalid live subject');
@@ -222,6 +217,7 @@ function retryMessage(error: unknown, timedOut: boolean, captured: boolean) {
 
 export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null>, enabled: boolean, geminiOptIn = false) {
   const [tracks, setTracks] = useState<Track[]>([]);
+  const [recentCrabs, setRecentCrabs] = useState<RecentCrab[]>([]);
   const [message, setMessage] = useState('Checking for crabs…');
 
   useEffect(() => {
@@ -292,17 +288,27 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         detail = nextFrameDetail(detail, result, Math.max(video.videoWidth, video.videoHeight) > 960);
         latest = updateTrackHistory(history, result.subjects, performance.now(), () => ++identity);
         setTracks(latest);
-        const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement)
-          .map(track => track.source === 'gemini_assisted' ? `${track.name} (Gemini-assisted)` : track.name))];
+        const confirmed = latest.flatMap(({id, species_id, name, agreement}) =>
+          agreement >= requiredAgreement && species_id && name
+            ? [{id: JSON.stringify([streamId, generation, id, species_id]), speciesId: species_id, name}]
+            : []);
+        if (confirmed.length) {
+          setRecentCrabs(previous => {
+            const existing = new Set(previous.map(crab => crab.id));
+            const added = confirmed.filter(crab => !existing.has(crab.id));
+            return added.length ? [...added, ...previous] : previous;
+          });
+        }
+        const names = [...new Set(confirmed.map(crab => crab.name))];
         const touchesEdge = latest.some(({bounds: [left, top, right, bottom]}) =>
           left <= .02 || top <= .02 || right >= .98 || bottom >= .98);
         setMessage(names.length ? names.join(', ')
           : latest.some(track => track.decision === 'checking' && track.reason === 'buffering')
             ? 'Hold steady. Gathering evidence before identifying the species.'
+          : latest.some(track => track.reason === 'gemini_checking') ? 'Checking the species. Hold the crab in view.'
           : latest.some(track => track.tentative) ? 'Possible crab. Keep the whole crab in view; species not confirmed.'
           : latest.some(track => track.decision === 'unsure') ? 'Unsure. Keep the whole crab in view for another check.'
           : touchesEdge ? 'Move back to fit the whole crab in view.'
-          : latest.some(track => track.reason === 'gemini_checking') ? 'Gemini is checking the species. Hold the crab in view.'
           : latest.length ? 'Crab detected. Hold steady while checking the species.'
           : result.reason === 'poor_image_quality' ? 'Hold steady, move closer, and aim for even light.'
           : 'No crab confirmed. Keep the whole crab in view.');
@@ -352,5 +358,5 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
     };
   }, [enabled, preview, geminiOptIn]);
 
-  return {tracks, message};
+  return {tracks, message, recentCrabs};
 }

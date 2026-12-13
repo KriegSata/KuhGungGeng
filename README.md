@@ -30,7 +30,7 @@ Stop the existing app and start the reviewed Live v2 profile:
 powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -Profile reviewed -Device cpu
 ```
 
-Open Live crab identification and select **Gemini second opinion** to allow sending selected crab crops to Google for that camera session. Local detection and tracking continue while Gemini checks the crop. A matching second opinion can name an uncertain track and appears as **Gemini-assisted**. The camera starts with cloud checks off each time it opens.
+When Gemini is enabled on the server, **Live camera** can automatically send selected crab crops to Google for a second opinion. Detection and tracking run locally. A matching second opinion can name an uncertain track when the optional time buffer is off. Asian shore crab continues to require its stricter local confidence and margin thresholds.
 
 For one-time dependency setup and manual startup:
 

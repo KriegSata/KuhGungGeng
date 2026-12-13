@@ -1,12 +1,7 @@
 import {useEffect, useId, useRef, useState} from 'react';
-import {Camera, ImagePlus, X} from 'lucide-react';
-<<<<<<< HEAD
-import {cameraFilter, captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
+import {Camera, ChevronRight, History, ImagePlus, X} from 'lucide-react';
 import ClassificationBuffer from './ClassificationBuffer';
-=======
-import {api} from './api';
-import {captureFrame, liveGeminiSupported, requiredAgreement, useLiveIdentification} from './liveIdentification';
->>>>>>> JiantestingUI
+import {cameraFilter, captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
 
 function cameraError(error: unknown) {
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';
@@ -18,51 +13,46 @@ function cameraError(error: unknown) {
   return 'The camera could not start. Try again or upload a photo.';
 }
 
-export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMode, live = false}: {
+export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMode, live = false, geminiOptIn = false}: {
   onClose: () => void; onPhoto: (photo: File) => void; onUpload: () => void; live?: boolean;
-  onUsePhotoMode: () => void;
+  onUsePhotoMode: () => void; geminiOptIn?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const preview = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
+  const recentButton = useRef<HTMLButtonElement>(null);
+  const recentClose = useRef<HTMLButtonElement>(null);
   const headingId = useId();
+  const recentId = useId();
+  const recentHeadingId = useId();
   const [ready, setReady] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [cameraId, setCameraId] = useState('');
   const [nextCameraId, setNextCameraId] = useState('');
   const [offerPhoto, setOfferPhoto] = useState(false);
-  const [lastSpecies, setLastSpecies] = useState<[string, string][]>([]);
+  const [recentOpen, setRecentOpen] = useState(false);
+  const [seenRecentCount, setSeenRecentCount] = useState(0);
+  const [removedRecentIds, setRemovedRecentIds] = useState<Set<string>>(() => new Set());
   const [overlay, setOverlay] = useState({width: 0, height: 0});
-  const [geminiAvailable, setGeminiAvailable] = useState(false);
-  const [geminiOptIn, setGeminiOptIn] = useState(false);
-  const {tracks, message} = useLiveIdentification(preview, live && ready && !error, geminiAvailable && geminiOptIn);
+  const {tracks, message, recentCrabs} = useLiveIdentification(preview, live && ready && !error, geminiOptIn);
+  const visibleRecentCrabs = recentCrabs.filter(crab => !removedRecentIds.has(crab.id));
+  const hasRecentCrabs = recentCrabs.length > 0;
+  const hasUnreadRecent = !recentOpen && seenRecentCount > 0 && recentCrabs.length > seenRecentCount;
 
   useEffect(() => {
-    if (!live || !liveGeminiSupported) return;
-    const controller = new AbortController();
-    void api<{live_gemini_available: boolean}>('/model', {signal: controller.signal})
-      .then(model => {
-        if (!controller.signal.aborted) setGeminiAvailable(model.live_gemini_available === true);
-      }).catch(() => {});
-    return () => controller.abort();
-  }, [live]);
+    if (hasRecentCrabs) setRecentOpen(true);
+  }, [hasRecentCrabs]);
 
   useEffect(() => {
-    const confirmed = new Map<string, string>();
-    for (const track of tracks) {
-      if (track.source !== 'gemini_assisted' && track.agreement >= requiredAgreement && track.species_id && track.name) {
-        confirmed.set(track.species_id, track.name);
-      }
-    }
-    if (confirmed.size) setLastSpecies([...confirmed]);
-  }, [tracks]);
+    if (recentOpen) recentClose.current?.focus({preventScroll: true});
+  }, [recentOpen]);
 
   useEffect(() => {
-    if (!live || !ready || error || lastSpecies.length) return;
+    if (!live || !ready || error || hasRecentCrabs) return;
     const timer = window.setTimeout(() => setOfferPhoto(true), 7000);
     return () => window.clearTimeout(timer);
-  }, [live, ready, error, lastSpecies.length]);
+  }, [live, ready, error, hasRecentCrabs]);
 
   useEffect(() => {
     const video = preview.current;
@@ -138,6 +128,20 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
     onClose();
   }
 
+  function closeRecent(restoreFocus = true) {
+    setSeenRecentCount(recentCrabs.length);
+    setRecentOpen(false);
+    if (restoreFocus) recentButton.current?.focus({preventScroll: true});
+  }
+
+  function removeRecent(id: string, button: HTMLButtonElement) {
+    const row = button.closest('li');
+    const adjacentRow = row?.nextElementSibling ?? row?.previousElementSibling;
+    const nextButton = adjacentRow?.querySelector<HTMLButtonElement>('.camera-recent-remove');
+    (nextButton ?? recentClose.current)?.focus({preventScroll: true});
+    setRemovedRecentIds(previous => new Set(previous).add(id));
+  }
+
   async function takePhoto() {
     const video = preview.current;
     if (!video || !video.videoWidth || !video.videoHeight || saving) return;
@@ -157,71 +161,83 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
 
   return <dialog ref={dialog} className="camera-capture" aria-labelledby={headingId} onCancel={event => {
     event.preventDefault();
-    close();
+    if (live && recentOpen) closeRecent();
+    else close();
   }}>
-    <header className="camera-toolbar">
-      <h2 id={headingId}>{live ? 'Live crab identification' : 'Take a crab photo'}</h2>
-      <button type="button" autoFocus className="camera-close" aria-label="Close camera" onClick={close}><X size={20}/></button>
-    </header>
-    <div ref={frame} className="camera-frame" data-ready={ready}>
-      <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview"
-        style={{filter: cameraFilter}}
-        onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
-      {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
-<<<<<<< HEAD
-        {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, tentative}) =>
-=======
-        {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, source, reason}) =>
->>>>>>> JiantestingUI
-          <div className="live-camera-box" key={id}
-            data-confirmed={agreement >= requiredAgreement}
-            data-tag-inside={top < .09}
-            data-tag-right={left > .55}
-            style={{left: `${left * 100}%`, top: `${top * 100}%`,
-              width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`}}>
-<<<<<<< HEAD
-            <span>{agreement >= requiredAgreement && name ? name : tentative ? 'Possible crab' : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
-=======
-            <span>{agreement >= requiredAgreement && name
-              ? source === 'gemini_assisted' ? `${name} (Gemini-assisted)` : name
-              : reason === 'gemini_checking' ? 'Checking species' : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
->>>>>>> JiantestingUI
-          </div>)}
+    <div className="camera-content">
+      <header className="camera-toolbar">
+        <h2 id={headingId}>{live ? 'Live crab identification' : 'Take a crab photo'}</h2>
+        <div className="camera-toolbar-actions">
+          {live && <button ref={recentButton} type="button" className="camera-recent-toggle"
+            aria-label="Recent identifications" aria-expanded={recentOpen} aria-controls={recentId}
+            aria-description={hasUnreadRecent ? 'New identifications' : undefined} data-unread={hasUnreadRecent || undefined}
+            onClick={() => recentOpen ? closeRecent() : setRecentOpen(true)}>
+            <History size={18} aria-hidden="true"/><span>Recent</span>
+          </button>}
+          <button type="button" autoFocus className="camera-close" aria-label="Close camera" onClick={close}><X size={20}/></button>
+        </div>
+      </header>
+      <div ref={frame} className="camera-frame" data-ready={ready}>
+        <video ref={preview} autoPlay muted playsInline aria-label="Live camera preview"
+          style={{filter: cameraFilter}}
+          onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
+        {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
+          {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, tentative, reason}) =>
+            <div className="live-camera-box" key={id}
+              data-confirmed={agreement >= requiredAgreement}
+              data-tag-inside={top < .09}
+              data-tag-right={left > .55}
+              style={{left: `${left * 100}%`, top: `${top * 100}%`,
+                width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`}}>
+              <span>{agreement >= requiredAgreement && name ? name
+                : reason === 'gemini_checking' ? 'Checking species'
+                : tentative ? 'Possible crab' : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
+            </div>)}
+        </div>}
+        {!ready && !error && <p role="status">Allow camera access to see the live preview.</p>}
+        {!ready && error && <Camera size={32} aria-hidden="true"/>}
+      </div>
+      {error ? <p className="camera-message" role="alert">{error}</p>
+        : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
+        : <p className="camera-message">Keep the whole crab in view.</p>}
+      {live && ready && !error && <ClassificationBuffer tracks={tracks}/>}
+      {(!live || error || (ready && (nextCameraId || (offerPhoto && !hasRecentCrabs)))) && <div className="camera-actions">
+        {ready && nextCameraId && <button type="button" className="secondary" disabled={saving} onClick={() => {
+          setReady(false);
+          setError('');
+          setOfferPhoto(false);
+          setCameraId(nextCameraId);
+          setNextCameraId('');
+        }}>Switch camera</button>}
+        {live && ready && !error && offerPhoto && !hasRecentCrabs &&
+          <button type="button" className="secondary" onClick={onUsePhotoMode}>Take a photo</button>}
+        {!live && <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
+          <Camera size={18} aria-hidden="true"/> {saving ? 'Saving photo…' : 'Capture photo'}
+        </button>}
+        {error && <button type="button" className="secondary" onClick={() => {close(); onUpload();}}>
+          <ImagePlus size={18} aria-hidden="true"/> Upload instead
+        </button>}
       </div>}
-      {!ready && !error && <p role="status">Allow camera access to see the live preview.</p>}
-      {!ready && error && <Camera size={32} aria-hidden="true"/>}
     </div>
-    {error ? <p className="camera-message" role="alert">{error}</p>
-      : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
-      : <p className="camera-message">Keep the whole crab in view.</p>}
-<<<<<<< HEAD
-    {live && ready && !error && <ClassificationBuffer tracks={tracks}/>}
-=======
-    {live && geminiAvailable && !error && <label className="camera-gemini">
-      <input type="checkbox" checked={geminiOptIn} onChange={event => setGeminiOptIn(event.target.checked)}/>
-      <span>Gemini second opinion <small>Sends selected uncertain crab crops to Google.</small></span>
-    </label>}
->>>>>>> JiantestingUI
-    {live && lastSpecies.length > 0 && <p className="camera-message">Last identified</p>}
-    {(!live || error || lastSpecies.length > 0 || (ready && (nextCameraId || offerPhoto))) && <div className="camera-actions">
-      {live && lastSpecies.map(([speciesId, name]) =>
-        <a className="primary" key={speciesId} href={`#/field-guide/${encodeURIComponent(speciesId)}`} onClick={close}>
-          View {name} profile
-        </a>)}
-      {live && ready && nextCameraId && <button type="button" className="secondary" onClick={() => {
-        setReady(false);
-        setOfferPhoto(false);
-        setCameraId(nextCameraId);
-        setNextCameraId('');
-      }}>Switch camera</button>}
-      {live && ready && !error && offerPhoto && !lastSpecies.length &&
-        <button type="button" className="secondary" onClick={onUsePhotoMode}>Take a photo</button>}
-      {!live && <button type="button" className="primary" onClick={takePhoto} disabled={!ready || saving}>
-        <Camera size={18} aria-hidden="true"/> {saving ? 'Saving photo…' : 'Capture photo'}
-      </button>}
-      {error && <button type="button" className="secondary" onClick={() => {close(); onUpload();}}>
-        <ImagePlus size={18} aria-hidden="true"/> Upload instead
-      </button>}
-    </div>}
+    {live && <aside id={recentId} className="camera-recent-panel" aria-labelledby={recentHeadingId} hidden={!recentOpen}
+      onBlur={event => {
+        const next = event.relatedTarget;
+        if (next && next !== recentButton.current && !event.currentTarget.contains(next)) closeRecent(false);
+      }}>
+      <header className="camera-recent-header">
+        <h3 id={recentHeadingId}>Recent identifications</h3>
+        <button type="button" ref={recentClose} className="camera-close" aria-label="Close recent identifications"
+          onClick={() => closeRecent()}><X size={18} aria-hidden="true"/></button>
+      </header>
+      {visibleRecentCrabs.length ? <ul className="camera-recent-list">
+        {visibleRecentCrabs.map(({id, speciesId, name}) => <li key={id}>
+          <a href={`#/field-guide/${encodeURIComponent(speciesId)}`} onClick={close}>
+            {name}<ChevronRight size={16} aria-hidden="true"/>
+          </a>
+          <button type="button" className="camera-recent-remove" aria-label={`Remove ${name} from recent identifications`}
+            onClick={event => removeRecent(id, event.currentTarget)}><X size={16} aria-hidden="true"/></button>
+        </li>)}
+      </ul> : <p className="camera-recent-empty">Crabs you identify will appear here.</p>}
+    </aside>}
   </dialog>;
 }

@@ -5,8 +5,9 @@ import time
 from types import SimpleNamespace
 
 import numpy as np
+from PIL import ImageOps
 
-from .crab_guard import _boxes, MIN_VERIFICATION_CONFIDENCE
+from .crab_guard import VERIFICATION_CONFIDENCE, _boxes
 from .images import photo_warnings
 from .live_decisions import Evidence, FrameOrderError, LivePolicy, StreamRegistry, TrackMemory
 
@@ -28,7 +29,7 @@ class LiveModelAdapter:
         return dict(version=self.classifier.info()['version'], labels=self.labels,
                     classifier_device=self.device, detector_device=self.detector_device,
                     precision='float32', classifier_input=224,
-                    preprocessing='exif-rgb/native-reviewed-crop/ultralytics-classify-224',
+                    preprocessing='exif-rgb/native-and-whole-crop-consensus/ultralytics-classify-224',
                     independent_verifier=self.independent_verifier,
                     detection_confidence=self.classifier.detection_confidence)
 
@@ -37,13 +38,13 @@ class LiveModelAdapter:
             return [dict(bounds=[l/image.width, t/image.height, r/image.width, b/image.height],
                          pixel_bounds=(l, t, r, b), detection_confidence=score)
                     for score, (l, t, r, b) in _boxes(self.classifier.detector, image, confidence,
-                                                   device=self.detector_device)[:limit]]
+                                                   device=self.detector_device, live=True,
+                                                   imgsz=960 if max(image.size) > 960 else 640)[:limit]]
 
     def verify(self, image, detection):
         crop = image.crop(detection['pixel_bounds'])
-        confidence = max(self.classifier.detection_confidence, MIN_VERIFICATION_CONFIDENCE)
         with self.classifier.lock:
-            if not _boxes(self.classifier.detector, crop, confidence, device=self.detector_device):
+            if not _boxes(self.classifier.detector, crop, VERIFICATION_CONFIDENCE, device=self.detector_device, live=True):
                 return None
             if self.classifier.verifier is not None and not self.classifier.verifier(crop):
                 return None
@@ -53,7 +54,20 @@ class LiveModelAdapter:
         return photo_warnings(crop)
 
     def classify_batch(self, crops):
-        return self.classifier.classify_batch(crops, device=self.device)
+        # Native center cropping can remove shell edges and legs on wide crabs.
+        inputs, groups = [], []
+        for crop in crops:
+            indices = [len(inputs)]
+            inputs.append(crop)
+            if max(crop.size) / min(crop.size) > 1.1:
+                indices.append(len(inputs))
+                edge = max(crop.size)
+                inputs.append(ImageOps.pad(crop, (edge, edge), color=(114, 114, 114)))
+            groups.append(indices)
+        vectors = self.classifier.classify_batch(inputs, device=self.device)
+        if len(vectors) != len(inputs):
+            raise ValueError('Classifier view batch size changed')
+        return [[vectors[index] for index in group] for group in groups]
 
 
 class ByteTrackAssociator:
@@ -150,26 +164,45 @@ class LivePipeline:
                    for other_id, _, other in active):
                 memory.clear('ambiguous_association')
                 continue
-            crop = adapter.verify(image, detection)
+            # Reuse a recent crop check only between species updates on a strong, unmoved track.
+            reuse = (not memory.evidence.due(state.frame, now)
+                     and detection['detection_confidence'] >= self.policy.species_detection_confidence
+                     and memory.verified_at is not None and now-memory.verified_at < .75
+                     and memory.verified_bounds is not None
+                     and overlap(detection['bounds'], memory.verified_bounds) >= .7)
+            crop = (image.crop(tuple(round(v * (image.width if i % 2 == 0 else image.height))
+                                     for i, v in enumerate(detection['bounds'])))
+                    if reuse else adapter.verify(image, detection))
             if crop is None:
                 memory.clear('verification_failed')
                 continue
+            if not reuse:
+                memory.verified_at, memory.verified_bounds = now, list(detection['bounds'])
             if BAD_QUALITY.intersection(adapter.quality(crop)):
                 poor_quality = True
                 memory.clear('poor_image_quality')
                 continue
+            if detection['detection_confidence'] < self.policy.species_detection_confidence:
+                memory.clear('weak_detection')
+                if detection['detection_confidence'] < self.policy.new_track_thresh:
+                    continue
             eligible.append((track_id, memory, detection, crop))
         timings['verification'] = (self.clock()-stage)*1000
         stage = self.clock()
-        due = [item for item in eligible if item[1].evidence.due(state.frame, self.clock())]
+        due = [item for item in eligible
+               if item[2]['detection_confidence'] >= self.policy.species_detection_confidence
+               and item[1].evidence.due(state.frame, now)]
         if due:
             vectors = adapter.classify_batch([item[3] for item in due])
             if len(vectors) != len(due):
                 raise ValueError('Classifier batch size changed')
             observed_at = self.clock()
-            for (_, memory, _, _), vector in zip(due, vectors, strict=True):
-                memory.evidence.observe(vector, state.frame, observed_at)
-                if memory.gemini_check is not None and memory.evidence.winner != memory.gemini_winner:
+            for (_, memory, _, _), views in zip(due, vectors, strict=True):
+                evidence = memory.evidence
+                previous_update = evidence.last_update
+                evidence.observe_views(views, state.frame, observed_at)
+                if memory.gemini_check is not None and (evidence.winner != memory.gemini_winner
+                        or previous_update is None or observed_at-previous_update >= self.policy.evidence_seconds):
                     memory.gemini_until = 0.
         timings['classification'] = (self.clock()-stage)*1000
         stage = self.clock()
@@ -180,14 +213,9 @@ class LivePipeline:
             decision = memory.evidence.decision(now)
             if self.gemini is not None and gemini_opt_in and decision['decision'] != 'identified':
                 decision = self._assist(memory, decision, crop, now)
-            # Preserve the existing independent-verifier requirement for showing
-            # boxes whose species is inconclusive. Detector rechecks alone do not
-            # constitute a newly established non-crab rejection guarantee.
-            if (not metadata['independent_verifier'] and decision['decision'] != 'identified'
-                    and decision['reason'] != 'gemini_checking'):
-                continue
             identity = decision['species_id']
             subjects.append(dict(**decision, track_id=track_id, bounds=detection['bounds'],
+                                 tentative=not metadata['independent_verifier'] and identity is None,
                                  name=names.get(identity) if identity else None,
                                  classification_ran=track_id in due_ids, detection_confidence=detection['detection_confidence']))
         timings['decision'] = (self.clock()-stage)*1000
@@ -206,8 +234,13 @@ class LivePipeline:
     def _assist(self, memory, decision, crop, now):
         evidence = memory.evidence
         # Require a plausible local species before asking for a second opinion.
-        if (decision['reason'] not in {'collecting_evidence', 'low_confidence', 'low_margin', 'weak_aggregate'}
+        if (self.policy.buffer_seconds > 0
+                or decision['reason'] not in {'collecting_evidence', 'low_confidence', 'low_margin', 'weak_aggregate'}
                 or evidence.winner is None or evidence.updates < 2 or decision['confidence'] < .35):
+            return decision
+        species_id = evidence.labels[evidence.winner]
+        # Keep the stricter local gate for Asian shore crab when Gemini is enabled.
+        if species_id == 'hemigrapsus-sanguineus':
             return decision
         if memory.gemini_check is None:
             memory.gemini_check = self.gemini.submit(crop, evidence.labels)
@@ -224,7 +257,7 @@ class LivePipeline:
         except Exception:
             memory.gemini_until = 0.
             return decision
-        if species != evidence.labels[evidence.winner]:
+        if species != species_id:
             return decision
         return dict(decision, decision='identified', species_id=species, source='gemini_assisted',
                     reason='gemini_corroborated', confidence=None, margin=None)
