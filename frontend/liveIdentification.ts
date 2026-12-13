@@ -4,11 +4,15 @@ import {api, ApiError, startSession} from './api';
 
 type Bounds = [number, number, number, number];
 type Subject = {track_id?: number; bounds: Bounds; species_id: string | null; name: string | null;
+<<<<<<< HEAD
   tentative?: boolean;
   reason?: string;
   buffer_duration_ms?: number;
   buffer_remaining_ms?: number | null;
   decision?: 'identified' | 'checking' | 'unsure'};
+=======
+  decision?: 'identified' | 'checking' | 'unsure'; source?: 'gemini_assisted'; reason?: string};
+>>>>>>> JiantestingUI
 type Track = Subject & {id: number; agreement: number; displayBounds: Bounds};
 type LiveResult = {subjects: Subject[]; reason: string | null};
 type LiveV2Result = LiveResult & {schema_version: 'shellfie.live.v2'; sequence: number; stream_generation: string};
@@ -17,6 +21,7 @@ type FrameDetail = {high: boolean; misses: number};
 export const requiredAgreement = 3;
 export const cameraFilter = 'saturate(1.25)';
 const useV2 = import.meta.env.VITE_LIVE_PIPELINE_V2 === 'true';
+export const liveGeminiSupported = useV2;
 const normalDetail: FrameDetail = {high: false, misses: 0};
 
 export function parseLiveV2(value: unknown, sequence: number): LiveV2Result {
@@ -31,12 +36,16 @@ export function parseLiveV2(value: unknown, sequence: number): LiveV2Result {
       || !subject.bounds.every(edge => Number.isFinite(edge) && edge >= 0 && edge <= 1)
       || subject.bounds[0] >= subject.bounds[2] || subject.bounds[1] >= subject.bounds[3]
       || !['identified', 'checking', 'unsure'].includes(subject.decision ?? '')
+<<<<<<< HEAD
       || (subject.tentative !== undefined && typeof subject.tentative !== 'boolean')
       || (subject.tentative === true && subject.decision === 'identified')
       || (subject.buffer_duration_ms !== undefined && (!Number.isFinite(subject.buffer_duration_ms) || subject.buffer_duration_ms < 0))
       || (subject.buffer_remaining_ms != null && (!Number.isFinite(subject.buffer_remaining_ms)
         || subject.buffer_remaining_ms < 0 || subject.buffer_duration_ms === undefined
         || subject.buffer_remaining_ms > subject.buffer_duration_ms || subject.decision !== 'checking'))
+=======
+      || (subject.source !== undefined && (subject.source !== 'gemini_assisted' || subject.decision !== 'identified'))
+>>>>>>> JiantestingUI
       || (subject.decision === 'identified'
         ? typeof subject.species_id !== 'string' || !subject.species_id || typeof subject.name !== 'string' || !subject.name
         : subject.species_id !== null || subject.name !== null)) throw new Error('Invalid live subject');
@@ -211,12 +220,14 @@ function retryMessage(error: unknown, timedOut: boolean, captured: boolean) {
   return 'Could not reach Shellfie for a camera check. Retrying…';
 }
 
-export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null>, enabled: boolean) {
+export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null>, enabled: boolean, geminiOptIn = false) {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [message, setMessage] = useState('Checking for crabs…');
 
   useEffect(() => {
     if (!enabled) return;
+    setTracks([]);
+    setMessage('Checking for crabs…');
     let stopped = false;
     let latest: Track[] = [];
     const history = new Map<number, {track: Track; seen: number}>();
@@ -272,6 +283,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
           body.append('schema_version', 'shellfie.live.v2');
           body.append('sequence', String(sentSequence));
           body.append('capture_ms', String(performance.now()));
+          if (geminiOptIn) body.append('gemini_opt_in', 'true');
         }
         const response = await identifyFrame(body, controller.signal);
         const result = useV2 ? parseLiveV2(response, sentSequence) : response;
@@ -280,7 +292,8 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
         detail = nextFrameDetail(detail, result, Math.max(video.videoWidth, video.videoHeight) > 960);
         latest = updateTrackHistory(history, result.subjects, performance.now(), () => ++identity);
         setTracks(latest);
-        const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement).map(track => track.name))];
+        const names = [...new Set(latest.filter(track => track.agreement >= requiredAgreement)
+          .map(track => track.source === 'gemini_assisted' ? `${track.name} (Gemini-assisted)` : track.name))];
         const touchesEdge = latest.some(({bounds: [left, top, right, bottom]}) =>
           left <= .02 || top <= .02 || right >= .98 || bottom >= .98);
         setMessage(names.length ? names.join(', ')
@@ -289,6 +302,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
           : latest.some(track => track.tentative) ? 'Possible crab. Keep the whole crab in view; species not confirmed.'
           : latest.some(track => track.decision === 'unsure') ? 'Unsure. Keep the whole crab in view for another check.'
           : touchesEdge ? 'Move back to fit the whole crab in view.'
+          : latest.some(track => track.reason === 'gemini_checking') ? 'Gemini is checking the species. Hold the crab in view.'
           : latest.length ? 'Crab detected. Hold steady while checking the species.'
           : result.reason === 'poor_image_quality' ? 'Hold steady, move closer, and aim for even light.'
           : 'No crab confirmed. Keep the whole crab in view.');
@@ -336,7 +350,7 @@ export function useLiveIdentification(preview: RefObject<HTMLVideoElement | null
       window.clearTimeout(expires);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [enabled, preview]);
+  }, [enabled, preview, geminiOptIn]);
 
   return {tracks, message};
 }

@@ -1,7 +1,12 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {Camera, ImagePlus, X} from 'lucide-react';
+<<<<<<< HEAD
 import {cameraFilter, captureFrame, requiredAgreement, useLiveIdentification} from './liveIdentification';
 import ClassificationBuffer from './ClassificationBuffer';
+=======
+import {api} from './api';
+import {captureFrame, liveGeminiSupported, requiredAgreement, useLiveIdentification} from './liveIdentification';
+>>>>>>> JiantestingUI
 
 function cameraError(error: unknown) {
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';
@@ -29,12 +34,24 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
   const [offerPhoto, setOfferPhoto] = useState(false);
   const [lastSpecies, setLastSpecies] = useState<[string, string][]>([]);
   const [overlay, setOverlay] = useState({width: 0, height: 0});
-  const {tracks, message} = useLiveIdentification(preview, live && ready && !error);
+  const [geminiAvailable, setGeminiAvailable] = useState(false);
+  const [geminiOptIn, setGeminiOptIn] = useState(false);
+  const {tracks, message} = useLiveIdentification(preview, live && ready && !error, geminiAvailable && geminiOptIn);
+
+  useEffect(() => {
+    if (!live || !liveGeminiSupported) return;
+    const controller = new AbortController();
+    void api<{live_gemini_available: boolean}>('/model', {signal: controller.signal})
+      .then(model => {
+        if (!controller.signal.aborted) setGeminiAvailable(model.live_gemini_available === true);
+      }).catch(() => {});
+    return () => controller.abort();
+  }, [live]);
 
   useEffect(() => {
     const confirmed = new Map<string, string>();
     for (const track of tracks) {
-      if (track.agreement >= requiredAgreement && track.species_id && track.name) {
+      if (track.source !== 'gemini_assisted' && track.agreement >= requiredAgreement && track.species_id && track.name) {
         confirmed.set(track.species_id, track.name);
       }
     }
@@ -151,14 +168,24 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
         style={{filter: cameraFilter}}
         onLoadedData={() => setReady(true)} onPlaying={() => setReady(true)}/>
       {live && ready && <div className="live-camera-overlay" style={overlay} aria-hidden="true">
+<<<<<<< HEAD
         {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, tentative}) =>
+=======
+        {tracks.map(({id, displayBounds: [left, top, right, bottom], name, agreement, decision, source, reason}) =>
+>>>>>>> JiantestingUI
           <div className="live-camera-box" key={id}
             data-confirmed={agreement >= requiredAgreement}
             data-tag-inside={top < .09}
             data-tag-right={left > .55}
             style={{left: `${left * 100}%`, top: `${top * 100}%`,
               width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`}}>
+<<<<<<< HEAD
             <span>{agreement >= requiredAgreement && name ? name : tentative ? 'Possible crab' : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
+=======
+            <span>{agreement >= requiredAgreement && name
+              ? source === 'gemini_assisted' ? `${name} (Gemini-assisted)` : name
+              : reason === 'gemini_checking' ? 'Checking species' : decision === 'unsure' ? 'Unsure' : 'CRAB'}</span>
+>>>>>>> JiantestingUI
           </div>)}
       </div>}
       {!ready && !error && <p role="status">Allow camera access to see the live preview.</p>}
@@ -167,7 +194,14 @@ export default function CameraCapture({onClose, onPhoto, onUpload, onUsePhotoMod
     {error ? <p className="camera-message" role="alert">{error}</p>
       : live ? <p className="camera-message" role="status">{ready ? message : 'Live frames are checked without saving an observation.'}</p>
       : <p className="camera-message">Keep the whole crab in view.</p>}
+<<<<<<< HEAD
     {live && ready && !error && <ClassificationBuffer tracks={tracks}/>}
+=======
+    {live && geminiAvailable && !error && <label className="camera-gemini">
+      <input type="checkbox" checked={geminiOptIn} onChange={event => setGeminiOptIn(event.target.checked)}/>
+      <span>Gemini second opinion <small>Sends selected uncertain crab crops to Google.</small></span>
+    </label>}
+>>>>>>> JiantestingUI
     {live && lastSpecies.length > 0 && <p className="camera-message">Last identified</p>}
     {(!live || error || lastSpecies.length > 0 || (ready && (nextCameraId || offerPhoto))) && <div className="camera-actions">
       {live && lastSpecies.map(([speciesId, name]) =>

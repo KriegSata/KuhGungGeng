@@ -12,6 +12,7 @@ htmlcov/
 node_modules/
 dist/
 .env
+/.env.gemini
 data/
 models/*.onnx
 *.egg-info/
@@ -41,6 +42,10 @@ Crabs/
 # Small application artwork is not a training/photo dataset.
 !/public/shellfie.png
 !/public/shellfie-mascot.webp
+!/public/images/species/*.jpg
+!/public/overview/blue-swimmer.webp
+!/public/overview/tideline.webp
+!/public/overview/farewell-crab.webp
 # Include complete experiment weights so a pull transfers them too.
 !/runs/
 /runs/**

@@ -6,6 +6,7 @@ data
 models
 dist
 .env
+.env.gemini
 __pycache__
 .pytest_cache
 .coverage
